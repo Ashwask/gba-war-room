@@ -169,7 +169,7 @@ $("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.
 
 /* ---------- Tabs ---------- */
 const rendered = {};
-const renderers = { watch: rWatch, corps: rMap, record: rRecord, structure: rStructure, money: rMoney, law: rLaw, account: rAccount, prior: rPrior, sources: rSources };
+const renderers = { hazards: rHazards, watch: rWatch, corps: rMap, record: rRecord, structure: rStructure, money: rMoney, law: rLaw, account: rAccount, prior: rPrior, sources: rSources };
 function show(t) {
   if (!renderers[t]) t = "watch";
   document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t));
@@ -184,6 +184,8 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
 function rWatch() {
   $("#goal").textContent = D.goal;
   $("#goalLayers").innerHTML = D.goalLayers.map((l) => `<div class="layer"><b>${esc(l.k)}</b><div class="v">${esc(l.v)}</div><p>${esc(l.d)}</p></div>`).join("");
+  const hz = { good: "Exists", warning: "Partial", critical: "Missing", neutral: "" };
+  $("#hazMatrix").innerHTML = `<table><thead><tr><th>Hazard</th>${D.hazCols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.hazards.map((r) => `<tr><td><b>${esc(r.h)}</b></td>${r.c.map((c) => `<td><span class="badge b-${c[0]}">${hz[c[0]] || "n/a"}</span><div class="cell">${esc(c[1])}</div></td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const at = D.watch.filter((w) => w.st === "good").length;
   $("#watchScore").textContent = `${at} of ${D.watch.length} indicators at target`;
   const groups = [...new Set(D.watch.map((w) => w.L))];
@@ -295,17 +297,50 @@ cite("Bengaluru record: drains", "CAG 2021 encroachment and buffer findings", "7
 D.lakes.forEach((l) => cite("Bengaluru record: lakes", l.k, fmt(l.v), l.s));
 cite("Bengaluru record: lakes", "Land cover change 1973 to 2016", "built-up 8% to 77%", ["iisc_lc"]);
 
+/* ---------- HEAT AND STORMS ---------- */
+function rHazards() {
+  hbar($("#heatMax"), D.heatMax.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: r.v >= 40 ? C.crit : C.s2 })), { labelW: 60, max: 42 });
+  $("#heatMaxNote").textContent = D.heatMaxNote;
+  hbar($("#lst"), D.lst.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: C.s2 })), { labelW: 60, max: 40 });
+  $("#lstNote").textContent = D.lstNote;
+  table($("#heatFacts"), ["Fact", "Value"], D.heatFacts.map((f) => [f.k, f.v]));
+  table($("#hapCompare"), ["", "2024-25", "2025-26", "2026"], D.hapCompare);
+  hbar($("#lightKA"), D.lightningKA.map((r) => ({ k: r.y, v: r.v, color: C.s7 })), { labelW: 60 });
+  hbar($("#strikesBU"), D.strikesBU.map((r) => ({ k: r.y, v: r.v, color: C.s7 })), { labelW: 60 });
+  hbar($("#treeFalls"), D.treeFalls.map((r) => ({ k: r.y, v: r.v, color: C.s3 })), { labelW: 130 });
+  table($("#stormFacts"), ["Fact", "Value"], D.stormFacts.map((f) => [f.k, f.v]));
+}
+D.hazards.forEach((r) => r.c.forEach((c, i) => c[2].length && cite("Watch: hazard coverage", r.h + ": " + D.hazCols[i], c[1], c[2])));
+cite("Heat", "Hottest station reading per year, Bengaluru Urban 2017 to 2024", "38.1 to 41.8 C", ["hap2526"]);
+cite("Heat", "IMD April normal maximum 1991 to 2020", "34.1 C", ["imd_ext"]);
+cite("Heat", "City observatory record", "39.2 C, 25 Apr 2016", ["oi_2016"]);
+cite("Heat", "Mean land surface temperature 1989, 2004, 2019", "32.52, 36.47, 38.22 C", ["lst_fr"]);
+cite("Heat", "Land surface temperature hotspots 2004 to 2024", "HAL, Singasandra, Nagarabhavi", ["lst_isprs"]);
+D.heatFacts.forEach((f) => cite("Heat", f.k, f.v, f.s));
+cite("Heat", "Heat action plans compared", "2024-25, 2025-26, 2026", ["hap2425", "hap2526", "hap26"]);
+cite("Storms", "Lightning deaths, Karnataka 2018 to 2024", "107, 105, 75, 95, 113, 66, 80", ["tlap"]);
+cite("Storms", "Cloud-to-ground strikes, Bengaluru Urban 2020 to 2024", "2,931 to 753", ["tlap"]);
+cite("Storms", "Tree falls by financial year", "351, 1,121, 1,430", ["nk_asm"]);
+D.stormFacts.forEach((f) => cite("Storms", f.k, f.v, f.s));
+
 /* ---------- STRUCTURE ---------- */
 function rStructure() {
   const miss = /NF|None|unclear|Needs an elected/i;
   $("#tiers").innerHTML = D.tiers.map((t) => `<div class="tier"><div class="tn">${esc(t.t)}</div><div class="ti">${t.items.map((i) => `<div class="node${miss.test(i.r) ? " miss" : ""}"><b>${esc(i.n)}</b><span>${esc(i.r)}</span></div>`).join("")}</div></div>`).join("");
   table($("#duties"), ["Duty", "Who", "Basis"], D.duties.map((d) => [d[0], d[1], d[2]]));
   const tone = { exists: ["good", "Exists"], partial: ["warning", "Partial"], missing: ["critical", "Missing"], unknown: ["neutral", "Not found"] };
+  table($("#climate"), ["Item", "What the record shows"], D.climate.map((c) => [c.k, c.v]));
+  table($("#bcapTargets"), ["Target", "Year", "Source strength"], D.bcapTargets);
+  const lr = { aligned: ["good", "Referenced"], "no reference": ["critical", "No reference"] };
+  table($("#links"), ["Plan", "Should connect to", ""], D.links.map((l) => [l.a, l.b, badge(lr[l.r][0], lr[l.r][1])]));
   $("#plans").innerHTML = D.plans.map((p) => `<div class="plan"><span class="badge b-${tone[p.st][0]}">${tone[p.st][1]}</span><b>${esc(p.p)}</b><span>${esc(p.d)}</span></div>`).join("");
 }
 D.tiers.forEach((t) => t.items.forEach((i) => cite("Structure", t.t + ": " + i.n, i.r, i.s)));
 D.duties.forEach((d) => cite("Structure: flood duties", d[0], d[1], [d[3]]));
 D.plans.forEach((p) => cite("Structure: plans", p.p, p.st, p.s));
+D.climate.forEach((c) => cite("Structure: climate governance", c.k, c.v, c.s));
+cite("Structure: climate governance", "Climate plan targets (news, unverified)", "16/26/56% by 2030/2040/2050", ["dh_bcapt", "tbi_wcap"]);
+D.links.forEach((l) => l.s.length && cite("Structure: climate governance", l.a + " with " + l.b, l.r, l.s));
 
 /* ---------- MONEY ---------- */
 function rMoney() {

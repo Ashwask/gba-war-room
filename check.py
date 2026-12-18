@@ -14,8 +14,11 @@ for m in re.finditer(r"\bs:\s*\[([^\]]*)\]", data):
     used |= set(re.findall(r'"(\w+)"', m.group(1)))
 for m in re.finditer(r'src:"(\w+)"', data):
     used.add(m.group(1))
-for d in re.finditer(r'^\s*\["[^"]*","[^"]*","[^"]*","(\w+)"\]', data, re.M):
+duties = data.split("duties: [", 1)[1].split("\n],", 1)[0]
+for d in re.finditer(r'^\s*\["[^"]*","[^"]*","[^"]*","(\w+)"\]', duties, re.M):
     used.add(d.group(1))
+for m in re.finditer(r'",\[([^\]]*)\]\]', data):
+    used |= set(re.findall(r'"(\w+)"', m.group(1)))
 app = (root / "app.js").read_text(encoding="utf-8")
 for line in app.splitlines():
     if line.lstrip().startswith("cite(") or "D.corps.forEach((c) => cite(" in line:

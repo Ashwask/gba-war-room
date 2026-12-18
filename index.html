@@ -44,6 +44,7 @@
   <button role="tab" data-t="watch" aria-selected="true">Watch</button>
   <button role="tab" data-t="corps">Corporations</button>
   <button role="tab" data-t="record">Bengaluru record</button>
+  <button role="tab" data-t="hazards">Heat and storms</button>
   <button role="tab" data-t="structure">Structure</button>
   <button role="tab" data-t="money">Money</button>
   <button role="tab" data-t="law">Law</button>
@@ -60,6 +61,9 @@
     <h3 id="goal"></h3>
     <div id="goalLayers" class="layers"></div>
   </div>
+  <h3>Hazard coverage</h3>
+  <p class="muted">For each hazard: is there a record, a warning, a plan, money, a named owner and a public death count? Green exists, amber partial, red missing, grey not applicable or not yet researched.</p>
+  <div id="hazMatrix" class="tablewrap"></div>
   <div class="row-head">
     <h3>Watch list: <span id="watchScore"></span></h3>
     <p class="muted">Each target comes from a law, guideline, court order or the government's own commitment. Nothing here is a demand; it is the gap between the written duty and the record.</p>
@@ -101,6 +105,27 @@
   <div id="conflicts" class="tablewrap"></div>
 </section>
 
+<!-- HEAT AND STORMS -->
+<section class="panel" id="t-hazards" hidden>
+  <h3>Heat</h3>
+  <div class="grid2">
+    <div><h4>Hottest reading in Bengaluru Urban district each year (C, KSNDMC)</h4><div id="heatMax" class="chart"></div><p class="muted" id="heatMaxNote"></p></div>
+    <div><h4>Mean land surface temperature, Bengaluru (C, Landsat)</h4><div id="lst" class="chart"></div><p class="muted" id="lstNote"></p></div>
+  </div>
+  <div id="heatFacts" class="tablewrap"></div>
+  <h4>Three state heat action plans, side by side</h4>
+  <div id="hapCompare" class="tablewrap"></div>
+  <h3>Storms: lightning, wind, hail, tree fall</h3>
+  <div class="grid2">
+    <div><h4>Lightning deaths, Karnataka (state plan series)</h4><div id="lightKA" class="chart"></div></div>
+    <div><h4>Cloud-to-ground lightning strikes, Bengaluru Urban</h4><div id="strikesBU" class="chart"></div></div>
+  </div>
+  <div class="grid2">
+    <div><h4>Trees fallen in GBA by financial year (Assembly answer)</h4><div id="treeFalls" class="chart"></div></div>
+    <div><h4>What the storm record shows</h4><div id="stormFacts" class="tablewrap"></div></div>
+  </div>
+</section>
+
 <!-- STRUCTURE -->
 <section class="panel" id="t-structure" hidden>
   <h3>Who sits where in the chain</h3>
@@ -111,6 +136,13 @@
   <div id="duties" class="tablewrap"></div>
   <h3>Plans that should exist</h3>
   <div id="plans" class="plans"></div>
+  <h3>Climate governance</h3>
+  <p class="muted">The climate action plan, its cell, and whether they connect to disaster plans.</p>
+  <div id="climate" class="tablewrap"></div>
+  <div class="grid2">
+    <div><h4>Climate action plan targets</h4><div id="bcapTargets" class="tablewrap"></div></div>
+    <div><h4>Do the plans reference each other?</h4><div id="links" class="tablewrap"></div></div>
+  </div>
 </section>
 
 <!-- MONEY -->

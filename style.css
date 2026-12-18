@@ -162,3 +162,7 @@ footer{border-top:1px solid var(--line);padding:16px 24px;color:var(--muted);fon
   .top,.hero,main,.tabs{padding-left:16px;padding-right:16px}
   .stage{grid-template-columns:110px 1fr 70px}
 }
+
+.cell{font-size:12px;color:var(--ink2);margin-top:4px;min-width:140px}
+#hazMatrix td{min-width:150px}
+#hazMatrix td:first-child{min-width:130px}

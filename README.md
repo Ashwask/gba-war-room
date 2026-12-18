@@ -8,16 +8,18 @@ Transparency record only. It makes no demands and has no calls to action.
 
 > Every disaster duty in law has a named owner, a working instrument and a public number.
 
-The Watch tab holds 16 indicators. Each has a current value, a target taken from a law, guideline, court order or the government's own commitment, and the place where the next change will show up.
+The Watch tab holds 25 indicators. Each has a current value, a target taken from a law, guideline, court order or the government's own commitment, and the place where the next change will show up.
 
 ## Tabs
 
 | Tab | What it shows |
 |---|---|
-| Watch | End goal, 16 indicators, status by layer |
-| GBA now | Ward map (flood-prone and flood-vulnerable points, lakes, drains, fire stations), five corporations |
+| Watch | End goal, hazard coverage matrix (8 hazards x record, warning, plan, money, owner, death count), 25 indicators |
+| Hero map | Ward map at the top of every page (flood-prone and flood-vulnerable points, lakes, drains, fire stations); click a ward |
+| Corporations | Five corporations table and charts |
 | Bengaluru record | Deaths by event 2022 to 2026, rain records, flood spots, drain encroachments, lakes, conflicting figures |
-| Structure | National to ward chain, documented flood duties, plans that should exist |
+| Heat and storms | Heat peaks, land surface temperature, three state heat plans compared; lightning deaths and strikes, tree falls |
+| Structure | National to ward chain, documented flood duties, plans that should exist, climate governance (climate plan, cell, links between plans) |
 | Money | State disaster fund, where money stops being visible, announcements, audit findings, relief norms |
 | Law | Acts, rules, bye-laws, court and Lokayukta orders; buffer changes; documented gaps |
 | Accountability | Offices and holders, council absence since 2020, MLAs by constituency, findings, deadlines |

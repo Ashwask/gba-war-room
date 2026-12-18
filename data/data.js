@@ -130,7 +130,39 @@ SRC: {
   bharatlas: ["bharatlas (Urban Morph), open India layers", "https://bharatlas.com", "P", "17 Dec 2026"],
   opencity_w:["OpenCity: GBA wards delimitation 2025", "https://data.opencity.in/dataset/gba-wards-delimitation-2025", "P", "Nov 2025"],
   jana:      ["Janaagraha ward-info-dashboard (mirror of OpenCity flood, lake, fire layers)", "https://github.com/janaonline/ward-info-dashboard", "P", "2025"],
-  osm:       ["OpenStreetMap contributors (ODbL)", "https://www.openstreetmap.org/copyright", "P", "Dec 2026"]
+  osm:       ["OpenStreetMap contributors (ODbL)", "https://www.openstreetmap.org/copyright", "P", "Dec 2026"],
+  tlap:      ["Karnataka State Thunderstorm and Lightning Action Plan 2025-26 (KSNDMC, Revenue DM)", "https://ksndmc.org/Content/Documents/General/LIGHTNING-ACTION%20PLAN-English-2025-26.pdf", "P", "2025"],
+  cag25_7:   ["CAG Report 08 of 2025, Ch VII Other disasters (lightning)", "https://cag.gov.in/uploads/download_audit_report/2025/Chapter---VII-Other-disasters-affecting-the-state-0694513dd67e743.67166520.pdf", "P", "17 Dec 2025"],
+  ndma_tlsd: ["NDMA Guidelines: Thunderstorm and Lightning, Squall, Dust, Hailstorm and Strong Winds", "https://gidm.gujarat.gov.in/sites/default/files/educate_your_self_document/3Guidelines%20on%20Prevention%20%26%20Management%20of%20Thunderstorm%20%26%20Lightning-Squall-Dust-Hailstorm%20%26%20Strong%20Winds.pdf", "P", "2019"],
+  nk_949:    ["News Karnataka: Bengaluru loses 949 trees and over 2,000 branches to rain and storms (GBA)", "https://newskarnataka.com/bengaluru/bengaluru-loses-949-trees-and-over-2000-branches-to-rain-and-storms/31052026/", "N", "31 May 2026"],
+  nk_asm:    ["News Karnataka: 8 deaths in 9,894 tree and branch falls in three years (Assembly answer)", "https://newskarnataka.com/bengaluru/bengaluru-records-8-deaths-in-9894-tree-and-branch-falls-in-three-years/10122026/", "N", "10 Dec 2026"],
+  dh_bescom: ["Deccan Herald: 118 deaths in 6 months due to electrical mishaps under BESCOM (KERC filing)", "https://www.deccanherald.com/india/karnataka/bengaluru/shocking-statistics-118-deaths-in-6-months-due-to-electrical-mishaps-under-bescom-3481013", "N", "7 Apr 2025"],
+  dte_hl:    ["Down To Earth: India updates disaster list to include heatwaves and lightning", "https://www.downtoearth.org.in/climate-change/india-updates-disaster-list-to-include-heatwaves-and-lightning-after-finance-commission-push", "N", "7 Aug 2026"],
+  hap2425:   ["Karnataka State Heat Wave Action Plan 2024-25 (KSDMA)", "https://ksndmc.org/Content/Documents/General/Heat%20Wave%20Action%20Plan%202024-25.pdf", "P", "Mar 2024"],
+  hap2526:   ["Karnataka State Heat Wave Action Plan 2025-26 (KSDMA)", "https://ksndmc.org/Content/Documents/General/English-Heat%20Wave%20Action%20Plan%202025-26.pdf", "P", "Mar 2025"],
+  imd_ext:   ["IMD Bengaluru climatological normals and extremes", "https://mausam.imd.gov.in/bengaluru/mcdata/Extremes.pdf", "P", "1991 to 2020"],
+  oi_2016:   ["Oneindia: Bengaluru sizzles at 39.2 C, breaks 85-year record", "https://www.oneindia.com/bengaluru/bengaluru-sizzles-at-39-2-degrees-celsius-breaks-85-yr-old-record-2079769.html", "N", "Apr 2016"],
+  nk_kia26:  ["News Karnataka: Bengaluru airport hits 38.2 C", "https://newskarnataka.com/bengaluru/bengaluru-airport-hits-scorching-38-2c-as-heat-peaks/30042026/", "N", "30 Apr 2026"],
+  lst_fr:    ["Sarif et al., Frontiers in Ecology and Evolution: Bengaluru land surface temperature 1989 to 2019", "https://www.frontiersin.org/articles/10.3389/fevo.2022.901156/full", "P", "18 May 2022"],
+  lst_isprs: ["Jyothi and Mesapam, ISPRS Archives: Bengaluru LST hotspots 2004 to 2024", "https://isprs-archives.copernicus.org/articles/XLVIII-M-10-2025/155/2026/isprs-archives-XLVIII-M-10-2025-155-2026.pdf", "P", "2026"],
+  mausam_tr: ["Dhanya et al., MAUSAM 76(2): temperature trends Bengaluru Urban 1980 to 2022", "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/6620", "P", "1 Apr 2025"],
+  ncrb_heat: ["Lok Sabha reply (PIB): NCRB heat/sun stroke deaths by state 2018 to 2022", "https://pib.gov.in/PressReleasePage.aspx?PRID=2158403", "P", "2025"],
+  an_hs26:   ["Asianet Newsable: ten suspected heatstroke cases in Bengaluru", "https://newsable.asianetnews.com/karnataka-news/bengaluru-heatwave-alert-ten-suspected-heatstroke-cases-reported-health-department-warns-articleshow-svh989h", "N", "18 Apr 2026"],
+  print_hs:  ["ThePrint: Karnataka health dept mandates heatstroke units across hospitals", "https://theprint.in/india/karnataka-health-dept-mandates-heat-stroke-units-across-hospitals/2913606/", "N", "24 Apr 2026"],
+  ndma_cool: ["NDMA Guidelines for Cooling Centres", "https://ghhin.org/wp-content/uploads/NDMA-Cooling-centre-guidelines.pdf", "P", "May 2025"],
+  cm_hap:    ["Citizen Matters: Bengaluru failed to beat the heat (no city HAP)", "https://citizenmatters.in/bengaluru-failed-to-beat-the-heat-how-localised-approach-could-help-in-the-future/", "N", "undated"],
+  wri_bcap:  ["WRI India: Bengaluru Climate Action and Resilience Plan (BCAP)", "https://wri-india.org/initiatives/bengaluru-climate-action-and-resilience-plan-bcap", "P", "read 18 Dec 2026"],
+  wri_rel:   ["WRI India release: Bengaluru's first climate action plan launched", "http://wri-india.org/media/release-bengalurus-first-ever-climate-action-plan-launched", "P", "30 Nov 2023"],
+  wri_yr1:   ["WRI India: one year of grounding Bengaluru's climate vision", "http://wri-india.org/perspectives/beyond-blueprint-one-year-grounding-bengalurus-climate-vision", "P", "27 Nov 2024"],
+  cm_cac:    ["Citizen Matters: interview with Climate Action Cell chair", "https://citizenmatters.in/?p=81869", "N", "11 Mar 2025"],
+  dh_bcap:   ["Deccan Herald: Bengaluru's climate plan takes off amid familiar challenges", "https://deccanherald.com/india/karnataka/bengaluru/bengalurus-climate-plan-takes-off-amid-familiar-challenges-3095000", "N", "2024"],
+  mg_wcap:   ["Mongabay: ward-level plans bring climate action closer to communities", "https://india.mongabay.com/2026/03/ward-level-plans-bring-climate-action-closer-to-communities/", "N", "18 Mar 2026"],
+  tbi_wcap:  ["The Better India: Bengaluru ward-level climate action plans", "https://thebetterindia.com/governance/bengaluru-ward-level-climate-action-plans-drainage-urban-greening-12822275", "N", "19 Nov 2026"],
+  cm_wcap:   ["Citizen Matters: Bengaluru is building ward-level climate action plans", "https://citizenmatters.in/bengaluru-is-building-ward-level-climate-action-plans-here-is-how/", "N", "18 Dec 2025"],
+  dh_gba28:  ["Deccan Herald: GBA outlines Rs 28 crore plan focused on climate action", "https://www.deccanherald.com/india/karnataka/bengaluru/gba-outlines-rs-28-crore-plan-focused-on-climate-action-in-bengaluru-3980225", "N", "2026"],
+  ksapcc:    ["Karnataka State Action Plan on Climate Change, Version 2 (EMPRI)", "https://napccindia.moef.gov.in/resources/pdfs/karnataka-sapcc-2.0.pdf", "P", "2021"],
+  dte_ksapcc:["Down To Earth: Centre greenlights Karnataka climate action plan after 3-year wait", "https://www.downtoearth.org.in/climate-change/centre-finally-greenlights-karnataka-climate-action-plan-after-3-year-wait-but-implementation-is-key-96244", "N", "20 May 2024"],
+  dh_bcapt:  ["Deccan Herald: action plan to help Bengaluru become carbon neutral by 2050", "https://www.deccanherald.com/india/karnataka/bengaluru/govt-action-plan-to-help-bengaluru-become-carbon-neutral-by-2050-2772580", "N", "Dec 2023"]
 },
 
 // ---------- End goal and watch list ----------
@@ -157,6 +189,15 @@ watch: [
   {L:"Money", w:"World Bank loan money flowing", now:"USD 0 committed in registry", tgt:"USD 426 m committed and disbursing", basis:"Board approval 23 Jun 2025", st:"warning", next:"World Bank registry", s:["wb_api","wb_pr"]},
   {L:"Money", w:"Bengaluru share of state disaster funds published", now:"Not published", tgt:"Published every year", basis:"RTI Act s.4(1)(b) proactive disclosure", st:"warning", next:"Revenue Dept (DM) disclosures", s:["rti","pib_sdrf"]},
   {L:"Money", w:"Relief paid per event published", now:"1 of the last 4 events (2022 only)", tgt:"Every event", basis:"RTI Act s.4(1)(b)", st:"warning", next:"After each event", s:["dh_comp22","rti"]},
+  {L:"Heat", w:"Bengaluru heat action plan with a named nodal officer", now:"None; state plan has a 4-line GBA section, no officer", tgt:"City or megacity heat plan", basis:"State Heat Wave Action Plans 2024-25 and 2025-26: a megacity plan for Bengaluru should be developed", st:"critical", next:"Before heat season, 1 Mar 2027", s:["hap2425","hap2526","hap26"]},
+  {L:"Heat", w:"Suspected heat deaths investigated, coded and published", now:"No Bengaluru figure published", tgt:"Every suspected death coded (ICD-10 T67, X30) and reported", basis:"Karnataka Heat Action Plan 2026 s.6.5", st:"critical", next:"Heat season Mar to Jun 2027", s:["hap26"]},
+  {L:"Heat", w:"Cooling centres near heat hotspots", now:"None found", tgt:"Within 0.5 km of hotspots, 20 L water per person per day", basis:"NDMA Guidelines for Cooling Centres 2025", st:"critical", next:"Heat season Mar to Jun 2027", s:["ndma_cool"]},
+  {L:"Heat", w:"Heat plan post-season review published", now:"None found for 2024, 2025 or 2026", tgt:"Post-season report to an external review committee", basis:"Karnataka Heat Action Plan 2026 s.3.5", st:"warning", next:"Jun to Jul 2027", s:["hap26"]},
+  {L:"Storms", w:"Lightning conductors on buildings of ground plus two floors and above", now:"No GBA or BBMP audit found", tgt:"Mandatory on all such buildings", basis:"NDMA Thunderstorm and Lightning Guidelines 2019; State plan 2025-26", st:"critical", next:"Corporation building audits", s:["ndma_tlsd","tlap"]},
+  {L:"Storms", w:"Pre-monsoon tree, hoarding and old-structure safety drive reported", now:"Tree falls rose from 351 to 1,430 a year; no drive report found", tgt:"Drive conducted and reported each season", basis:"NDMA Thunderstorm and Lightning Guidelines 2019", st:"warning", next:"Pre-monsoon Apr to May 2027", s:["ndma_tlsd","nk_asm"]},
+  {L:"Storms", w:"Reliable record of lightning and storm losses", now:"CAG: state lightning death data unreliable", tgt:"IT system collating human and animal losses", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"Next CAG report", s:["cag25_7"]},
+  {L:"Climate", w:"Climate cells in the five corporations", now:"0 found of 5 (one cell in GBA)", tgt:"A climate cell in each implementing body, city corporations included", basis:"Karnataka State Action Plan on Climate Change v2, Ch 8", st:"critical", next:"Corporation orders", s:["ksapcc","tbi_wcap"]},
+  {L:"Climate", w:"Climate action plan adopted and tracked", now:"Launched Nov 2023; no adoption order, no progress report found", tgt:"Progress dashboard", basis:"Climate Action Cell chair's commitment, Mar 2025", st:"warning", next:"GBA or corporation orders", s:["wri_rel","cm_cac"]},
   {L:"Outcome", w:"Official toll of rain-linked deaths", now:"No official 2026 total (news tally 12+)", tgt:"Published official count", basis:"SDRF ex gratia is paid per death, so the count exists", st:"critical", next:"Revenue Dept or GBA", s:["tnm_apr26","sdrf_norm"]}
 ],
 
@@ -322,8 +363,11 @@ plans: [
   {p:"State DM Plan", st:"partial", d:"Prepared yearly but skipped 2017-18 and 2018-19; latest year named by CAG is 2021-22", s:["cag25_2"]},
   {p:"State DM Rules under DM Act", st:"missing", d:"None notified; HC criticised the gap in 2019", s:["udaya_rules"]},
   {p:"State Flood Action Plan", st:"partial", d:"Issued 2021; promised floodplain zoning law never enacted", s:["cag25_5"]},
-  {p:"Karnataka Heat Action Plan 2026", st:"exists", d:"Has a Greater Bengaluru section (3.2.5)", s:["hap26"]},
-  {p:"Bengaluru Climate Action Plan", st:"exists", d:"BBMP with WRI India; has a disaster sector", s:["bcap"]},
+  {p:"Karnataka Heat Action Plan 2026", st:"partial", d:"File titled draft; Greater Bengaluru section is 4 lines with no officer or city actions", s:["hap26"]},
+  {p:"Karnataka Lightning Action Plan 2025-26", st:"exists", d:"Repeats NDMA duty: lightning conductors on ground plus two and above", s:["tlap"]},
+  {p:"Bengaluru Climate Action and Resilience Plan", st:"partial", d:"Launched Nov 2023 with a Disaster Management sector; no adoption order; no progress report", s:["wri_rel","dh_bcap"]},
+  {p:"Karnataka State Action Plan on Climate Change v2", st:"exists", d:"Approved by Centre 2024; no Bengaluru-specific action", s:["ksapcc","dte_ksapcc"]},
+  {p:"Ward climate action plans (5 pilot wards)", st:"partial", d:"One ward per corporation; awaiting corporation budget approval", s:["mg_wcap","tbi_wcap"]},
   {p:"Bengaluru Urban district DM plan", st:"unknown", d:"Current year and text not found", s:[]},
   {p:"Urban DM Plan (s.41A)", st:"missing", d:"Not found", s:["dm_amend"]},
   {p:"Corporation DM plans x5 (s.270)", st:"missing", d:"None found gazetted", s:["gba_act"]},
@@ -543,8 +587,144 @@ nf: [
   "Reconciliation of 369 and 336 ward counts",
   "Full D'Cunha commission report (only 4 pages public)",
   "Annual tree fall, fire death and pothole death series for the city",
-  "Official stormwater drain (raja kaluve) map as open data; map uses OSM drains as a stand-in"
+  "Official stormwater drain (raja kaluve) map as open data; map uses OSM drains as a stand-in",
+  "Ward-level heat or land surface temperature data for GBA",
+  "Bengaluru heat deaths and heat-illness counts, any year",
+  "IMD heatwave-day counts for Bengaluru Urban",
+  "Storm-only electrocution deaths; BESCOM outage counts per storm",
+  "Lightning conductor audit of GBA schools and public buildings",
+  "Climate Action Cell constitution order, staff and steering committee",
+  "Full text of the climate action plan's Disaster Management sector actions and numeric targets",
+  "Water scarcity and earthquake preparedness (not yet researched)"
 ],
+// ---------- Hazard coverage matrix ----------
+// cell: [tone, text, sources]. tone: good | warning | critical | neutral
+hazCols: ["Record", "Warning", "Plan", "Money", "Owner", "Death count"],
+hazards: [
+  {h:"Flood", c:[
+    ["warning","Spot list 209 (May 2025); no 2026 GBA list",["tnm_may25"]],
+    ["warning","100 rain gauges, app; model absent, 49 of 100 sensors dead",["ksndmc_uf","cag25_5"]],
+    ["warning","State flood plan 2021; no city SOP or corporation plan",["cag25_5","gba_act"]],
+    ["warning","Rs 238.72 cr sanctioned (NDMF); spending NF; World Bank loan not committed",["dh_ndmf","wb_api"]],
+    ["good","Corporations own drains (GBA Act s.15)",["gba_act"]],
+    ["critical","No official toll",[]]]},
+  {h:"Heat", c:[
+    ["warning","Peaks reported; no heatwave-day count",["ksndmc_24","hap2526"]],
+    ["warning","Station thresholds in HAP 2026; city alert count NF",["hap26"]],
+    ["critical","State plan only; GBA section 4 lines, no officer",["hap26"]],
+    ["warning","SDRF eligible since Feb 2026; GBA spend NF",["hap26","dte_hl"]],
+    ["warning","GBA DM Authority named; no officer",["hap26"]],
+    ["critical","Bengaluru heat deaths NF",["an_hs26"]]]},
+  {h:"Storms (lightning, wind, hail, tree fall)", c:[
+    ["warning","Tree falls by year (Assembly); lightning strikes by district",["nk_asm","tlap"]],
+    ["warning","Lightning app and SMS; CAG: not location specific",["tlap","cag25_7"]],
+    ["warning","State lightning plan 2025-26; no city plan",["tlap"]],
+    ["warning","Lightning SDRF eligible 2026-31",["dte_hl"]],
+    ["warning","Tree officer, BESCOM, corporations; no single owner",["hc_tree","dh_bescom"]],
+    ["warning","Lightning deaths by district; storm electrocutions NF",["tlap"]]]},
+  {h:"Fire", c:[
+    ["warning","Partial: 13 deaths Jan to May 2024",["dh_fire24"]],
+    ["neutral","Not applicable",[]],
+    ["critical","Yearly fire hazard plan required (s.270); none found",["gba_act"]],
+    ["warning","Rs 7.69 cr rescue funds unspent (CAG)",["cag25_es"]],
+    ["good","Fire and Emergency Services; NOC for 21 m and above",["prs_fire23"]],
+    ["critical","No annual city series",[]]]},
+  {h:"Building and wall collapse", c:[
+    ["warning","Events only (Babusapalya 9, Bowring wall 7)",["dh_babu","tnm_apr26"]],
+    ["neutral","Not applicable",[]],
+    ["warning","Hospital building audit ordered Apr 2026",["tnm_apr26"]],
+    ["neutral","Not found",[]],
+    ["good","Corporations sanction buildings (bye-laws)",["gba_act"]],
+    ["critical","No annual series",[]]]},
+  {h:"Crowd crush", c:[
+    ["good","Stampede: 11 dead, commission report",["tnm_stamp"]],
+    ["neutral","Not applicable",[]],
+    ["warning","High Court SOP in force; Crowd Bill pending",["bb_stamp","prs_crowd"]],
+    ["neutral","Not found",[]],
+    ["good","Police; organisers liable under SOP",["bb_stamp"]],
+    ["good","Known (11)",["tnm_stamp"]]]},
+  {h:"Water scarcity", c:[
+    ["warning","2024 figures conflict (CM vs BWSSB)",["water24"]],
+    ["neutral","Not yet researched",[]],
+    ["neutral","Not yet researched",[]],
+    ["neutral","Not yet researched",[]],
+    ["good","BWSSB (GBA member)",["gba_act"]],
+    ["neutral","Not applicable",[]]]},
+  {h:"Earthquake", c:[
+    ["good","Seismic Zone II; M3.0 Oct 2026, no damage",["bmtpc","quake26"]],
+    ["neutral","Not yet researched",[]],
+    ["neutral","Not yet researched",[]],
+    ["neutral","Not yet researched",[]],
+    ["neutral","Not yet researched",[]],
+    ["good","No deaths recorded",["quake26"]]]}
+],
+
+// ---------- Heat ----------
+heatMax: [
+  {y:"2017", v:39.6},{y:"2018", v:38.1},{y:"2019", v:39.9},{y:"2020", v:38.9},
+  {y:"2021", v:38.9},{y:"2022", v:39.7},{y:"2023", v:38.9},{y:"2024", v:41.8}
+],
+heatMaxNote:"Highest reading at any KSNDMC station in Bengaluru Urban district each year (dense telemetric network, so higher than the IMD City observatory). 2024 peak: 41.8 C at Hesaraghatta, 29 Apr. IMD April normal maximum (1991 to 2020): 34.1 C. City observatory record: 39.2 C, 25 Apr 2016.",
+lst: [{y:"1989", v:32.52},{y:"2004", v:36.47},{y:"2019", v:38.22}],
+lstNote:"Mean land surface temperature from Landsat (daytime). Built-up surface grew from 3.9% to 24.9% of the study area. The central city is cooler in daytime than the periphery; hotspots include Makali, Bommasandra, HAL industrial area and the Outer Ring Road periphery. No ward-level heat data is published.",
+heatFacts: [
+  {k:"Trend, Bengaluru Urban 1980 to 2022", v:"Cooler days, warmer nights (max falling, min rising)", s:["mausam_tr"]},
+  {k:"Heat/sun stroke deaths, Karnataka (NCRB) 2018 to 2022", v:"0, 4, 1, 0, 2", s:["ncrb_heat"]},
+  {k:"Suspected heatstroke cases, Bengaluru, 1 Mar to 16 Apr 2026", v:"10, none fatal (news)", s:["an_hs26"]},
+  {k:"Heatwave in SDRF/NDRF notified list", v:"From MHA letter 12 Feb 2026 (2026 to 2031)", s:["hap26","dte_hl"]},
+  {k:"Heatstroke beds required (state circular, 1 Mar to 31 Jul)", v:"CHC 2, taluk hospital 5, district hospital 10 (news)", s:["print_hs"]},
+  {k:"Cooling centre standard (NDMA 2025)", v:"Within 0.5 km of hotspots; 20 L water per person per day", s:["ndma_cool"]},
+  {k:"Bengaluru city heat action plan", v:"None found, drafted or announced", s:["cm_hap"]}
+],
+hapCompare: [
+  ["Issued by","KSDMA","KSDMA","Not printed; file metadata says DRAFT"],
+  ["Bengaluru chapter","No; says a megacity plan should be developed","No; same wording","Yes: 4 lines; GBA DM Authority led by Chief Commissioner"],
+  ["Named Bengaluru officer","No","No","No"],
+  ["Thresholds","IMD colour codes","IMD colour codes","IMD zone criteria plus KSNDMC station percentiles"],
+  ["City actions","Generic list for municipal corporations","Same","Generic ULB row; labour SOP; cooling spaces"],
+  ["Review report","None found","None found","Promised post-season review; none found"]
+],
+
+// ---------- Storms ----------
+lightningKA: [{y:"2018",v:107},{y:"2019",v:105},{y:"2020",v:75},{y:"2021",v:95},{y:"2022",v:113},{y:"2023",v:66},{y:"2024",v:80}],
+strikesBU: [{y:"2020",v:2931},{y:"2021",v:2822},{y:"2022",v:3161},{y:"2023",v:1433},{y:"2024",v:753}],
+treeFalls: [{y:"2024-25",v:351},{y:"2025-26",v:1121},{y:"2026-27 (to Dec)",v:1430}],
+stormFacts: [
+  {k:"Lightning deaths, Bengaluru Urban, 2011 to 2024", v:"4 (rank 29 of 31 districts)", s:["tlap"]},
+  {k:"Trees down, 29 Apr to 29 May 2026 (GBA)", v:"949 trees, 2,066 branches; West corporation 330", s:["nk_949"]},
+  {k:"Deaths from tree and branch falls, 3 years (Assembly)", v:"8 dead, 21 injured", s:["nk_asm"]},
+  {k:"Electrical accident deaths, BESCOM area, Apr to Oct 2024", v:"118 (8 districts; not storm-only)", s:["dh_bescom"]},
+  {k:"CAG on lightning loss data", v:"Unreliable; no action on 2022 plan as of Aug 2024", s:["cag25_7"]},
+  {k:"NDMA duty for local bodies", v:"Lightning conductors mandatory on ground plus two and above", s:["ndma_tlsd"]},
+  {k:"Lightning in SDRF/NDRF notified list", v:"Added for 2026 to 2031", s:["dte_hl"]}
+],
+
+// ---------- Climate governance ----------
+climate: [
+  {k:"Bengaluru Climate Action and Resilience Plan", v:"Launched 27 Nov 2023 by BBMP with WRI India and C40; net zero by 2050; 266 actions, 7 sectors incl. Disaster Management", s:["wri_rel","wri_bcap"]},
+  {k:"Adoption", v:"No council resolution or government order found; targets reported to lack legal backing", s:["dh_bcap"]},
+  {k:"Climate Action Cell", v:"Set up early 2024 under BBMP; now in GBA Forest, Environment and Climate Change department. Order, staff and steering committee: NF", s:["wri_bcap","cm_cac","dh_gba28"]},
+  {k:"Money", v:"Rs 28 crore in BBMP 2025-26 budget for the plan; GBA split it into 22 components", s:["cm_wcap","dh_gba28"]},
+  {k:"Ward climate plans", v:"5 pilot wards, one per corporation (Shantinagar, Jakkur, Begur, Vijinapura, Nalwadi Krishnaraja Wadiyar); include disaster preparedness; await corporation budgets", s:["mg_wcap","tbi_wcap"]},
+  {k:"State climate plan v2", v:"EMPRI, 2021; approved by Centre 2024; recommends a climate cell in every implementing body including city corporations", s:["ksapcc","dte_ksapcc"]},
+  {k:"Progress report", v:"None found; a dashboard was promised in Mar 2025", s:["cm_cac"]}
+],
+bcapTargets: [
+  ["Net zero","2050","Stated by WRI (primary)"],
+  ["Emissions 16% / 26% / 56% below 2019","2030 / 2040 / 2050","News only; WRI said interim targets were still to be set"],
+  ["Green cover and permeable surface 40% of city","2040","News only"],
+  ["Tree canopy +10% / +20%","2030 / 2040","News only"],
+  ["Disaster Management sector actions","NF","Action list not accessible"]
+],
+links: [
+  {a:"Heat Action Plan 2026", b:"Climate Action Plan or Cell", r:"no reference", s:["hap26"]},
+  {a:"Climate Action Plan", b:"GBA Act s.270 disaster plans", r:"no reference", s:[]},
+  {a:"Climate Action Plan", b:"Urban DM Authority", r:"no reference", s:[]},
+  {a:"Heat Action Plan 2026", b:"State Climate Action Plan", r:"aligned", s:["hap26"]},
+  {a:"World Bank programme", b:"Bengaluru Climate Action Plan", r:"aligned", s:["wb_pid"]},
+  {a:"Ward climate plans", b:"Climate Action Plan targets", r:"aligned", s:["cm_wcap"]}
+],
+
 mapLayers: {
   wards:{src:"opencity_w", lic:"GBA via OpenCity (labelled CC0 by bharatlas)"},
   corps:{src:"bharatlas", lic:"GBA via OpenCity / bharatlas"},
