@@ -1,0 +1,112 @@
+{
+ "fetched": "18 Dec 2026 13:25 UTC",
+ "errors": [],
+ "alerts": [
+  {
+   "text": "Very High Forest Fire Risk is likely to occur over forest area near you, in next 7 days.Source : FSI",
+   "time": "Thu, 10 Dec 2026 08:46:14 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796890884286019",
+   "bengaluru": false
+  },
+  {
+   "text": "Thunder shower with strong wind is likely to occur at isolated places over Bagalakote, Belagavi, Chamarajanagara, Dakshina Kannada, Dharwad, Hassan, Kodagu, Mandya, Mysuru in next 3 hours.Source : IMD Bengaluru",
+   "time": "Fri, 27 Nov 2026 14:13:57 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795788586006019",
+   "bengaluru": false
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಚಾಮರಾಜನಗರ, ಚಿಕ್ಕಮಗಳೂರು, ದಕ್ಷಿಣ ಕನ್ನಡ, ಹಾಸನ, ಕೊಡಗು, ಮಂಡ್ಯ, ಮೈಸೂರು, ರಾಮನಗರ, ಶಿವಮೊಗ್ಗ, ಉಡುಪಿಯಲ್ಲಿ ಕೆಲವೆಡೆ ಗುಡುಗು ಸಹಿತ ಸಾಧಾರಣ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆ ಇದೆ.",
+   "time": "Thu, 26 Nov 2026 10:34:00 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795689047844019",
+   "bengaluru": false
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಚಿಕ್ಕಮಗಳೂರು, ದಕ್ಷಿಣ ಕನ್ನಡ, ಕೊಡಗು ಮತ್ತು ಮೈಸೂರು ಜಿಲ್ಲೆಗಳ ಒಂದೆರಡು ಕಡೆಗಳಲ್ಲಿ ಗುಡುಗು ಸಹಿತ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆಯಿದೆ.ಮೂಲ: ಐಎಂಡಿ (IMD) ಬೆಂಗಳೂರು",
+   "time": "Wed, 25 Nov 2026 14:46:12 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795617666706019",
+   "bengaluru": false
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ, ಬೆಂಗಳೂರು ನಗರ, ಮಂಡ್ಯ ಮತ್ತು ರಾಮನಗರ ಜಿಲ್ಲೆಗಳ ಒಂದೆರಡು ಕಡೆಗಳಲ್ಲಿ ಗುಡುಗು ಸಹಿತ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆಯಿದೆ.",
+   "time": "Sat, 07 Nov 2026 16:00:15 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1794065348854019",
+   "bengaluru": true
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ, ಬೆಂಗಳೂರು ನಗರದಲ್ಲಿ ಒಂದು ಅಥವಾ ಎರಡು ಸ್ಥಳಗಳಲ್ಲಿ ಸಿಡಿಲು ಸಹಿತ ಗುಡುಗು ಸಹಿತ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆ ಇದೆ. ಮೂಲ: ಐಎಂಡಿ (IMD) ಬೆಂಗಳೂರು",
+   "time": "Sat, 07 Nov 2026 11:03:05 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1794049259159019",
+   "bengaluru": true
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಚಾಮರಾಜನಗರ ಮತ್ತು ದಕ್ಷಿಣ ಕನ್ನಡದ ಒಂದೆರಡು ಕಡೆಗಳಲ್ಲಿ ಗುಡುಗು ಸಹಿತ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆಯಿದೆ. ಮೂಲ: ಐಎಂಡಿ (IMD) ಬೆಂಗಳೂರು",
+   "time": "Sat, 07 Nov 2026 10:49:54 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1794048429071019",
+   "bengaluru": false
+  },
+  {
+   "text": "Thunderstorm with Lightning is likely to occur at isolated places over Chikkamagaluru, Dakshina Kannada, Shivamogga and Udupi districts during next 3 hours. Source: IMD Bangalore.",
+   "time": "Fri, 06 Nov 2026 13:43:53 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1793972517922019",
+   "bengaluru": false
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ, ಬೆಂಗಳೂರು ನಗರ, ಚಾಮರಾಜನಗರ, ಚಿಕ್ಕಬಳ್ಳಾಪುರ, ಚಿಕ್ಕಮಗಳೂರು, ದಕ್ಷಿಣ ಕನ್ನಡ, ಕೊಡಗು, ಕೋಲಾರ, ಮೈಸೂರು ಮತ್ತು ತುಮಕೂರು ಜಿಲ್ಲೆಗಳಲ್ಲಿ ಪ್ರತ್ಯೇಕ ಸ್ಥಳಗಳಲ್ಲಿ ಗುಡುಗು ಸಹಿತ ಸಿಡಿಲ",
+   "time": "Fri, 06 Nov 2026 10:30:08 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1793960739396019",
+   "bengaluru": true
+  },
+  {
+   "text": "ಮುಂದಿನ 3 ಗಂಟೆಗಳಲ್ಲಿ ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ, ಬೆಂಗಳೂರು ನಗರ, ಚಿಕ್ಕಬಳ್ಳಾಪುರ, ದಕ್ಷಿಣ ಕನ್ನಡ, ಕೋಲಾರ ಮತ್ತು ತುಮಕೂರು ಜಿಲ್ಲೆಗಳ ಒಂದೆರಡು ಕಡೆಗಳಲ್ಲಿ ಗುಡುಗು ಸಹಿತ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆಯಿದೆ. Source :- IMD Bengaluru",
+   "time": "Thu, 05 Nov 2026 14:01:05 GMT",
+   "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1793887083506019",
+   "bengaluru": true
+  }
+ ],
+ "alerts_src": "https://sachet.ndma.gov.in/cap_public_website/rss/rss_karnataka.xml",
+ "aqi": [
+  {
+   "station": "Hombegowda Nagar, Bengaluru - KSPCB",
+   "aqi": 126,
+   "param": "PM2.5",
+   "time": "18-12-2026 18:00:00"
+  },
+  {
+   "station": "Jayanagar 5th Block, Bengaluru - KSPCB",
+   "aqi": 120,
+   "param": "PM2.5",
+   "time": "18-12-2026 18:00:00"
+  },
+  {
+   "station": "Shivapura_Peenya, Bengaluru - KSPCB",
+   "aqi": 113,
+   "param": "PM10",
+   "time": "18-12-2026 18:00:00"
+  },
+  {
+   "station": "Silk Board, Bengaluru - KSPCB",
+   "aqi": 111,
+   "param": "PM10",
+   "time": "18-12-2026 18:00:00"
+  },
+  {
+   "station": "Hebbal, Bengaluru - KSPCB",
+   "aqi": 110,
+   "param": "PM10",
+   "time": "18-12-2026 18:00:00"
+  },
+  {
+   "station": "Bapuji Nagar, Bengaluru - KSPCB",
+   "aqi": 91,
+   "param": "PM10",
+   "time": "18-12-2026 18:00:00"
+  },
+  {
+   "station": "BTM Layout, Bengaluru - CPCB",
+   "aqi": 86,
+   "param": "PM10",
+   "time": "18-12-2026 18:00:00"
+  }
+ ],
+ "aqi_src": "https://airquality.cpcb.gov.in/caaqms/rss_feed"
+}

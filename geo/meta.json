@@ -1,0 +1,70 @@
+{
+ "points": {
+  "flood_prone_points": {
+   "source_total": 70,
+   "inside_gba": 70,
+   "dropped_zero_coords": 0,
+   "dropped_outside_gba": 0,
+   "ward_retagged": 1
+  },
+  "flood_vulnerable_points": {
+   "source_total": 200,
+   "inside_gba": 198,
+   "dropped_zero_coords": 0,
+   "dropped_outside_gba": 2,
+   "ward_retagged": 0
+  },
+  "fire_stations": {
+   "source_total": 21,
+   "inside_gba": 18,
+   "dropped_zero_coords": 0,
+   "dropped_outside_gba": 3,
+   "ward_retagged": 0
+  },
+  "lakes_bbmp_points": {
+   "source_total": 207,
+   "inside_gba": 183,
+   "dropped_zero_coords": 2,
+   "dropped_outside_gba": 22,
+   "ward_retagged": 0
+  }
+ },
+ "ac_spatial": {
+  "156": 5,
+  "155": 7,
+  "150": 3,
+  "157": 4,
+  "158": 8,
+  "159": 2,
+  "160": 7,
+  "151": 12,
+  "152": 11,
+  "177": 0,
+  "175": 18,
+  "172": 15,
+  "174": 20,
+  "161": 10,
+  "163": 16,
+  "162": 6,
+  "164": 20,
+  "168": 7,
+  "170": 4,
+  "169": 11,
+  "173": 7,
+  "171": 1,
+  "167": 11,
+  "166": 7,
+  "154": 39,
+  "165": 3,
+  "153": 11,
+  "176": 2
+ },
+ "corp_area_sqkm": {
+  "North": 159.6,
+  "West": 163.3,
+  "East": 163.3,
+  "South": 151.9,
+  "Central": 77.7
+ },
+ "gba_area_sqkm": 715.9
+}

@@ -1,0 +1,16 @@
+name: links
+# Weekly check of every source URL in data/data.js. Reports dead links (404, 410, DNS); bot blocks (403) are listed separately.
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: python3 -I tools/check_links.py
