@@ -182,6 +182,7 @@ SRC: {
   udaya_fire:["Udayavani: 52 more fire stations needed in Bengaluru", "https://udayavani.com/english-news/52-more-fire-stations-needed-in-bengaluru", "N", "2023"],
   dh_fire79: ["Deccan Herald: fire forces' nightmare (SFAC norm, 79 stations)", "https://www.deccanherald.com/india/karnataka/bengaluru/fire-forces-nightmare-2240555", "N", "2023"],
   sachet_ka: ["NDMA SACHET public alert feed, Karnataka", "https://sachet.ndma.gov.in/cap_public_website/rss/rss_karnataka.xml", "P", "live"],
+  cpcb_cat:  ["CPCB National Air Quality Index: categories and health impacts", "https://cpcb.nic.in/National-Air-Quality-Index/", "P", "2014"],
   cpcb_aqi:  ["CPCB CAAQMS hourly AQI feed", "https://airquality.cpcb.gov.in/caaqms/rss_feed", "P", "live"],
   cm_megha:  ["Citizen Matters: Bengaluru's flood alert system good for rescue, not prevention", "https://citizenmatters.in/bengalurus-flood-alert-system-good-for-rescue-not-prevention/", "N", "2025"],
   print_108: ["ThePrint: Karnataka launches command centre for emergency ambulances", "https://theprint.in/india/karnataka-launches-centralised-command-and-control-centre-for-emergency-ambulance-services/2941051/", "N", "May 2026"],
@@ -251,13 +252,12 @@ watch: [
 
 // ---------- Status strip ----------
 status: [
-  {k:"Elected council", v:"None", d:"since 10 Sep 2020", tone:"critical", s:["tnm_sc1","tnm_sc5"]},
-  {k:"Civic polls (SC)", v:"Dec 2026 order", d:"14 Dec: SC asked for a schedule; bench floated 15 Feb 2027. Recheck after each hearing", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
-  {k:"Urban DM Authority", v:"No gazette found", d:"set up for BBMP Jul 2025; HAP 2026 names a GBA-area authority", tone:"warning", s:["dh_udma","pib_udma"]},
-  {k:"Corporation DM plans", v:"None found", d:"s.270 requires one each year, gazetted", tone:"critical", s:["gba_act"]},
-  {k:"Season", v:"Post monsoon", d:"next pre-monsoon desilting deadline 31 Mar 2027 (NDMA)", tone:"neutral", s:["ndma_uf"]}
+  {k:"Elected council", v:"None", d:"DAYS_SINCE:2020-09-10", tone:"critical", s:["tnm_sc1","tnm_sc5"]},
+  {k:"Civic polls", v:"Ordered for Dec 2026", d:"Supreme Court; 16 Dec outcome not found", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
+  {k:"Urban DM Authority", v:"No gazette notice", d:"Set up for BBMP, Jul 2025", tone:"warning", s:["dh_udma","pib_udma"]},
+  {k:"Corporation DM plans", v:"0 of 5 found", d:"Required every year (s.270)", tone:"critical", s:["gba_act"]},
+  {k:"Drain desilting due", v:"31 Mar 2027", d:"DAYS_UNTIL:2027-03-31", tone:"neutral", s:["ndma_uf"]}
 ],
-
 // ---------- KPI tiles ----------
 kpis: [
   {v:"43", k:"deaths in 9 disaster events, 2022 to 2026", n:"News reports. Rain and storms 27, crowd crush 11, fire 5. No official series exists.", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25"], t:"N"},

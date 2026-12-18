@@ -153,7 +153,9 @@ $("#headline").textContent = D.headline;
 $("#headlineCalc").textContent = D.headlineCalc.text;
 cite("Headline", "Drain encroachments cleared, rate and years left (computed)", "about 2,330 of 4,300; about 122 a year; about 16 years", D.headlineCalc.s);
 $("#draft").hidden = !D.headlineDraft;
-$("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v + " (" + s.d + ")", s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(s.d)}</span></div>`; }).join("");
+const dayMs = 864e5, today = new Date(new Date().toDateString());
+const dayText = (d) => { const m = /^DAYS_(SINCE|UNTIL):(.+)$/.exec(d); if (!m) return d; const n = Math.round((m[1] === "SINCE" ? today - new Date(m[2]) : new Date(m[2]) - today) / dayMs); return m[1] === "SINCE" ? `for ${n.toLocaleString("en-IN")} days (since ${new Date(m[2]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })})` : n >= 0 ? `in ${n} days (NDMA rule)` : `${-n} days ago (NDMA rule)`; };
+$("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v, s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(dayText(s.d))}</span></div>`; }).join("");
 $("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi" data-tip="${esc(k.n)}"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div></div>`; }).join("");
 bindTips($("#kpis"));
 
@@ -462,21 +464,39 @@ D.capacity.forEach((f) => cite("People: capacity", f.k, f.v, f.s));
 D.water.forEach((f) => cite("People: water and disease", f.k, f.v, f.s));
 
 /* ---------- LIVE: official feeds, fetched at build time into data/live.json ---------- */
+const AQI = [[50, "Good", "Minimal impact", C.good], [100, "Satisfactory", "Minor breathing discomfort for sensitive people", "#9ccc65"], [200, "Moderate", "Breathing discomfort for people with lung, asthma or heart disease", C.warn], [300, "Poor", "Breathing discomfort for most people on long exposure", "#ec835a"], [400, "Very poor", "Respiratory illness on long exposure", C.crit], [1e9, "Severe", "Affects healthy people; serious for people with disease", "#9b1c1c"]];
+const aqiCat = (v) => AQI.find((c) => v <= c[0]);
+const ago = (d) => { const n = Math.round((Date.now() - d) / dayMs); return n <= 0 ? "today" : n === 1 ? "1 day ago" : n + " days ago"; };
+const ist = (d) => d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " IST";
 function rLive() {
   fetch("data/live.json").then((r) => (r.ok ? r.json() : null)).then((L) => {
     if (!L) return;
     const box = $("#live");
     const blr = (L.alerts || []).filter((a) => a.bengaluru).slice(0, 3);
-    const aqi = (L.aqi || []).slice(0, 3);
-    box.innerHTML = `<div class="livecol"><p class="eyebrow">Latest official alerts naming Bengaluru (NDMA SACHET)</p><ul id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality now, highest 3 of ${(L.aqi || []).length} stations (CPCB)</p><ul id="liveAqi"></ul></div><p class="muted livefoot"></p>`;
-    const ul = $("#liveAlerts");
-    if (!blr.length) ul.innerHTML = "<li>No recent alert names Bengaluru.</li>";
-    blr.forEach((a) => { const li = document.createElement("li"); const t = document.createElement("span"); t.className = "mono"; t.textContent = a.time.replace(/:\d\d GMT$/, " GMT") + " "; li.appendChild(t); li.appendChild(document.createTextNode(a.text)); ul.appendChild(li); });
-    const ua = $("#liveAqi");
-    aqi.forEach((a) => { const li = document.createElement("li"); li.textContent = `${a.station.replace(/, Bengaluru.*$/, "")}: AQI ${a.aqi} (${a.param}), ${a.time}`; ua.appendChild(li); });
-    box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} when the site was built. This is not a real-time feed.` + ((L.errors || []).length ? " Some feeds failed; older data is shown." : "");
+    const aqi = L.aqi || [];
+    box.innerHTML = `<div class="livecol"><p class="eyebrow">Official alerts for Bengaluru (NDMA SACHET)</p><p class="livehead" id="alertHead"></p><ul class="alerts" id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality (CPCB, ${aqi.length} city stations)</p><div id="liveAqi"></div></div><p class="cap livefoot"></p>`;
+    const ul = $("#liveAlerts"), head = $("#alertHead");
+    if (!blr.length) head.textContent = "No recent alert names Bengaluru.";
+    else { const d = new Date(blr[0].time); const all = (L.alerts || []).filter((x) => x.bengaluru).length; head.textContent = `Latest: ${ago(d)}. Showing ${blr.length} of ${all} alerts in the feed that name Bengaluru.`; }
+    blr.forEach((a) => {
+      const g = a.gist || {}, d = new Date(a.time);
+      const li = document.createElement("li");
+      const t = document.createElement("b"); t.textContent = (g.kinds && g.kinds.length ? g.kinds.join(", ").replace(/^./, (c) => c.toUpperCase()) : "Weather alert") + (g.window ? ", " + g.window : "");
+      const m = document.createElement("span"); m.className = "meta"; m.textContent = `${(g.areas || []).join(" and ") || "Karnataka"} · ${ist(d)} · ${ago(d)}`;
+      const det = document.createElement("details"); const sm = document.createElement("summary"); sm.textContent = "Original text"; const p = document.createElement("p"); p.textContent = a.text; p.lang = /[\u0c80-\u0cff]/.test(a.text) ? "kn" : "en"; det.append(sm, p);
+      li.append(t, m, det); ul.appendChild(li);
+    });
+    const wrap = $("#liveAqi");
+    if (aqi.length) {
+      const vals = aqi.map((a) => a.aqi).sort((x, y) => x - y), med = vals[Math.floor(vals.length / 2)], top = aqi[0], c = aqiCat(med);
+      wrap.innerHTML = `<div class="aqirow"><span class="aqiv">${med}</span><span class="aqic" style="border-color:${c[3]};color:${c[3]}">${esc(c[1])}</span></div><p class="livehead"></p><p class="cap"></p>`;
+      wrap.querySelector(".livehead").textContent = `City median. ${c[2]}.`;
+      wrap.querySelector(".cap").textContent = `Highest: ${top.station.replace(/, Bengaluru.*$/, "")}, AQI ${top.aqi} (${aqiCat(top.aqi)[1]}, mainly ${top.param}). Reading of ${top.time.replace(/:00$/, "")} IST.`;
+    }
+    box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} at build time. The site rebuilds every 6 hours. Alert summaries come from keywords, not a full translation; open "Original text" to read the alert.` + ((L.errors || []).length ? " One feed failed at the last build; older data is shown." : "");
   }).catch(() => {});
 }
+cite("Live strip", "AQI categories and health statements", "CPCB National AQI", ["cpcb_cat"]);
 cite("Live strip", "Public alerts for Karnataka", "fetched at build time", ["sachet_ka"]);
 cite("Live strip", "Hourly air quality, Bengaluru stations", "fetched at build time", ["cpcb_aqi"]);
 

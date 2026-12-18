@@ -38,12 +38,31 @@ class Alerts(HTMLParser):
 
 def clean(s, n=400): return re.sub(r"\s+", " ", html.unescape(s)).strip()[:n]
 
+# Keyword gist in English for Kannada or English alerts. Not a translation.
+KW = [("\u0cb8\u0cbf\u0ca1\u0cbf\u0cb2\u0cc1", "lightning"), ("lightning", "lightning"), ("\u0c97\u0cc1\u0ca1\u0cc1\u0c97\u0cc1", "thunderstorm"), ("thunder", "thunderstorm"),
+      ("\u0cad\u0cbe\u0cb0\u0cc0 \u0cae\u0cb3\u0cc6", "heavy rain"), ("heavy rain", "heavy rain"), ("\u0cae\u0cb3\u0cc6", "rain"), ("rain", "rain"), ("shower", "rain"),
+      ("\u0cac\u0cbf\u0cb8\u0cbf", "heat"), ("heat", "heat"), ("wind", "strong wind"), ("\u0c97\u0cbe\u0cb3\u0cbf", "strong wind"), ("fire", "fire risk")]
+AREAS = [("\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 \u0ca8\u0c97\u0cb0", "Bengaluru Urban"), ("Bengaluru Urban", "Bengaluru Urban"), ("\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 \u0c97\u0ccd\u0cb0\u0cbe\u0cae\u0cbe\u0c82\u0ca4\u0cb0", "Bengaluru Rural"), ("Bengaluru Rural", "Bengaluru Rural")]
+def gist(t):
+    low = t.lower()
+    kinds = []
+    for k, v in KW:
+        if k in low and v not in kinds and not (v == "rain" and ("heavy rain" in kinds)): kinds.append(v)
+    if "thunderstorm" in kinds and "rain" in kinds: kinds.remove("rain")
+    areas = [v for k, v in AREAS if k in t]
+    m = re.search(r"(\d+)\s*(\u0c97\u0c82\u0c9f\u0cc6|hour)", t)
+    win = f"next {m.group(1)} hours" if m else ""
+    m2 = re.search(r"(\d+)\s*(\u0ca6\u0cbf\u0ca8|day)", t)
+    if not win and m2: win = f"next {m2.group(1)} days"
+    return {"kinds": kinds[:3], "areas": sorted(set(areas)), "window": win}
+
 def sachet():
     p = Alerts(); p.feed(get(SACHET))
     rows = []
     for it in p.items:
         if not it["link"].startswith("https://sachet.ndma.gov.in/"): continue
-        rows.append({"text": clean(it["text"]), "time": clean(it["time"], 40), "link": it["link"][:200], "bengaluru": bool(BLR.search(re.split(r"Source\s*:|\u0cae\u0cc2\u0cb2", it["text"])[0]))})
+        t = clean(it["text"])
+        rows.append({"text": t, "time": clean(it["time"], 40), "link": it["link"][:200], "bengaluru": bool(BLR.search(re.split(r"Source\s*:|\u0cae\u0cc2\u0cb2", t)[0])), "gist": gist(t)})
     return rows[:30]
 
 def cpcb():
