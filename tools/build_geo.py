@@ -73,3 +73,21 @@ for f in corps["features"]:
 meta["gba_area_sqkm"] = round(gba.area * k, 1)
 (G / "meta.json").write_text(json.dumps(meta, indent=1))
 print(json.dumps(meta["points"], indent=1), meta["corp_area_sqkm"], meta["gba_area_sqkm"])
+
+# ward risk attributes: area, 2011 density, distance from ward centre to nearest listed fire station (all computed)
+import math as _m
+fire = [shape(f["geometry"]) for f in load("fire_stations")["features"]]
+kx, ky = 111.32 * _m.cos(_m.radians(12.97)), 110.57
+for f in wards["features"]:
+    g = shape(f["geometry"]); c = g.representative_point()
+    area = g.area * kx * ky
+    f["properties"]["area_sqkm"] = round(area, 2)
+    pop = f["properties"].get("population_2011")
+    f["properties"]["density_2011"] = round(pop / area) if pop and area else None
+    f["properties"]["fire_km"] = round(min(_m.hypot((c.x - q.x) * kx, (c.y - q.y) * ky) for q in fire), 1) if fire else None
+save("gba_wards", wards)
+dens = sorted(f["properties"]["density_2011"] for f in wards["features"] if f["properties"]["density_2011"])
+fk = sorted(f["properties"]["fire_km"] for f in wards["features"] if f["properties"]["fire_km"] is not None)
+meta["wards"] = {"density_2011_median": dens[len(dens)//2], "density_2011_max": dens[-1], "fire_km_median": fk[len(fk)//2], "fire_km_max": fk[-1], "wards_over_5km_from_fire": sum(1 for x in fk if x > 5)}
+(G / "meta.json").write_text(json.dumps(meta, indent=1))
+print(meta["wards"])

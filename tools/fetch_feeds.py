@@ -5,7 +5,7 @@ Feeds (keyless, no CORS, so they cannot be read from the browser):
 Feed text is untrusted: only plain text is kept, and the page renders it with textContent.
 A failed feed keeps the previous snapshot and records the error.
 """
-import json, re, pathlib, datetime, urllib.request, html
+import json, re, os, pathlib, datetime, urllib.request, urllib.parse, html
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
@@ -38,12 +38,31 @@ class Alerts(HTMLParser):
 
 def clean(s, n=400): return re.sub(r"\s+", " ", html.unescape(s)).strip()[:n]
 
+# Keyword gist in English for Kannada or English alerts. Not a translation.
+KW = [("\u0cb8\u0cbf\u0ca1\u0cbf\u0cb2\u0cc1", "lightning"), ("lightning", "lightning"), ("\u0c97\u0cc1\u0ca1\u0cc1\u0c97\u0cc1", "thunderstorm"), ("thunder", "thunderstorm"),
+      ("\u0cad\u0cbe\u0cb0\u0cc0 \u0cae\u0cb3\u0cc6", "heavy rain"), ("heavy rain", "heavy rain"), ("\u0cae\u0cb3\u0cc6", "rain"), ("rain", "rain"), ("shower", "rain"),
+      ("\u0cac\u0cbf\u0cb8\u0cbf", "heat"), ("heat", "heat"), ("wind", "strong wind"), ("\u0c97\u0cbe\u0cb3\u0cbf", "strong wind"), ("fire", "fire risk")]
+AREAS = [("\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 \u0ca8\u0c97\u0cb0", "Bengaluru Urban"), ("Bengaluru Urban", "Bengaluru Urban"), ("\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 \u0c97\u0ccd\u0cb0\u0cbe\u0cae\u0cbe\u0c82\u0ca4\u0cb0", "Bengaluru Rural"), ("Bengaluru Rural", "Bengaluru Rural")]
+def gist(t):
+    low = t.lower()
+    kinds = []
+    for k, v in KW:
+        if k in low and v not in kinds and not (v == "rain" and ("heavy rain" in kinds)): kinds.append(v)
+    if "thunderstorm" in kinds and "rain" in kinds: kinds.remove("rain")
+    areas = [v for k, v in AREAS if k in t]
+    m = re.search(r"(\d+)\s*(\u0c97\u0c82\u0c9f\u0cc6|hour)", t)
+    win = f"next {m.group(1)} hours" if m else ""
+    m2 = re.search(r"(\d+)\s*(\u0ca6\u0cbf\u0ca8|day)", t)
+    if not win and m2: win = f"next {m2.group(1)} days"
+    return {"kinds": kinds[:3], "areas": sorted(set(areas)), "window": win}
+
 def sachet():
     p = Alerts(); p.feed(get(SACHET))
     rows = []
     for it in p.items:
         if not it["link"].startswith("https://sachet.ndma.gov.in/"): continue
-        rows.append({"text": clean(it["text"]), "time": clean(it["time"], 40), "link": it["link"][:200], "bengaluru": bool(BLR.search(re.split(r"Source\s*:|\u0cae\u0cc2\u0cb2", it["text"])[0]))})
+        t = clean(it["text"])
+        rows.append({"text": t, "time": clean(it["time"], 40), "link": it["link"][:200], "bengaluru": bool(BLR.search(re.split(r"Source\s*:|\u0cae\u0cc2\u0cb2", t)[0])), "gist": gist(t)})
     return rows[:30]
 
 def cpcb():
@@ -57,13 +76,48 @@ def cpcb():
             out.append({"station": clean(st.get("id", ""), 120), "aqi": int(aqi.get("Value")), "param": clean(aqi.get("Predominant_Parameter", ""), 20), "time": clean(st.get("lastupdate", ""), 30)})
     return sorted(out, key=lambda r: -r["aqi"])
 
+# OAQ (oaq.notf.in) Open Environmental Intelligence API v1. Needs an API key (env OAQ_API_KEY, a CI secret).
+# Documented flow: broker handshake -> 24 h signed URL prefix -> GET files under https://oaq.notf.in/v1/.
+# Data licence: CC BY-NC-SA 4.0 (attribution: OAQ, oaq.notf.in, and each provider).
+OAQ_BROKER = "https://us-central1-oaqdms.cloudfunctions.net/brokerData"
+OAQ_BASE = "https://oaq.notf.in/v1/"
+def oaq():
+    key = os.environ.get("OAQ_API_KEY")
+    if not key:
+        raise RuntimeError("no OAQ_API_KEY")
+    sess = json.loads(get(OAQ_BROKER + "?" + urllib.parse.urlencode({"action": "api_session", "token": key, "domain": "https://oaq.notf.in"})))
+    sig = sess.get("signature") or sess.get("data", {}).get("signature")
+    if isinstance(sig, dict):
+        sig = urllib.parse.urlencode(sig)
+    def fetch(path):
+        return json.loads(get(OAQ_BASE + path + ("&" if "?" in path else "?") + sig.lstrip("?")))
+    provs = fetch("meta/providers.json")
+    plist = provs if isinstance(provs, list) else provs.get("providers", [])
+    out = []
+    for pv in plist:
+        pid = pv.get("id") if isinstance(pv, dict) else pv
+        label = (pv.get("label") or pv.get("name") or pid) if isinstance(pv, dict) else pid
+        try:
+            summ = fetch(f"provider={pid}/live/global/summary.json")
+        except Exception:
+            continue
+        rows = summ if isinstance(summ, list) else summ.get("cities", summ.get("data", []))
+        for r in rows if isinstance(rows, list) else []:
+            city = str(r.get("city") or r.get("name") or "")
+            if not re.search(r"bengaluru|bangalore", city, re.I):
+                continue
+            pm = r.get("pm25") or r.get("avg_pm25") or r.get("pm25_avg")
+            nodes = r.get("active_nodes") or r.get("nodes") or r.get("count")
+            out.append({"provider": clean(str(label), 60), "pm25": round(float(pm), 1) if pm is not None else None, "nodes": int(nodes) if nodes is not None else None})
+    return out
+
 prev = json.loads(OUT.read_text()) if OUT.exists() else {}
 live = {"fetched": datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC"), "errors": []}
-for key, fn, src in (("alerts", sachet, SACHET), ("aqi", cpcb, CPCB)):
+for key, fn, src in (("alerts", sachet, SACHET), ("aqi", cpcb, CPCB), ("oaq", oaq, "https://oaq.notf.in")):
     try:
         live[key] = fn(); live[key + "_src"] = src
     except Exception as e:
         live[key] = prev.get(key, []); live[key + "_src"] = src
-        live["errors"].append(f"{key}: {type(e).__name__}")
+        live["errors"].append(f"{key}: {type(e).__name__}" if key != "oaq" or os.environ.get("OAQ_API_KEY") else "oaq: no API key set")
 OUT.write_text(json.dumps(live, ensure_ascii=False, indent=1))
 print(live["fetched"], len(live["alerts"]), "alerts,", sum(a["bengaluru"] for a in live["alerts"]), "Bengaluru;", len(live["aqi"]), "AQI stations; errors:", live["errors"])

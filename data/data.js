@@ -3,7 +3,8 @@
 // Gaps are written as NF (not found). Edit this file, then run `python3 check.py`.
 window.WR = {
 asOf: "18 Dec 2026",
-headline: "No elected council since September 2020. No corporation disaster plan found under the GBA Act. Half the drain flood sensors were not working at the last audit (December 2023).",
+headline: "2,330 of 4,300 drain encroachments cleared. At 120 a year, the rest take 16 more monsoons. Small drains are not even mapped.",
+headlineCalc: {text:"Cleared since 2016-17: 1,999 (13 Sep 2022, High Court filing) and 2,326 (20 May 2025, officials). That is 327 in 2.68 years, about 122 a year (computed). Known encroachments: about 4,300 (May 2025), so about 1,970 remain. 1,970 at 122 a year is about 16 years (computed). Known encroachments rose from 2,626 (2022) to about 4,300 (2025). CAG 2021: tertiary drains are not mapped.", s:["dh_hc2022","tnm_may25","cag21"]},
 headlineDraft: false,
 
 // ---------- Sources ----------
@@ -181,6 +182,8 @@ SRC: {
   udaya_fire:["Udayavani: 52 more fire stations needed in Bengaluru", "https://udayavani.com/english-news/52-more-fire-stations-needed-in-bengaluru", "N", "2023"],
   dh_fire79: ["Deccan Herald: fire forces' nightmare (SFAC norm, 79 stations)", "https://www.deccanherald.com/india/karnataka/bengaluru/fire-forces-nightmare-2240555", "N", "2023"],
   sachet_ka: ["NDMA SACHET public alert feed, Karnataka", "https://sachet.ndma.gov.in/cap_public_website/rss/rss_karnataka.xml", "P", "live"],
+  cpcb_cat:  ["CPCB National Air Quality Index: categories and health impacts", "https://cpcb.nic.in/National-Air-Quality-Index/", "P", "2014"],
+  oaq:       ["OAQ: Open Air Quality, India's air measured by its people (NOTF, Rainmatter Foundation; data CC BY-NC-SA 4.0)", "https://oaq.notf.in/", "P", "live"],
   cpcb_aqi:  ["CPCB CAAQMS hourly AQI feed", "https://airquality.cpcb.gov.in/caaqms/rss_feed", "P", "live"],
   cm_megha:  ["Citizen Matters: Bengaluru's flood alert system good for rescue, not prevention", "https://citizenmatters.in/bengalurus-flood-alert-system-good-for-rescue-not-prevention/", "N", "2025"],
   print_108: ["ThePrint: Karnataka launches command centre for emergency ambulances", "https://theprint.in/india/karnataka-launches-centralised-command-and-control-centre-for-emergency-ambulance-services/2941051/", "N", "May 2026"],
@@ -206,65 +209,87 @@ goalLayers: [
 // critical = under half way, shown by an official or primary record; nf = not found in any public record (not proof of absence).
 statusRule: "At target: the record meets the written target. Behind: at least half way, or the target is advisory. Far from target: under half way, shown by an official or primary record. Not in public record: no verifiable public source either way; this may mean unpublished, not absent.",
 watch: [
-  {L:"Answerability", holder:"State (Election Commission)", w:"Elected councils in the five corporations", now:"0 of 5", asof:"Dec 2026", tgt:"5 of 5", basis:"GBA Act; Supreme Court order of 17 Jul 2026 (polls in Dec 2026)", st:"critical", next:"Supreme Court hearings", s:["verd_sc3","dc_sc4","gba_act"]},
-  {L:"Answerability", holder:"Corporations", w:"Corporation disaster plans gazetted this year", now:"None found", asof:"Dec 2026", tgt:"5 of 5, every year", basis:"GBA Act s.270(3)", st:"nf", next:"Karnataka Gazette", s:["gba_act"]},
-  {L:"Answerability", holder:"State", w:"Urban DM Authority for the GBA area with an Urban Plan", now:"The State set one up for BBMP in Jul 2025. The 2026 heat plan names a GBA-area authority. We found no gazette notice and no Urban Plan.", asof:"2026", tgt:"Notified, with an Urban Plan approved by KSDMA", basis:"DM Act s.41A", st:"nf", next:"Gazette notification", s:["dh_udma","hap26","pib_udma","dm_amend"]},
-  {L:"Warning", holder:"State (KSNDMC)", w:"Drain water-level sensors working", now:"51 of 100", asof:"Dec 2023 (CAG)", tgt:"100 of 100", basis:"KSNDMC project scope (SDRF funded)", st:"warning", next:"Next CAG or KSNDMC report", s:["cag25_5"]},
-  {L:"Warning", holder:"State (KSNDMC)", w:"Automatic rain gauge density", now:"1 per 7.1 sq km (100 gauges over about 712 sq km, computed)", asof:"KSNDMC note, undated", tgt:"1 per 4 sq km (about 178 gauges)", basis:"NDMA Urban Flooding Guidelines 2010", st:"warning", next:"KSNDMC network updates", s:["ksndmc_uf","ndma_uf"]},
-  {L:"Warning", holder:"State (KSNDMC)", w:"Urban flood forecast model for Bengaluru", now:"CAG found the model absent after Rs 1.61 crore spent; KSNDMC's own note describes a model under development", asof:"Dec 2023 (CAG)", tgt:"Operational", basis:"DST-funded project; World Bank programme result", st:"critical", next:"World Bank progress reports", s:["cag25_5","ksndmc_uf","wb_pid"]},
-  {L:"Warning", holder:"State (KSNDMC)", w:"Public rain, flood and lightning alert service running", now:"Varunamitra portal, Megha Sandesha app, SIDILU lightning app and SMS nowcasts running", asof:"2025", tgt:"Early warning service in place", basis:"NDMA Urban Flooding Guidelines 2010", st:"good", next:"KSNDMC", s:["ksndmc_uf","tlap"]},
-  {L:"Exposure", holder:"GBA, corporations", w:"Flood-prone spots mitigated", now:"166 of 209 (43 pending), per BBMP Administrator", asof:"May 2025", tgt:"209 of 209", basis:"Government's own mitigation list", st:"warning", next:"Pre-monsoon review, Apr to May 2027", s:["tnm_may25"]},
-  {L:"Exposure", holder:"Corporations", w:"Drain encroachments cleared", now:"About 2,330 of about 4,300 (official figures, May 2025)", asof:"May 2025", tgt:"All", basis:"Karnataka HC, WP 38401/2014", st:"warning", next:"High Court status reports", s:["tnm_may25","ll_hc2022"]},
-  {L:"Exposure", holder:"Corporations, KTCDA", w:"Encroached lake land reclaimed", now:"17.38 of 472 acres (official figures)", asof:"Jul 2025", tgt:"472 acres", basis:"Government's own encroachment survey", st:"critical", next:"Corporation lake reports", s:["nie_lakes"]},
-  {L:"Exposure", holder:"Corporations", w:"Pre-monsoon desilting completed by 31 March", now:"2026 deadline for critical works set at end of May", asof:"Apr 2026", tgt:"By 31 March every year", basis:"NDMA Urban Flooding Guidelines 2010", st:"warning", next:"31 Mar 2027", s:["nk_apr26","ndma_uf"]},
-  {L:"Response", holder:"State (Fire and Emergency)", w:"State Disaster Response Force posts filled", now:"67 to 96% vacant", asof:"CAG audit period 2017 to 2023", tgt:"All sanctioned posts (127 per unit)", basis:"Sanctioned strength", st:"critical", next:"Next CAG report", s:["cag25_2"]},
-  {L:"Response", holder:"State (KSDMA)", w:"State DM Authority meeting and staffed", now:"3 meetings in 2017 to 2023; no staff or office as of Sep 2024", asof:"Sep 2024 (CAG)", tgt:"Regular meetings, staff and office", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"KSDMA records", s:["cag25_2"]},
-  {L:"Response", holder:"High Court, State", w:"Crowd safety SOP for mass gatherings in force", now:"High Court SOP of 13 Jan 2026 operative until a law passes", asof:"Feb 2026", tgt:"SOP or law in force", basis:"Karnataka HC, WP 16530/2025", st:"good", next:"Crowd Control Bill", s:["bb_stamp"]},
-  {L:"Money", holder:"State (Revenue)", w:"World Bank loan signed and disbursing", now:"The Bank approved USD 426 m on 23 Jun 2025. Signing and payments are not public. The registry still shows Pipeline.", asof:"18 Dec 2026", tgt:"Signed and disbursing", basis:"Board approval 23 Jun 2025", st:"nf", next:"World Bank registry", s:["wb_pr","wb_api"]},
-  {L:"Money", holder:"Union", w:"Heatwave and lightning eligible for SDRF and NDRF", now:"Added to the notified list for 2026 to 2031", asof:"Aug 2026", tgt:"Eligible", basis:"16th Finance Commission recommendation", st:"good", next:"MHA guidelines", s:["dte_hl","hap26"]},
-  {L:"Money", holder:"State (Revenue)", w:"Bengaluru share of state disaster funds published", now:"None found", asof:"Dec 2026", tgt:"Published every year", basis:"In the spirit of RTI Act s.4(1)(b) proactive disclosure (no rule names a city share)", st:"nf", next:"Revenue Dept (DM) disclosures", s:["rti","pib_sdrf"]},
-  {L:"Money", holder:"State, GBA", w:"Relief paid per event published", now:"Found for 1 of the last 4 events (2022)", asof:"Dec 2026", tgt:"Every event", basis:"In the spirit of RTI Act s.4(1)(b)", st:"nf", next:"After each event", s:["dh_comp22","rti"]},
-  {L:"Heat", holder:"State (KSDMA)", w:"State heat plan covers the Greater Bengaluru area", now:"Heat Action Plan 2026 has a Greater Bengaluru section", asof:"2026", tgt:"State plan covering all districts and GBA", basis:"NDMA heat wave guidelines", st:"good", next:"Heat Action Plan 2027", s:["hap26"]},
-  {L:"Heat", holder:"GBA, State", w:"Bengaluru heat action plan with a heat nodal officer", now:"None found; state plan names the GBA Chief Commissioner as DM lead only", asof:"Dec 2026", tgt:"City or megacity heat plan", basis:"The 2024-25 and 2025-26 state heat plans call for a megacity plan for Bengaluru (advisory)", st:"warning", next:"Before heat season, 1 Mar 2027", s:["hap2425","hap2526","hap26"]},
-  {L:"Heat", holder:"State (Health)", w:"Suspected heat deaths investigated, coded and published", now:"No Bengaluru figure found", asof:"Dec 2026", tgt:"Every suspected death coded (ICD-10 T67, X30) and reported", basis:"Karnataka Heat Action Plan 2026 s.6.5", st:"nf", next:"Heat season Mar to Jun 2027", s:["hap26"]},
-  {L:"Heat", holder:"Corporations", w:"Cooling centres near heat hotspots", now:"None found", asof:"Dec 2026", tgt:"Within 0.5 km of hotspots, 20 L water per person per day", basis:"NDMA Guidelines for Cooling Centres 2025", st:"nf", next:"Heat season Mar to Jun 2027", s:["ndma_cool"]},
-  {L:"Heat", holder:"State (KSNDMC, KSDMA)", w:"Heat plan post-season review published", now:"None found for 2024, 2025 or 2026", asof:"Dec 2026", tgt:"Post-season report to an external expert review committee", basis:"Karnataka Heat Action Plan 2026, monitoring chapter", st:"nf", next:"Jun to Jul 2027", s:["hap26"]},
-  {L:"Storms", holder:"State (KSNDMC)", w:"Lightning deaths published by district", now:"Published for 2011 to 2024 in the state lightning plan", asof:"2025", tgt:"Published every year", basis:"State Lightning Action Plan 2025-26", st:"good", next:"Plan 2026-27", s:["tlap"]},
-  {L:"Storms", holder:"Corporations", w:"Lightning conductors on buildings of ground plus two floors and above", now:"No GBA or BBMP audit found", asof:"Dec 2026", tgt:"Mandatory on all such buildings", basis:"State Lightning Action Plan 2025-26 (repeating NDMA 2019)", st:"nf", next:"Corporation building audits", s:["tlap","ndma_tlsd"]},
-  {L:"Storms", holder:"Corporations", w:"Pre-monsoon tree, hoarding and old-structure safety drive reported", now:"No drive report found. Tree falls reported to the Assembly: 351, 1,121 and 1,430 (2026-27 so far); counting method not stated", asof:"Dec 2026", tgt:"Drive conducted and reported each season", basis:"NDMA Thunderstorm and Lightning Guidelines 2019, as repeated in the state plan", st:"nf", next:"Pre-monsoon Apr to May 2027", s:["tlap","nk_asm"]},
-  {L:"Storms", holder:"State (Revenue)", w:"Reliable record of lightning and storm losses", now:"CAG: state lightning death data unreliable", asof:"2025 (CAG)", tgt:"IT system collating human and animal losses", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"Next CAG report", s:["cag25_7"]},
-  {L:"Climate", holder:"Corporations", w:"Climate cells in the five corporations", now:"None found (one cell in GBA)", asof:"Nov 2026", tgt:"A climate cell in each implementing body, city corporations included", basis:"Karnataka State Action Plan on Climate Change v2, Ch 8", st:"nf", next:"Corporation orders", s:["ksapcc","tbi_wcap"]},
-  {L:"Climate", holder:"GBA", w:"Climate action plan progress published", now:"Launched Nov 2023; no adoption order or progress report found", asof:"Dec 2026", tgt:"Progress dashboard", basis:"Climate Action Cell chair's statement, Mar 2025 (news)", st:"nf", next:"GBA", s:["wri_rel","cm_cac"]},
-  {L:"Response", holder:"State (Revenue)", w:"Incident Response System notified, with a Responsible Officer", now:"CAG: \"yet to activate\"; no notification found", asof:"CAG, tabled Dec 2025", tgt:"Notified", basis:"NDMA IRS Guidelines; Revenue Dept reply, May 2023", st:"critical", next:"Karnataka Gazette", s:["cag25_2"]},
-  {L:"Response", holder:"State (Revenue)", w:"State Emergency Operations Centre equipped and linked to 112 and public alerts", now:"Sep 2023 check: 4 desktops, 2 landlines, no call logs; move to KSNDMC promised", asof:"Sep 2023 (CAG)", tgt:"Integrated with emergency calls (ERSS) and public alerts (CAP)", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"Next CAG report", s:["cag25_2"]},
-  {L:"Response", holder:"State (Revenue)", w:"Disaster plans available in Kannada", now:"Only the 2019-20 state plan and 2020 policy", asof:"CAG, tabled Dec 2025", tgt:"All plans in Kannada", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"KSDMA", s:["cag25_2"]},
-  {L:"Response", holder:"State (Revenue)", w:"Trained community volunteers (Aapda Mitra) given kits", now:"0 of 3,400 trained in 2022 (11 districts)", asof:"CAG, tabled Dec 2025", tgt:"All trained volunteers", basis:"NDMA Aapda Mitra scheme", st:"critical", next:"KSDMA", s:["cag25_2"]},
-  {L:"Response", holder:"State (Fire and Emergency)", w:"Fire stations in Bengaluru against the planning norm", now:"20 stations (Fire department annual report 2022-23, as reported)", asof:"2023", tgt:"About 71 to 79 (1 per 10 sq km)", basis:"KSFES planning norm; Standing Fire Advisory Council norm (advisory)", st:"warning", next:"KSFES annual report", s:["udaya_fire","dh_fire79"]},
-  {L:"Exposure", holder:"State (Revenue)", w:"Flood safety audit of houses and infrastructure in vulnerable areas", now:"Not done; government accepted the idea in Jan 2024", asof:"CAG, tabled Dec 2025", tgt:"Audit carried out", basis:"Government's own acceptance at the CAG exit conference, Jan 2024", st:"critical", next:"Next CAG report", s:["cag25_5"]},
-  {L:"Exposure", holder:"Corporations", w:"Lakes with sluice gates", now:"13 lakes (2025); a 2022 plan named 100", asof:"May 2025", tgt:"100 lakes (2022 plan); all tanks (2023 budget)", basis:"BBMP 2022 plan; State Budget 2023-24", st:"critical", next:"Corporation lake reports", s:["dh_sluice13","dh_sluice"]},
-  {L:"Exposure", holder:"State, BWSSB", w:"Groundwater extraction, Bengaluru Urban district", now:"177% of the annual recharge; all 6 units over-exploited", asof:"CGWB 2025", tgt:"70% or less (CGWB \"Safe\" category)", basis:"CGWB groundwater categories", st:"critical", next:"CGWB 2026 assessment", s:["cgwb25"]},
-  {L:"Money", holder:"State (Revenue)", w:"Disaster spending recorded per incident", now:"Not maintained", asof:"CAG, tabled Dec 2025", tgt:"Recorded and published per incident", basis:"CAG 2025 finding and recommendation", st:"critical", next:"Next CAG report", s:["cag25_5"]},
-  {L:"Outcome", holder:"State, GBA", w:"Sendai outcome measures published for Bengaluru (deaths per 100,000; people affected; economic loss; service disruption)", now:"None found", asof:"Dec 2026", tgt:"Reported every year", basis:"Sendai Framework targets A to D (India adopted 2015)", st:"nf", next:"Revenue Dept or GBA", s:["undrr"]},
-  {L:"Outcome", holder:"State, GBA", w:"Official toll of deaths in rain and storm events", now:"No official 2026 total found (news reports: 11, plus 1 single-source)", asof:"Dec 2026", tgt:"Published official count", basis:"No rule requires it. MHA norms pay SDRF ex gratia for each death.", st:"nf", next:"Revenue Dept or GBA", s:["tnm_apr26","sdrf_norm"]}
+  {stage:1, L:"Answerability", holder:"State (Election Commission)", w:"Elected councils in the five corporations", now:"0 of 5", asof:"Dec 2026", tgt:"5 of 5", basis:"GBA Act; Supreme Court order of 17 Jul 2026 (polls in Dec 2026)", st:"critical", next:"Supreme Court hearings", s:["verd_sc3","dc_sc4","gba_act"]},
+  {stage:1, L:"Answerability", holder:"Corporations", w:"Corporation disaster plans gazetted this year", now:"None found", asof:"Dec 2026", tgt:"5 of 5, every year", basis:"GBA Act s.270(3)", st:"nf", next:"Karnataka Gazette", s:["gba_act"]},
+  {stage:1, L:"Answerability", holder:"State", w:"Urban DM Authority for the GBA area with an Urban Plan", now:"The State set one up for BBMP in Jul 2025. The 2026 heat plan names a GBA-area authority. We found no gazette notice and no Urban Plan.", asof:"2026", tgt:"Notified, with an Urban Plan approved by KSDMA", basis:"DM Act s.41A", st:"nf", next:"Gazette notification", s:["dh_udma","hap26","pib_udma","dm_amend"]},
+  {stage:1, L:"Warning", holder:"State (KSNDMC)", w:"Drain water-level sensors working", now:"51 of 100", asof:"Dec 2023 (CAG)", tgt:"100 of 100", basis:"KSNDMC project scope (SDRF funded)", st:"warning", next:"Next CAG or KSNDMC report", s:["cag25_5"]},
+  {stage:1, L:"Warning", holder:"State (KSNDMC)", w:"Automatic rain gauge density", now:"1 per 7.1 sq km (100 gauges over about 712 sq km, computed)", asof:"KSNDMC note, undated", tgt:"1 per 4 sq km (about 178 gauges)", basis:"NDMA Urban Flooding Guidelines 2010", st:"warning", next:"KSNDMC network updates", s:["ksndmc_uf","ndma_uf"]},
+  {stage:1, L:"Warning", holder:"State (KSNDMC)", w:"Urban flood forecast model for Bengaluru", now:"CAG found the model absent after Rs 1.61 crore spent; KSNDMC's own note describes a model under development", asof:"Dec 2023 (CAG)", tgt:"Operational", basis:"DST-funded project; World Bank programme result", st:"critical", next:"World Bank progress reports", s:["cag25_5","ksndmc_uf","wb_pid"]},
+  {stage:1, L:"Warning", holder:"State (KSNDMC)", w:"Public rain, flood and lightning alert service running", now:"Varunamitra portal, Megha Sandesha app, SIDILU lightning app and SMS nowcasts running", asof:"2025", tgt:"Early warning service in place", basis:"NDMA Urban Flooding Guidelines 2010", st:"good", next:"KSNDMC", s:["ksndmc_uf","tlap"]},
+  {stage:1, L:"Exposure", holder:"GBA, corporations", w:"Flood-prone spots mitigated", now:"166 of 209 (43 pending), per BBMP Administrator", asof:"May 2025", tgt:"209 of 209", basis:"Government's own mitigation list", st:"warning", next:"Pre-monsoon review, Apr to May 2027", s:["tnm_may25"]},
+  {stage:1, L:"Exposure", holder:"Corporations", w:"Drain encroachments cleared", now:"About 2,330 of about 4,300 (official figures, May 2025)", asof:"May 2025", tgt:"All", basis:"Karnataka HC, WP 38401/2014", st:"warning", next:"High Court status reports", s:["tnm_may25","ll_hc2022"]},
+  {stage:1, L:"Exposure", holder:"Corporations, KTCDA", w:"Encroached lake land reclaimed", now:"17.38 of 472 acres (official figures)", asof:"Jul 2025", tgt:"472 acres", basis:"Government's own encroachment survey", st:"critical", next:"Corporation lake reports", s:["nie_lakes"]},
+  {stage:1, L:"Exposure", holder:"Corporations", w:"Pre-monsoon desilting completed by 31 March", now:"2026 deadline for critical works set at end of May", asof:"Apr 2026", tgt:"By 31 March every year", basis:"NDMA Urban Flooding Guidelines 2010", st:"warning", next:"31 Mar 2027", s:["nk_apr26","ndma_uf"]},
+  {stage:1, L:"Response", holder:"State (Fire and Emergency)", w:"State Disaster Response Force posts filled", now:"67 to 96% vacant", asof:"CAG audit period 2017 to 2023", tgt:"All sanctioned posts (127 per unit)", basis:"Sanctioned strength", st:"critical", next:"Next CAG report", s:["cag25_2"]},
+  {stage:1, L:"Response", holder:"State (KSDMA)", w:"State DM Authority meeting and staffed", now:"3 meetings in 2017 to 2023; no staff or office as of Sep 2024", asof:"Sep 2024 (CAG)", tgt:"Regular meetings, staff and office", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"KSDMA records", s:["cag25_2"]},
+  {stage:1, L:"Response", holder:"High Court, State", w:"Crowd safety SOP for mass gatherings in force", now:"High Court SOP of 13 Jan 2026 operative until a law passes", asof:"Feb 2026", tgt:"SOP or law in force", basis:"Karnataka HC, WP 16530/2025", st:"good", next:"Crowd Control Bill", s:["bb_stamp"]},
+  {stage:1, L:"Money", holder:"State (Revenue)", w:"World Bank loan signed and disbursing", now:"The Bank approved USD 426 m on 23 Jun 2025. Signing and payments are not public. The registry still shows Pipeline.", asof:"18 Dec 2026", tgt:"Signed and disbursing", basis:"Board approval 23 Jun 2025", st:"nf", next:"World Bank registry", s:["wb_pr","wb_api"]},
+  {stage:3, L:"Money", holder:"Union", w:"Heatwave and lightning eligible for SDRF and NDRF", now:"Added to the notified list for 2026 to 2031", asof:"Aug 2026", tgt:"Eligible", basis:"16th Finance Commission recommendation", st:"good", next:"MHA guidelines", s:["dte_hl","hap26"]},
+  {stage:3, L:"Money", holder:"State (Revenue)", w:"Bengaluru share of state disaster funds published", now:"None found", asof:"Dec 2026", tgt:"Published every year", basis:"In the spirit of RTI Act s.4(1)(b) proactive disclosure (no rule names a city share)", st:"nf", next:"Revenue Dept (DM) disclosures", s:["rti","pib_sdrf"]},
+  {stage:3, L:"Money", holder:"State, GBA", w:"Relief paid per event published", now:"Found for 1 of the last 4 events (2022)", asof:"Dec 2026", tgt:"Every event", basis:"In the spirit of RTI Act s.4(1)(b)", st:"nf", next:"After each event", s:["dh_comp22","rti"]},
+  {stage:1, L:"Heat", holder:"State (KSDMA)", w:"State heat plan covers the Greater Bengaluru area", now:"Heat Action Plan 2026 has a Greater Bengaluru section", asof:"2026", tgt:"State plan covering all districts and GBA", basis:"NDMA heat wave guidelines", st:"good", next:"Heat Action Plan 2027", s:["hap26"]},
+  {stage:1, L:"Heat", holder:"GBA, State", w:"Bengaluru heat action plan with a heat nodal officer", now:"None found; state plan names the GBA Chief Commissioner as DM lead only", asof:"Dec 2026", tgt:"City or megacity heat plan", basis:"The 2024-25 and 2025-26 state heat plans call for a megacity plan for Bengaluru (advisory)", st:"warning", next:"Before heat season, 1 Mar 2027", s:["hap2425","hap2526","hap26"]},
+  {stage:2, L:"Heat", holder:"State (Health)", w:"Suspected heat deaths investigated, coded and published", now:"No Bengaluru figure found", asof:"Dec 2026", tgt:"Every suspected death coded (ICD-10 T67, X30) and reported", basis:"Karnataka Heat Action Plan 2026 s.6.5", st:"nf", next:"Heat season Mar to Jun 2027", s:["hap26"]},
+  {stage:1, L:"Heat", holder:"Corporations", w:"Cooling centres near heat hotspots", now:"None found", asof:"Dec 2026", tgt:"Within 0.5 km of hotspots, 20 L water per person per day", basis:"NDMA Guidelines for Cooling Centres 2025", st:"nf", next:"Heat season Mar to Jun 2027", s:["ndma_cool"]},
+  {stage:2, L:"Heat", holder:"State (KSNDMC, KSDMA)", w:"Heat plan post-season review published", now:"None found for 2024, 2025 or 2026", asof:"Dec 2026", tgt:"Post-season report to an external expert review committee", basis:"Karnataka Heat Action Plan 2026, monitoring chapter", st:"nf", next:"Jun to Jul 2027", s:["hap26"]},
+  {stage:2, L:"Storms", holder:"State (KSNDMC)", w:"Lightning deaths published by district", now:"Published for 2011 to 2024 in the state lightning plan", asof:"2025", tgt:"Published every year", basis:"State Lightning Action Plan 2025-26", st:"good", next:"Plan 2026-27", s:["tlap"]},
+  {stage:1, L:"Storms", holder:"Corporations", w:"Lightning conductors on buildings of ground plus two floors and above", now:"No GBA or BBMP audit found", asof:"Dec 2026", tgt:"Mandatory on all such buildings", basis:"State Lightning Action Plan 2025-26 (repeating NDMA 2019)", st:"nf", next:"Corporation building audits", s:["tlap","ndma_tlsd"]},
+  {stage:1, L:"Storms", holder:"Corporations", w:"Pre-monsoon tree, hoarding and old-structure safety drive reported", now:"No drive report found. Tree falls reported to the Assembly: 351, 1,121 and 1,430 (2026-27 so far); counting method not stated", asof:"Dec 2026", tgt:"Drive conducted and reported each season", basis:"NDMA Thunderstorm and Lightning Guidelines 2019, as repeated in the state plan", st:"nf", next:"Pre-monsoon Apr to May 2027", s:["tlap","nk_asm"]},
+  {stage:2, L:"Storms", holder:"State (Revenue)", w:"Reliable record of lightning and storm losses", now:"CAG: state lightning death data unreliable", asof:"2025 (CAG)", tgt:"IT system collating human and animal losses", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"Next CAG report", s:["cag25_7"]},
+  {stage:1, L:"Climate", holder:"Corporations", w:"Climate cells in the five corporations", now:"None found (one cell in GBA)", asof:"Nov 2026", tgt:"A climate cell in each implementing body, city corporations included", basis:"Karnataka State Action Plan on Climate Change v2, Ch 8", st:"nf", next:"Corporation orders", s:["ksapcc","tbi_wcap"]},
+  {stage:1, L:"Climate", holder:"GBA", w:"Climate action plan progress published", now:"Launched Nov 2023; no adoption order or progress report found", asof:"Dec 2026", tgt:"Progress dashboard", basis:"Climate Action Cell chair's statement, Mar 2025 (news)", st:"nf", next:"GBA", s:["wri_rel","cm_cac"]},
+  {stage:1, L:"Response", holder:"State (Revenue)", w:"Incident Response System notified, with a Responsible Officer", now:"CAG: \"yet to activate\"; no notification found", asof:"CAG, tabled Dec 2025", tgt:"Notified", basis:"NDMA IRS Guidelines; Revenue Dept reply, May 2023", st:"critical", next:"Karnataka Gazette", s:["cag25_2"]},
+  {stage:1, L:"Response", holder:"State (Revenue)", w:"State Emergency Operations Centre equipped and linked to 112 and public alerts", now:"Sep 2023 check: 4 desktops, 2 landlines, no call logs; move to KSNDMC promised", asof:"Sep 2023 (CAG)", tgt:"Integrated with emergency calls (ERSS) and public alerts (CAP)", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"Next CAG report", s:["cag25_2"]},
+  {stage:1, L:"Response", holder:"State (Revenue)", w:"Disaster plans available in Kannada", now:"Only the 2019-20 state plan and 2020 policy", asof:"CAG, tabled Dec 2025", tgt:"All plans in Kannada", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"KSDMA", s:["cag25_2"]},
+  {stage:1, L:"Response", holder:"State (Revenue)", w:"Trained community volunteers (Aapda Mitra) given kits", now:"0 of 3,400 trained in 2022 (11 districts)", asof:"CAG, tabled Dec 2025", tgt:"All trained volunteers", basis:"NDMA Aapda Mitra scheme", st:"critical", next:"KSDMA", s:["cag25_2"]},
+  {stage:1, L:"Response", holder:"State (Fire and Emergency)", w:"Fire stations in Bengaluru against the planning norm", now:"20 stations (Fire department annual report 2022-23, as reported)", asof:"2023", tgt:"About 71 to 79 (1 per 10 sq km)", basis:"KSFES planning norm; Standing Fire Advisory Council norm (advisory)", st:"warning", next:"KSFES annual report", s:["udaya_fire","dh_fire79"]},
+  {stage:1, L:"Exposure", holder:"State (Revenue)", w:"Flood safety audit of houses and infrastructure in vulnerable areas", now:"Not done; government accepted the idea in Jan 2024", asof:"CAG, tabled Dec 2025", tgt:"Audit carried out", basis:"Government's own acceptance at the CAG exit conference, Jan 2024", st:"critical", next:"Next CAG report", s:["cag25_5"]},
+  {stage:1, L:"Exposure", holder:"Corporations", w:"Lakes with sluice gates", now:"13 lakes (2025); a 2022 plan named 100", asof:"May 2025", tgt:"100 lakes (2022 plan); all tanks (2023 budget)", basis:"BBMP 2022 plan; State Budget 2023-24", st:"critical", next:"Corporation lake reports", s:["dh_sluice13","dh_sluice"]},
+  {stage:1, L:"Exposure", holder:"State, BWSSB", w:"Groundwater extraction, Bengaluru Urban district", now:"177% of the annual recharge; all 6 units over-exploited", asof:"CGWB 2025", tgt:"70% or less (CGWB \"Safe\" category)", basis:"CGWB groundwater categories", st:"critical", next:"CGWB 2026 assessment", s:["cgwb25"]},
+  {stage:2, L:"Money", holder:"State (Revenue)", w:"Disaster spending recorded per incident", now:"Not maintained", asof:"CAG, tabled Dec 2025", tgt:"Recorded and published per incident", basis:"CAG 2025 finding and recommendation", st:"critical", next:"Next CAG report", s:["cag25_5"]},
+  {stage:2, L:"Outcome", holder:"State, GBA", w:"Sendai outcome measures published for Bengaluru (deaths per 100,000; people affected; economic loss; service disruption)", now:"None found", asof:"Dec 2026", tgt:"Reported every year", basis:"Sendai Framework targets A to D (India adopted 2015)", st:"nf", next:"Revenue Dept or GBA", s:["undrr"]},
+  {stage:2, L:"Outcome", holder:"State, GBA", w:"Official toll of deaths in rain and storm events", now:"No official 2026 total found (news reports: 11, plus 1 single-source)", asof:"Dec 2026", tgt:"Published official count", basis:"No rule requires it. MHA norms pay SDRF ex gratia for each death.", st:"nf", next:"Revenue Dept or GBA", s:["tnm_apr26","sdrf_norm"]},
+  {stage:4, L:"Recovery", holder:"State (Revenue)", w:"Houses rebuilt after the State paid damage relief (Karnataka)", now:"Rebuilding not started in 22,496 of 1,10,407 paid cases (about 80% started)", asof:"2019 to 2023 (CAG)", tgt:"All paid cases rebuilt", basis:"SDRF house damage assistance is for rebuilding", st:"warning", next:"Next CAG report", s:["cag25_es"]},
+  {stage:4, L:"Recovery", holder:"State, corporations", w:"Alternative housing for poor families moved off drains and lakes", now:"No record found of families moved or rehoused", asof:"Dec 2026", tgt:"Alternative housing for each family that the city moves", basis:"NDMA Urban Flooding Guidelines 2010", st:"nf", next:"Corporation and slum board records", s:["ndma_uf"]}
 ],
 
 // ---------- Status strip ----------
 status: [
-  {k:"Elected council", v:"None", d:"since 10 Sep 2020", tone:"critical", s:["tnm_sc1","tnm_sc5"]},
-  {k:"Civic polls (SC)", v:"Dec 2026 order", d:"14 Dec: SC asked for a schedule; bench floated 15 Feb 2027. Recheck after each hearing", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
-  {k:"Urban DM Authority", v:"No gazette found", d:"set up for BBMP Jul 2025; HAP 2026 names a GBA-area authority", tone:"warning", s:["dh_udma","pib_udma"]},
-  {k:"Corporation DM plans", v:"None found", d:"s.270 requires one each year, gazetted", tone:"critical", s:["gba_act"]},
-  {k:"Season", v:"Post monsoon", d:"next pre-monsoon desilting deadline 31 Mar 2027 (NDMA)", tone:"neutral", s:["ndma_uf"]}
+  {k:"Elected council", v:"None", d:"DAYS_SINCE:2020-09-10", tone:"critical", s:["tnm_sc1","tnm_sc5"]},
+  {k:"Civic polls", v:"Ordered for Dec 2026", d:"Supreme Court; 16 Dec outcome not found", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
+  {k:"Urban DM Authority", v:"No gazette notice", d:"Set up for BBMP, Jul 2025", tone:"warning", s:["dh_udma","pib_udma"]},
+  {k:"Corporation DM plans", v:"0 of 5 found", d:"Required every year (s.270)", tone:"critical", s:["gba_act"]},
+  {k:"Drain desilting due", v:"31 Mar 2027", d:"DAYS_UNTIL:2027-03-31", tone:"neutral", s:["ndma_uf"]}
 ],
-
 // ---------- KPI tiles ----------
 kpis: [
-  {v:"11", k:"deaths in rain and storm events in Bengaluru, 2026 (news)", n:"As of Dec 2026. 10 on 29 Apr and 1 on 29 May; 1 more child death has a single source. No official total found.", s:["tnm_apr26","siasat_may26","kk_may26"], t:"N"},
-  {v:"166 of 209", k:"flood-prone spots mitigated, 43 pending", n:"As of May 2025 (BBMP Administrator). No newer official count found.", s:["tnm_may25"], t:"N"},
-  {v:"51 of 100", k:"drain water-level sensors working", n:"As of Dec 2023 (CAG). 5 street sensors gave no data.", s:["cag25_5"], t:"P"},
-  {v:"3", k:"meetings of the State DM Authority, 2017 to 2023", n:"As of the CAG audit. No staff or office as of Sep 2024.", s:["cag25_2"], t:"P"},
-  {v:"67 to 96%", k:"vacancies in State Disaster Response Force units", n:"CAG audit period 2017 to 2023. No trained divers; landline-only control rooms.", s:["cag25_2"], t:"P"},
-  {v:"USD 426 m", k:"World Bank loan approved for Bengaluru drains and lakes", n:"Approved 23 Jun 2025. Signing and disbursement not public as of 18 Dec 2026.", s:["wb_pr","wb_api"], t:"P"}
+  {v:"43", k:"deaths in 9 disaster events, 2022 to 2026", n:"News reports. Rain and storms 27, crowd crush 11, fire 5. No official series exists.", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25"], t:"N"},
+  {v:"0 of 10", k:"hazards with a city plan in force", n:"Computed from the hazard coverage grid. Crowd safety has a court SOP only.", s:["gba_act","hap26","bb_stamp"], t:"P"},
+  {v:"Not active", k:"Incident Response System", n:"CAG, tabled Dec 2025. No notification found.", s:["cag25_2"], t:"P"},
+  {v:"20 of 71", k:"fire stations against the planning norm", n:"Fire department annual report 2022-23, as reported. Norm: 1 per 10 sq km.", s:["udaya_fire","dh_fire79"], t:"N"},
+  {v:"177%", k:"groundwater use against recharge", n:"CGWB 2025. Safe is 70% or less. All 6 units over-exploited.", s:["cgwb25"], t:"P"},
+  {v:"51 of 100", k:"drain flood sensors working", n:"CAG check, Dec 2023.", s:["cag25_5"], t:"P"}
+],
+
+// ---------- Risk frame: hazard, exposure, vulnerability, capacity ----------
+riskFrame: [
+  {k:"Hazard", d:"What can strike", items:[
+    {v:"10", k:"hazards tracked", s:[]},
+    {v:"43", k:"deaths in 9 events, 2022 to 2026 (news)", s:["tnm_apr26","tnm_stamp"]},
+    {v:"111.5 mm", k:"heaviest April day of rain, 2026", s:["tnm_apr26"]},
+    {v:"41.8 C", k:"highest reading, 2024", s:["hap2526"]}]},
+  {k:"Exposure", d:"Who and what is in the way", items:[
+    {v:"84.95 lakh", k:"people, BBMP area (2011)", s:["census_pca"]},
+    {v:"20,741", k:"people per sq km, median ward (2011, computed)", s:["census_pca"]},
+    {v:"1,079", k:"houses flooded on 22 Oct 2024", s:["siasat_oct24"]}]},
+  {k:"Vulnerability", d:"Who is hit hardest", items:[
+    {v:"7.13 lakh", k:"slum residents, at least (2011)", s:["census_slum"]},
+    {v:"7.5%", k:"aged 60 and over", s:["census_c13"]},
+    {v:"2.9%", k:"with a disability", s:["census_c20"]}]},
+  {k:"Capacity", d:"Warning, response, plans, money", items:[
+    {v:"0 of 10", k:"hazards with a city plan in force", s:["gba_act"]},
+    {v:"15", k:"wards over 5 km from a listed fire station (computed)", s:["jana"]},
+    {v:"Under 1%", k:"of disaster releases went to preparedness", s:["cag25_3"]}]}
 ],
 
 // ---------- Corporations ----------
@@ -660,6 +685,9 @@ method: [
 ],
 corrections: [
   {d:"18 Dec 2026", w:"Headline replaced with three countable facts (approved)", y:"The earlier draft overreached what the record shows"},
+  {d:"18 Dec 2026", w:"Headline changed to the April 2026 rain record and the 2010 desilting rule", y:"Owner chose a new headline; both facts have sources (IMD via TNM; NDMA 2010)"},
+  {d:"18 Dec 2026", w:"Headline changed to the drain encroachment rate (about 16 more monsoons at the current rate); working shown under the headline", y:"Owner asked for a rate-based headline; all inputs have sources; the rate and years are computed"},
+  {d:"18 Dec 2026", w:"Headline shortened to two lines", y:"Owner asked for a compact headline; same figures"},
   {d:"18 Dec 2026", w:"World Bank: shown as USD 426 m approved, signing and disbursement not public", y:"The registry figure of 0 is a stale record, not evidence that nothing was committed"},
   {d:"18 Dec 2026", w:"Supreme Court timeline: 14 Dec hearing described correctly; 16 Dec outcome marked NF; 31 Dec described as an oral request", y:"The earlier row misdated the hearing"},
   {d:"18 Dec 2026", w:"S T Somashekhar listed as Unattached", y:"The Assembly list shows him Unattached"},
@@ -735,6 +763,116 @@ water: [
   {k:"Dengue in BBMP limits", v:"2,335 (2022); 11,136 (2023); 15,282 (2024)", s:["dh_dengue"]},
   {k:"Leptospirosis, Bengaluru Urban", v:"198 cases by mid-Nov 2025", s:["nk_lepto"]}
 ],
+
+// ---------- Disaster cycle: four stages ----------
+stages: [
+  {n:"01", k:"Avert and warn", d:"Forecasts, alerts, plans and works that reduce harm before it lands.", tools:"Rain gauges, drain sensors, public alerts, desilting, drain and lake works, fire stations, plans", stat:"51 of 100", statk:"drain sensors working (Dec 2023)", s:["cag25_5"]},
+  {n:"02", k:"Record and assess", d:"Counting what was lost: lives, health, homes, money.", tools:"News tallies, CAG audits, NCRB, disease surveillance, state lightning data", stat:"0", statk:"official city series of disaster deaths", s:[]},
+  {n:"03", k:"Pay and relieve", d:"Fixed payments after an event, for a fixed list of losses.", tools:"SDRF ex gratia (Rs 5 lakh a death), house damage relief, household payouts", stat:"1 of 4", statk:"recent events with a published city payout", s:["dh_comp22"]},
+  {n:"04", k:"Recover and relocate", d:"Rebuilding, and moving people who cannot stay where they were.", tools:"House rebuilding after relief; alternative housing for people moved off drains", stat:"22,496", statk:"paid house-damage cases where rebuilding never started (Karnataka, 2019 to 2023)", s:["cag25_es"]}
+],
+
+// ---------- Gap to target (numeric duties only) ----------
+progress: [
+  {k:"Elected councils", v:0, t:5, lbl:"0 of 5", st:"critical", s:["tnm_sc5","gba_act"]},
+  {k:"Corporation DM plans gazetted", v:0, t:5, lbl:"0 found of 5", st:"nf", s:["gba_act"]},
+  {k:"HAZARD_PLAN"},
+  {k:"HAZARD_WARN"},
+  {k:"HAZARD_DEATH"},
+  {k:"Duties at target", v:5, t:40, lbl:"5 of 40", st:"critical", s:[]},
+  {k:"Fire stations vs norm", v:20, t:71, lbl:"20 of about 71", st:"warning", s:["udaya_fire","dh_fire79"]},
+  {k:"Response force posts filled", v:33, t:100, lbl:"33% at best (CAG)", st:"critical", s:["cag25_2"]},
+  {k:"Volunteers given kits", v:0, t:3400, lbl:"0 of 3,400", st:"critical", s:["cag25_2"]},
+  {k:"Drain sensors working", v:51, t:100, lbl:"51 of 100 (Dec 2023)", st:"warning", s:["cag25_5"]}
+],
+floodProgress: [
+  {k:"Flood spots mitigated", v:166, t:209, lbl:"166 of 209 (May 2025)", st:"warning", s:["tnm_may25"]},
+  {k:"Rain gauges vs NDMA density", v:100, t:178, lbl:"100 of about 178", st:"warning", s:["ksndmc_uf","ndma_uf"]},
+  {k:"Drain encroachments cleared", v:2330, t:4300, lbl:"2,330 of 4,300 (May 2025)", st:"warning", s:["tnm_may25"]},
+  {k:"Lake land reclaimed", v:17.38, t:472, lbl:"17 of 472 acres (2025)", st:"critical", s:["nie_lakes"]},
+  {k:"Lakes with sluice gates", v:13, t:100, lbl:"13 of 100 planned (2025)", st:"critical", s:["dh_sluice13","dh_sluice"]}
+],
+
+// ---------- Stat tiles per section ----------
+tiles: {
+  flood: [
+    {v:"111.5 mm", k:"heaviest April day on record, 29 Apr 2026", s:["tnm_apr26"]},
+    {v:"209", k:"official flood-prone spots (May 2025)", s:["tnm_may25"]},
+    {v:"842 km", k:"primary and secondary drains (CAG 2021)", s:["cag21"]},
+    {v:"79%", k:"water bodies lost, 1973 to 2016 (IISc)", s:["iisc_lc"]}
+  ],
+  heat: [
+    {v:"41.8 C", k:"highest reading, Bengaluru Urban, Apr 2024", s:["hap2526"]},
+    {v:"38.2 C", k:"mean land surface temperature, 2019 (32.5 C in 1989)", s:["lst_fr"]},
+    {v:"0", k:"city heat action plans found", s:["cm_hap"]},
+    {v:"10", k:"suspected heatstroke cases, Mar to Apr 2026 (news)", s:["an_hs26"]}
+  ],
+  storms: [
+    {v:"949", k:"trees down in 30 days, Apr to May 2026", s:["nk_949"]},
+    {v:"8", k:"deaths from tree and branch falls in 3 years", s:["nk_asm"]},
+    {v:"118", k:"electrical accident deaths, BESCOM area, Apr to Oct 2024", s:["dh_bescom"]},
+    {v:"4", k:"lightning deaths in Bengaluru Urban, 2011 to 2024", s:["tlap"]}
+  ],
+  water: [
+    {v:"177%", k:"groundwater extraction against recharge (safe: 70% or less)", s:["cgwb25"]},
+    {v:"6 of 6", k:"groundwater units over-exploited", s:["cgwb25"]},
+    {v:"775 MLD", k:"Cauvery Stage V, opened Oct 2024", s:["cm_cauvery"]},
+    {v:"198", k:"leptospirosis cases, Bengaluru Urban, to Nov 2025", s:["nk_lepto"]}
+  ],
+  other: [
+    {v:"11", k:"deaths in the Chinnaswamy crowd crush, Jun 2025", s:["tnm_stamp"]},
+    {v:"9", k:"deaths in the Babusapalya building collapse, Oct 2024", s:["dh_babu"]},
+    {v:"5", k:"deaths in the Nagarthpete fire, Aug 2025", s:["fire25"]},
+    {v:"Zone II", k:"seismic zone (low)", s:["bmtpc"]}
+  ],
+  people: [
+    {v:"84.95 lakh", k:"people in the BBMP area (2011 census)", s:["census_pca"]},
+    {v:"7.13 lakh", k:"slum residents, at least (8.4%)", s:["census_slum"]},
+    {v:"7.5%", k:"aged 60 and over (district, 2011)", s:["census_c13"]},
+    {v:"2.9%", k:"people with a disability (district, 2011)", s:["census_c20"]},
+    {v:"1,079", k:"houses flooded on 22 Oct 2024", s:["siasat_oct24"]}
+  ],
+  system: [
+    {v:"4", k:"desktops in the State Emergency Operations Centre (Sep 2023)", s:["cag25_2"]},
+    {v:"Not active", k:"Incident Response System (CAG)", s:["cag25_2"]},
+    {v:"65 to 70", k:"108 ambulances in the city (2026)", s:["print_108"]},
+    {v:"5.2 lakh", k:"Namma 112 calls in 2025", s:["dh_112"]},
+    {v:"10,000", k:"Megha Sandesha app downloads in 5 years", s:["cm_megha"]}
+  ],
+  money: [
+    {v:"Rs 1,025 cr", k:"Karnataka disaster response fund, 2025-26", s:["pib_sdrf"]},
+    {v:"Rs 238.72 cr", k:"urban flood programme sanctioned for Bengaluru", s:["dh_ndmf"]},
+    {v:"USD 426 m", k:"World Bank loan approved, Jun 2025", s:["wb_pr"]},
+    {v:"Under 1%", k:"of disaster releases went to preparedness, 2017 to 2023", s:["cag25_3"]}
+  ],
+  law: [
+    {v:"30 to 0 m", k:"lake buffer after the 2025 amendment (by lake size)", s:["ktcda_bill"]},
+    {v:"Half", k:"drain buffers after the 2025 notice", s:["dh_swdbuf"]},
+    {v:"0", k:"State DM Rules notified", s:["udaya_rules"]},
+    {v:"2,290", k:"days without an elected council (10 Sep 2020 to 18 Dec 2026, computed)", s:["tnm_sc1"]}
+  ]
+},
+dengue: [{y:"2022", v:2335},{y:"2023", v:11136},{y:"2024", v:15282}],
+
+// ---------- Disasters and health ----------
+health: [
+  {h:"Flood, rain and storms", p:"Deaths and injuries", v:"27 deaths in 6 events, 2022 to 2026; 7 injured at the Bowring wall (news)", s:["tnm_apr26","fed_may25","dh_babu"]},
+  {h:"Flood, rain and storms", p:"Electrocution", v:"6 deaths in rain events in this record; 118 electrical accident deaths in the BESCOM area, Apr to Oct 2024 (all causes)", s:["quint_akh","fed_may25","tnm_apr26","dh_bescom"]},
+  {h:"Floods, standing water", p:"Mosquito and water-borne disease", v:"Dengue in BBMP limits: 2,335 (2022), 11,136 (2023), 15,282 (2024). Leptospirosis: 198 cases to Nov 2025", s:["dh_dengue","nk_lepto"]},
+  {h:"Heat", p:"Heat illness", v:"10 suspected heatstroke cases, Mar to Apr 2026; no city heat death count found", s:["an_hs26"]},
+  {h:"Water scarcity", p:"Unsafe water, sanitation", v:"Groundwater use at 177% of recharge; 6,900 of 14,000 public borewells dry in 2024 (CM)", s:["cgwb25","water24"]},
+  {h:"Air", p:"Respiratory health", v:"Hourly AQI from 7 city stations in the live strip (CPCB)", s:["cpcb_aqi"]},
+  {h:"Crowd crush", p:"Trauma", v:"11 dead and 56 to 70 injured, Jun 2025", s:["tnm_stamp"]},
+  {h:"All hazards", p:"Emergency care", v:"About 65 to 70 108-ambulances in the city (2026); heatstroke beds required in public hospitals, Mar to Jul (circular, news)", s:["print_108","print_hs"]},
+  {h:"All hazards", p:"Hospitals as assets at risk", v:"A Bowring and Lady Curzon Hospital wall killed 7 (Apr 2026). No list of hospitals in flood zones found", s:["tnm_apr26"]}
+],
+healthTiles: [
+  {v:"15,282", k:"dengue cases, BBMP limits, 2024 (6.5 times 2022)", s:["dh_dengue"]},
+  {v:"6", k:"electrocution deaths in rain events in this record", s:["quint_akh","fed_may25","tnm_apr26"]},
+  {v:"65 to 70", k:"108 ambulances for about 85 lakh people (2011 count)", s:["print_108","census_pca"]},
+  {v:"0", k:"city series that link health outcomes to each hazard", s:[]}
+],
+healthNote:"Why there is no correlation chart: no public city series links health outcomes to each hazard by year. Rain data comes from different stations. In 2022, the wettest year on record, dengue was lowest (2,335). A link between floods and disease needs ward and week data, which is not public.",
 
 // ---------- Hazard coverage matrix ----------
 // cell: [tone, text, sources]. tone: good | warning | critical | neutral

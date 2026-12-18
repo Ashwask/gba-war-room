@@ -5,27 +5,27 @@
    "inside_gba": 70,
    "dropped_zero_coords": 0,
    "dropped_outside_gba": 0,
-   "ward_retagged": 1
+   "ward_retagged": 0
   },
   "flood_vulnerable_points": {
-   "source_total": 200,
+   "source_total": 198,
    "inside_gba": 198,
    "dropped_zero_coords": 0,
-   "dropped_outside_gba": 2,
+   "dropped_outside_gba": 0,
    "ward_retagged": 0
   },
   "fire_stations": {
-   "source_total": 21,
+   "source_total": 18,
    "inside_gba": 18,
    "dropped_zero_coords": 0,
-   "dropped_outside_gba": 3,
+   "dropped_outside_gba": 0,
    "ward_retagged": 0
   },
   "lakes_bbmp_points": {
-   "source_total": 207,
+   "source_total": 183,
    "inside_gba": 183,
-   "dropped_zero_coords": 2,
-   "dropped_outside_gba": 22,
+   "dropped_zero_coords": 0,
+   "dropped_outside_gba": 0,
    "ward_retagged": 0
   }
  },
@@ -66,5 +66,12 @@
   "South": 151.9,
   "Central": 77.7
  },
- "gba_area_sqkm": 715.9
+ "gba_area_sqkm": 715.9,
+ "wards": {
+  "density_2011_median": 20741,
+  "density_2011_max": 135025,
+  "fire_km_median": 2.4,
+  "fire_km_max": 6.6,
+  "wards_over_5km_from_fire": 15
+ }
 }

@@ -150,17 +150,22 @@ const badge = (tone, text) => ({ h: `<span class="badge b-${tone}">${esc(text)}<
 /* ---------- Header ---------- */
 $("#asof").textContent = D.asOf;
 $("#headline").textContent = D.headline;
+$("#headlineCalc").textContent = D.headlineCalc.text;
+cite("Headline", "Drain encroachments cleared, rate and years left (computed)", "about 2,330 of 4,300; about 122 a year; about 16 years", D.headlineCalc.s);
 $("#draft").hidden = !D.headlineDraft;
-$("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v + " (" + s.d + ")", s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(s.d)}</span></div>`; }).join("");
-$("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div><div class="n">${esc(k.n)}</div></div>`; }).join("");
+const dayMs = 864e5, today = new Date(new Date().toDateString());
+const dayText = (d) => { const m = /^DAYS_(SINCE|UNTIL):(.+)$/.exec(d); if (!m) return d; const n = Math.round((m[1] === "SINCE" ? today - new Date(m[2]) : new Date(m[2]) - today) / dayMs); return m[1] === "SINCE" ? `for ${n.toLocaleString("en-IN")} days (since ${new Date(m[2]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })})` : n >= 0 ? `in ${n} days (NDMA rule)` : `${-n} days ago (NDMA rule)`; };
+$("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v, s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(dayText(s.d))}</span></div>`; }).join("");
+$("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi" data-tip="${esc(k.n)}"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div></div>`; }).join("");
+bindTips($("#kpis"));
 
 /* ---------- Tabs (ARIA tabs pattern: arrows, Home, End; Back steps between tabs) ---------- */
 const rendered = {};
-const renderers = { watch: rWatch, corps: rCorps, record: rRecord, hazards: rHazards, people: rPeople, structure: rStructure, money: rMoney, law: rLaw, account: rAccount, prior: rPrior, sources: rSources };
+const renderers = { overview: rOverview, hazards: () => { rRecord(); rHazards(); rWater(); }, places: rPlaces, system: rSystem, money: () => { tiles("money"); rMoney(); }, account: () => { tiles("law"); rLaw(); rAccount(); rLawCharts(); }, sources: rSources };
 const tabs = [...document.querySelectorAll("#tabs [role=tab]")];
 tabs.forEach((b) => { b.id = "tab-" + b.dataset.t; b.setAttribute("aria-controls", "t-" + b.dataset.t); const p = $("#t-" + b.dataset.t); p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); p.tabIndex = 0; });
 function show(t, push) {
-  if (!renderers[t]) t = "watch";
+  if (!renderers[t]) t = "overview";
   tabs.forEach((b) => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
   document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== "t-" + t));
   if (!rendered[t]) { renderers[t](); rendered[t] = true; }
@@ -178,21 +183,87 @@ tabs.forEach((b, i) => {
   });
 });
 
-/* ---------- WATCH ---------- */
+/* ---------- SMALL HELPERS: stat tiles, folds, gap-to-target bars, count charts ---------- */
+const TONE = { good: C.good, warning: "#b98110", critical: C.crit, nf: C.mute, neutral: C.mute };
+function tiles(key) {
+  const el = $("#tiles-" + key); if (!el) return;
+  el.innerHTML = D.tiles[key].map((t) => `<div class="tile"><div class="v">${esc(t.v)}</div><div class="k">${esc(t.k)}</div></div>`).join("");
+}
+Object.entries(D.tiles).forEach(([k, arr]) => arr.forEach((t) => cite("Stat tiles: " + k, t.k, t.v, t.s)));
+function progress(el, rows) {
+  const W = measure(el), lw = Math.min(250, W * 0.42), rh = 26, pad = 6, vw = 130, bw = W - lw - vw;
+  let g = "";
+  rows.forEach((r, i) => {
+    const y = i * (rh + pad), share = Math.min(1, r.v / r.t), len = Math.max(r.v > 0 ? 3 : 0, share * bw);
+    g += `<g data-tip="${esc(r.k + ": " + r.lbl + " (" + ST[r.st] + ")")}"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`;
+    g += `<text x="${lw - 8}" y="${y + rh / 2 + 4}" text-anchor="end" class="lbl">${esc(trunc(r.k, Math.floor(lw / 7.2)))}</text>`;
+    g += `<rect x="${lw}" y="${y + 5}" width="${bw}" height="${rh - 10}" rx="3" fill="#2a3545"/>`;
+    if (len) g += `<path d="${barPath(lw, y + 5, len, rh - 10)}" fill="${TONE[r.st]}"/>`;
+    g += `<line x1="${lw + bw}" x2="${lw + bw}" y1="${y + 2}" y2="${y + rh - 2}" stroke="#e8edf4" stroke-width="2"/>`;
+    g += `<text x="${lw + bw + 8}" y="${y + rh / 2 + 4}">${esc(r.lbl)}</text></g>`;
+  });
+  el.innerHTML = svg(W, rows.length * (rh + pad), g, rows.map((r) => r.k + ": " + r.lbl).join("; "));
+  bindTips(el);
+}
+function counts(el, items, key, order, labels, lw) {
+  const m = {}; items.forEach((x) => (m[x[key]] = (m[x[key]] || 0) + 1));
+  hbar(el, order.filter((k) => m[k]).map((k) => ({ k: labels[k], v: m[k], color: TONE[{ exists: "good", partial: "warning", missing: "critical", unknown: "nf", behind: "warning", aligned: "good", "no reference": "nf", neutral: "neutral" }[k] || k] || C.s1 })), { labelW: lw || 170 });
+}
+function subnav() {
+  document.querySelectorAll(".subnav a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const t = $(a.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+}
+
+/* ---------- OVERVIEW ---------- */
 const holderGroup = (h) => /^High Court/.test(h) ? "Courts" : /^Union/.test(h) ? "Union" : /^State/.test(h) ? "State" : /^Corporations/.test(h) ? "Corporations" : "GBA";
-function rWatch() {
+function rOverview() {
   $("#goal").textContent = D.goal;
-  $("#goalLayers").innerHTML = D.goalLayers.map((l) => `<div class="layer"><b>${esc(l.k)}</b><div class="v">${esc(l.v)}</div><p>${esc(l.d)}</p></div>`).join("");
-  const hz = { good: "Exists", warning: "Partial", critical: "Missing", nf: "Not in record", neutral: "n/a" };
-  $("#hazMatrix").innerHTML = `<table><thead><tr><th scope="col">Hazard</th>${D.hazCols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.hazards.map((r) => `<tr><th scope="row">${esc(r.h)}</th>${r.c.map((c) => `<td><span class="badge b-${c[0]}">${hz[c[0]]}</span><div class="cell">${esc(c[1])}</div></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("#dutyTitle").textContent = `${D.watch.length} duties by holder and status`;
+  $("#foldTitle").textContent = `The ${D.watch.length} duties, by stage`;
+  $("#stages").innerHTML = D.stages.map((g, i) => {
+    const ws = D.watch.filter((w) => w.stage === i + 1);
+    const seg = ["critical", "warning", "nf", "good"].map((st) => { const n = ws.filter((w) => w.st === st).length; return n ? `<i style="flex:${n};background:${TONE[st]}" title="${n} ${ST[st]}"></i>` : ""; }).join("");
+    return `<div class="cyc"><div class="rule"></div><p class="sn">${esc(g.n)}</p><h3>${esc(g.k)}</h3><p class="sd">${esc(g.d)}</p><p class="st">${esc(g.tools)}</p><div class="sv"><span class="v">${esc(g.stat)}</span><span class="k">${esc(g.statk)}</span></div><div class="sbar" role="img" aria-label="${ws.length} duties: ${["critical", "warning", "nf", "good"].map((st) => ws.filter((w) => w.st === st).length + " " + ST[st].toLowerCase()).join(", ")}">${seg}</div><p class="sc">${ws.length} ${ws.length === 1 ? "duty" : "duties"}: ${ws.filter((w) => w.st === "good").length} at target</p></div>`;
+  }).join("");
+  const sc = D.stages.map((g, i) => D.watch.filter((w) => w.stage === i + 1).length);
+  $("#stageNote").textContent = `Of ${D.watch.length} written duties, ${sc[0]} are about averting and warning. Only ${sc[1]} cover recording losses, ${sc[2]} cover paying relief and ${sc[3]} cover recovery. The law looks forward; the record of what happens after a disaster is thin.`;
+  $("#healthTiles").innerHTML = D.healthTiles.map((t) => `<div class="tile"><div class="v">${esc(t.v)}</div><div class="k">${esc(t.k)}</div></div>`).join("");
+  table($("#health"), ["Hazard", "Health pathway", "Record"], D.health.map((h) => [h.h, h.p, h.v]));
+  $("#healthNote").textContent = D.healthNote;
+  $("#riskFrame").innerHTML = D.riskFrame.map((f) => `<div class="rf"><p class="eyebrow">${esc(f.k)}</p><p class="cap">${esc(f.d)}</p>${f.items.map((i) => `<div class="rfi"><span class="v">${esc(i.v)}</span><span class="k">${esc(i.k)}</span></div>`).join("")}</div>`).join("");
+  hgroup($("#riskDeaths"), deathsByHazard().map((r) => ({ k: r.k, d: r.d, n: r.n })), [{ key: "d", name: "Deaths", color: C.crit }, { key: "n", name: "Events recorded", color: C.s1 }], { labelW: 140 });
+  progress($("#progress"), D.progress);
   const n = (st) => D.watch.filter((w) => w.st === st).length;
-  $("#watchScore").textContent = `${D.watch.length} written duties: ${n("good")} at target, ${n("warning")} behind, ${n("critical")} far from target, ${n("nf")} not in the public record`;
-  $("#statusRule").textContent = D.statusRule;
-  $("#inPlace").innerHTML = D.watch.filter((w) => w.st === "good").map((w) => `<li><b>${esc(w.w)}.</b> ${esc(w.now)}</li>`).join("");
+  $("#watchScore").textContent = `${n("good")} at target. ${n("warning")} behind. ${n("critical")} far from target. ${n("nf")} not in the public record.`;
   const order = ["State", "GBA", "Corporations", "Union", "Courts"];
   const tally = order.map((g) => { const ws = D.watch.filter((w) => holderGroup(w.holder) === g); return { k: g, critical: ws.filter((w) => w.st === "critical").length, warning: ws.filter((w) => w.st === "warning").length, nf: ws.filter((w) => w.st === "nf").length, good: ws.filter((w) => w.st === "good").length }; }).filter((r) => r.critical + r.warning + r.nf + r.good);
-  hstack($("#watchBars"), tally, [{ key: "critical", name: ST.critical, color: C.crit }, { key: "warning", name: ST.warning, color: "#b98110" }, { key: "nf", name: ST.nf, color: C.mute }, { key: "good", name: ST.good, color: C.good }], { labelW: 120, total: (r) => { const t = r.critical + r.warning + r.nf + r.good; return t + (t === 1 ? " duty" : " duties"); } });
-  $("#watchGrid").innerHTML = D.watch.map((w) => `<div class="w"><div class="L"><span>${esc(w.L)} · ${esc(w.holder)}</span><span class="badge b-${w.st}">${ST[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Latest public record (${esc(w.asof)})</small><span>${esc(w.now)}</span></div><div><small>Written target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Target basis: ${esc(w.basis)}</div><div class="next">Next change visible: ${esc(w.next)}</div></div>`).join("");
+  hstack($("#watchBars"), tally, [{ key: "critical", name: ST.critical, color: C.crit }, { key: "warning", name: ST.warning, color: "#b98110" }, { key: "nf", name: ST.nf, color: C.mute }, { key: "good", name: ST.good, color: C.good }], { labelW: 110, totalW: 70, total: (r) => String(r.critical + r.warning + r.nf + r.good) });
+  const hz = { good: "Exists", warning: "Partial", critical: "Missing", nf: "Not found", neutral: "n/a" };
+  $("#hazGrid").innerHTML = `<table class="grid"><thead><tr><th scope="col">Hazard</th>${D.hazCols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.hazards.map((r) => `<tr><th scope="row">${esc(r.h)}</th>${r.c.map((c, i) => `<td class="hc hc-${c[0]}" data-tip="${esc(r.h + ", " + D.hazCols[i] + ": " + c[1])}">${hz[c[0]]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  bindTips($("#hazGrid"));
+  $("#statusRule").textContent = D.statusRule;
+  $("#watchFolds").innerHTML = D.stages.map((g, gi) => {
+    const c = g.n + " " + g.k;
+    const ws = D.watch.filter((w) => w.stage === gi + 1);
+    const sum = ["critical", "warning", "nf", "good"].map((st) => ws.filter((w) => w.st === st).length ? `<span class="badge b-${st}">${ws.filter((w) => w.st === st).length} ${ST[st].toLowerCase()}</span>` : "").join(" ");
+    return `<details class="fold inner"><summary>${esc(c)} <span class="muted">(${ws.length})</span> ${sum}</summary><div class="watch">${ws.map((w) => `<div class="w"><div class="L"><span>${esc(w.L)} · ${esc(w.holder)}</span><span class="badge b-${w.st}">${ST[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Record (${esc(w.asof)})</small><span>${esc(w.now)}</span></div><div><small>Target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Basis: ${esc(w.basis)}. Next: ${esc(w.next)}.</div></div>`).join("")}</div></details>`;
+  }).join("");
+  $("#inPlace").innerHTML = D.watch.filter((w) => w.st === "good").map((w) => `<li><b>${esc(w.w)}.</b> ${esc(w.now)}</li>`).join("");
+}
+(function () {
+  const col = (i) => ({ good: D.hazards.filter((h) => h.c[i][0] === "good").length, part: D.hazards.filter((h) => h.c[i][0] === "warning").length });
+  const mk = (k, i) => { const c = col(i); return { k, v: c.good, t: D.hazards.length, lbl: `${c.good} of ${D.hazards.length} (${c.part} partial)`, st: "warning", s: [] }; };
+  const at = D.watch.filter((w) => w.st === "good").length;
+  D.progress = D.progress.map((r) => r.k === "HAZARD_PLAN" ? mk("Hazards with a city plan", 2) : r.k === "HAZARD_WARN" ? mk("Hazards with a warning system", 1) : r.k === "HAZARD_DEATH" ? mk("Hazards with a public death count", 5) : r.k === "Duties at target" ? Object.assign(r, { v: at, t: D.watch.length, lbl: `${at} of ${D.watch.length}` }) : r);
+})();
+D.health.forEach((h) => cite("Overview: health", h.h + ": " + h.p, h.v, h.s));
+D.healthTiles.forEach((t) => t.s.length && cite("Overview: health", t.k, t.v, t.s));
+D.stages.forEach((g) => g.s.length && cite("Overview: disaster cycle", g.n + " " + g.k + ": " + g.statk, g.stat, g.s));
+D.progress.forEach((r) => cite("Overview: gap to target", r.k, r.lbl, r.s.length ? r.s : ["gba_act"]));
+D.floodProgress.forEach((r) => cite("Hazards: flood works", r.k, r.lbl, r.s));
+D.riskFrame.forEach((f) => f.items.forEach((i) => i.s.length && cite("Overview: risk frame", f.k + ": " + i.k, i.v, i.s)));
+function deathsByHazard() {
+  const g = {}; D.events.forEach((e) => { const k = { Flood: "Flood and rain", Rain: "Flood and rain", Storm: "Storm", Collapse: "Building collapse", Crowd: "Crowd crush", Fire: "Fire", Heat: "Heat", Water: "Water scarcity", Quake: "Earthquake" }[e.h] || e.h; g[k] = g[k] || { d: 0, n: 0 }; g[k].d += e.deaths || 0; g[k].n += 1; });
+  return Object.entries(g).map(([k, v]) => ({ k, d: v.d, n: v.n })).sort((a, b) => b.d - a.d);
 }
 D.watch.forEach((w) => cite("Watch list", w.w, w.now + " (" + w.asof + "; target " + w.tgt + ")", w.s));
 D.hazards.forEach((r) => r.c.forEach((c, i) => c[2].length && cite("Watch: hazard coverage", r.h + ": " + D.hazCols[i], c[1], c[2])));
@@ -246,10 +317,22 @@ function initHeroMap() {
     });
   });
 }
+const MODES = {
+  flood: { cap: "Shade: mapped flood points per ward (BBMP lists, about one third of the 209 official spots). Bins: 0, 1, 2 to 3, 4 to 5, 6 or more. Zero points does not mean no flooding.", show: ["fp", "fv"], hide: ["fire"], paint: ["step", ["get", "pts"], C.seq[0], 1, C.seq[1], 2, C.seq[2], 4, C.seq[3], 6, C.seq[4]] },
+  people: { cap: "Shade: people per sq km in each ward, 2011 census (computed). Bins: under 10,000, 10,000 to 20,000, 20,000 to 35,000, 35,000 to 60,000, over 60,000; brighter is denser. The newest official count is from 2011.", show: [], hide: ["fp", "fv", "fire"], paint: ["step", ["coalesce", ["get", "density_2011"], 0], C.seq[0], 10000, C.seq[1], 20000, C.seq[2], 35000, C.seq[3], 60000, C.seq[4]] },
+  fire: { cap: "Shade: distance from the ward centre to the nearest listed fire station (km, computed). Bins: under 1.5, 1.5 to 3, 3 to 4.5, 4.5 to 6, over 6; brighter is farther. The list may be incomplete. This is not a response time.", paint: ["step", ["coalesce", ["get", "fire_km"], 0], C.seq[0], 1.5, C.seq[1], 3, C.seq[2], 4.5, C.seq[3], 6, C.seq[4]], show: ["fire"], hide: ["fp", "fv"] }
+};
+const LAYER_BOX = { fp: 1, fv: 2, fire: 5 };
+function setMode(m) {
+  MAP.setPaintProperty("wards-fill", "fill-color", MODES[m].paint);
+  $("#mapCap").textContent = MODES[m].cap;
+  const vis = (id, on) => { MAP.setLayoutProperty(id, "visibility", on ? "visible" : "none"); const cb = $(`#layerbox input[data-i="${LAYER_BOX[id]}"]`); if (cb) cb.checked = on; };
+  MODES[m].show.forEach((id) => vis(id, true)); MODES[m].hide.forEach((id) => vis(id, false));
+}
 function layerBox() {
   const n = (f) => GEO[f] ? GEO[f].features.length : "?";
   const L = [
-    ["Ward shade: mapped flood points", ["wards-fill"], C.seq[3], true],
+    ["Ward shade (see above)", ["wards-fill"], C.seq[3], true],
     [`Flood-prone spots (${n("flood_prone_points")} named, BBMP list)`, ["fp"], C.crit, true],
     [`Flood-vulnerable points (${n("flood_vulnerable_points")}, BBMP 2020)`, ["fv"], "#ec835a", true],
     ["Lakes (OSM)", ["lakes"], "#5fb3e8", true],
@@ -257,8 +340,10 @@ function layerBox() {
     [`Fire stations in source list (${n("fire_stations")}; may be incomplete)`, ["fire"], C.warn, false],
     ["Corporation boundaries", ["corps", "corps-lbl"], "#e8edf4", true]
   ];
-  $("#layerbox").innerHTML = L.map((l, i) => `<label><input type="checkbox" data-i="${i}" ${l[3] ? "checked" : ""}><i style="background:${l[2]}"></i>${esc(l[0])}</label>`).join("");
-  $("#layerbox").querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => {
+  const modes = `<fieldset class="modes"><legend>Ward shade</legend>${[["flood", "Flood points"], ["people", "People per sq km (2011)"], ["fire", "Distance to fire station"]].map(([k, t], i) => `<label><input type="radio" name="mode" value="${k}" ${i ? "" : "checked"}>${t}</label>`).join("")}</fieldset>`;
+  $("#layerbox").innerHTML = modes + L.map((l, i) => `<label><input type="checkbox" data-i="${i}" ${l[3] ? "checked" : ""}><i style="background:${l[2]}"></i>${esc(l[0])}</label>`).join("");
+  $("#layerbox").querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", () => setMode(r.value)));
+  $("#layerbox").querySelectorAll("input[data-i]").forEach((inp) => inp.addEventListener("change", () => {
     const l = L[inp.dataset.i];
     const apply = () => l[1].forEach((id) => MAP.setLayoutProperty(id, "visibility", inp.checked ? "visible" : "none"));
     if (inp.checked && l[4]) geo(l[4]).then((j) => { MAP.getSource("drains").setData(j); apply(); }).catch(() => { $("#mapNote").textContent = "Drain layer failed to load."; });
@@ -270,7 +355,7 @@ function wardPanel(p) {
   const m = D.mlas[p.ac_no] || [];
   const corp = D.corps.find((c) => c.c === p.corporation) || {};
   $("#side").innerHTML = `<p class="eyebrow">${esc(p.corporation)} corporation · ${esc(p.zone_name || "")}</p><h4>Ward ${esc(p.ward_no)}: ${esc(p.ward_name)}</h4><p class="muted">${esc(p.ward_name_kn || "")}</p>
-  <dl><dt>Flood-prone spots</dt><dd>${p.fp}</dd><dt>Flood-vulnerable points</dt><dd>${p.fv}</dd><dt>Lakes (BBMP points)</dt><dd>${p.lk}</dd><dt>Fire stations in list</dt><dd>${p.fs}</dd><dt>Population (2011 census)</dt><dd>${p.population_2011 ? esc(fmt(p.population_2011, 0)) : "NF"}</dd><dt>Corporation DM plan (s.270)</dt><dd>None found</dd><dt>Elected councillor</dt><dd>None since Sep 2020</dd></dl>
+  <dl><dt>Flood-prone spots</dt><dd>${p.fp}</dd><dt>Flood-vulnerable points</dt><dd>${p.fv}</dd><dt>Lakes (BBMP points)</dt><dd>${p.lk}</dd><dt>Fire stations in list</dt><dd>${p.fs}</dd><dt>Population (2011 census)</dt><dd>${p.population_2011 ? esc(fmt(p.population_2011, 0)) : "NF"}</dd><dt>People per sq km (2011)</dt><dd>${p.density_2011 ? esc(fmt(p.density_2011, 0)) : "NF"}</dd><dt>Nearest listed fire station</dt><dd>${p.fire_km != null ? esc(p.fire_km) + " km (computed)" : "NF"}</dd><dt>Corporation DM plan (s.270)</dt><dd>None found</dd><dt>Elected councillor</dt><dd>None since Sep 2020</dd></dl>
   <p class="eyebrow">Office holders, for the record</p><dl><dt>Corporation Commissioner</dt><dd>${esc(corp.comm || "NF")} (since ${esc(corp.since || "NF")})</dd></dl>
   <p class="eyebrow">Elected representative</p><dl><dt>Assembly seat (2025 ward notification)</dt><dd>${esc(p.ac_no)} ${esc(p.ac_name || "")}</dd><dt>MLA</dt><dd>${esc(m[1] || "NF")}</dd></dl>
   <p class="muted">Names show who holds an office now; they are not a finding of fault. Points are pre-GBA BBMP lists; zero does not mean no flooding.</p>`;
@@ -302,6 +387,11 @@ function deathSummary() {
   return `${sum(fatal)} deaths across ${fatal.length} events in this record (news reports). In rain or storm events: ${sum(rain)} (${Object.keys(years).sort().map((y) => y + ": " + years[y]).join(", ")}), of which ${sum(single)} rests on a single source. Other emergencies: ${sum(other)} (${other.map((e) => e.h.toLowerCase() + " " + e.deaths).join(", ")}). No official annual series exists.`;
 }
 function rRecord() {
+  tiles("flood");
+  hbar($("#hazDeaths"), deathsByHazard().map((r) => ({ k: r.k, v: r.d, valLabel: r.d + " (" + r.n + " events)", color: C.crit })).concat([{ k: "Heat", v: null }, { k: "Disease after floods", v: null }, { k: "Industrial and chemical", v: null }]), { labelW: 160 });
+  const cov = (i) => D.hazards.map((h) => h.c[i][0]);
+  hstack($("#hazCover"), [["Plan", 2], ["Warning", 1], ["Death count", 5]].map(([k, i]) => { const c = cov(i); return { k, good: c.filter((x) => x === "good").length, warning: c.filter((x) => x === "warning").length, nf: c.filter((x) => x === "nf" || x === "critical").length, na: c.filter((x) => x === "neutral").length }; }), [{ key: "good", name: "Exists", color: C.good }, { key: "warning", name: "Partial", color: "#b98110" }, { key: "nf", name: "Missing or not found", color: C.crit }, { key: "na", name: "Not applicable", color: C.mute }], { labelW: 100, totalW: 40 });
+  progress($("#floodProgress"), D.floodProgress);
   const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const hz = { Flood: C.s1, Storm: C.s7, Collapse: C.s2, Crowd: C.crit, Fire: C.s4 };
   const fatal = D.events.filter((e) => e.deaths > 0);
@@ -314,7 +404,7 @@ function rRecord() {
   hstack($("#spots"), D.floodSpots.map((s) => ({ k: s.y, done: s.done || 0, open: s.done == null ? 0 : s.n - s.done, unk: s.done == null ? s.n : 0 })), [{ key: "done", name: "Mitigated (stated)", color: C.s3 }, { key: "open", name: "Pending", color: C.crit }, { key: "unk", name: "Status not stated", color: C.mute }], { labelW: 80 });
   hstack($("#enc"), D.swd.enc.map((e) => ({ k: e.d, cl: e.cl, op: e.id - e.cl })), [{ key: "cl", name: "Cleared", color: C.s3 }, { key: "op", name: "Not cleared", color: C.crit }], { labelW: 150, total: (r) => fmt(r.cl + r.op, 0) + " identified" });
   $("#swdNote").textContent = D.swd.cag + " Drain length: " + D.swd.length.map((l) => fmt(l.v, 0) + " km (" + l.k + ")").join("; ") + ".";
-  hbar($("#lakesChart"), D.lakes.filter((l) => /^Water bodies/.test(l.k)).map((l) => ({ k: l.k, v: l.v, color: C.s1 })), { labelW: 250 });
+  hbar($("#lakesChart"), D.lakes.filter((l) => /^Water bodies/.test(l.k)).map((l) => ({ k: (l.k.match(/\d{4}/) || [l.k])[0], v: l.v, color: C.s1 })), { labelW: 60 });
   $("#landcover").textContent = D.landcover + " BBMP counted 183 live lakes in its custody in 2025; that count uses a different definition and is not comparable.";
   const lk = (re) => (D.lakes.find((l) => re.test(l.k)) || {}).v;
   hbar($("#lakeRecl"), [{ k: "Encroached", v: lk(/encroached, BBMP/), color: C.crit }, { k: "Reclaimed", v: lk(/reclaimed/), color: C.s3 }], { labelW: 110 });
@@ -332,7 +422,15 @@ D.lakes.forEach((l) => cite("Bengaluru record: lakes", l.k, fmt(l.v), l.s));
 cite("Bengaluru record: lakes", "Land cover change 1973 to 2016", "built-up 8% to 77%", ["iisc_lc"]);
 
 /* ---------- HEAT AND STORMS ---------- */
+function rWater() {
+  tiles("water"); tiles("other");
+  hbar($("#gw"), [{ k: "Bengaluru Urban", v: 177.28, valLabel: "177%", color: C.crit }, { k: "Safe limit", v: 70, valLabel: "70%", color: C.mute }], { labelW: 120 });
+  hbar($("#dengue"), D.dengue.map((r) => ({ k: r.y, v: r.v, color: C.s2 })), { labelW: 60 });
+  table($("#water"), ["Item", "Record"], D.water.map((f) => [f.k, f.v]));
+}
+cite("Hazards: water and disease", "Dengue cases, BBMP limits 2022 to 2024", "2,335; 11,136; 15,282", ["dh_dengue"]);
 function rHazards() {
+  tiles("heat"); tiles("storms"); subnav();
   hbar($("#heatMax"), D.heatMax.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: r.v >= 40 ? C.crit : C.s2 })), { labelW: 60, max: 42 });
   $("#heatMaxNote").textContent = D.heatMaxNote;
   hbar($("#lst"), D.lst.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: C.s2 })), { labelW: 60, max: 40 });
@@ -357,32 +455,68 @@ cite("Storms", "Cloud-to-ground strikes, Bengaluru Urban 2020 to 2024", "2,931 t
 cite("Storms", "Tree falls by financial year", "351, 1,121, 1,430 (2026-27 so far)", ["nk_asm"]);
 D.stormFacts.forEach((f) => cite("Storms", f.k, f.v, f.s));
 
-/* ---------- PEOPLE AND CAPACITY ---------- */
-function rPeople() {
+/* ---------- PLACES AND PEOPLE ---------- */
+function rPlaces() {
+  tiles("people");
   table($("#exposure"), ["Item", "Record"], D.exposure.map((f) => [f.k, f.v]));
+  rCorps(); rAC();
+}
+/* ---------- RESPONSE SYSTEM ---------- */
+function rSystem() {
+  tiles("system");
+  rStructure(); rPrior();
   table($("#capacity"), ["Item", "Record"], D.capacity.map((f) => [f.k, f.v]));
-  table($("#water"), ["Item", "Record"], D.water.map((f) => [f.k, f.v]));
+  counts($("#planChart"), D.plans, "st", ["exists", "partial", "missing", "unknown"], { exists: "Exists", partial: "Partial", missing: "Missing", unknown: "Not in public record" });
+  counts($("#ndmaChart"), D.ndmaCheck, "st", ["partial", "behind", "unknown"], { partial: "Partial", behind: "Behind", unknown: "Not in public record" });
 }
 D.exposure.forEach((f) => cite("People: exposure", f.k, f.v, f.s));
 D.capacity.forEach((f) => cite("People: capacity", f.k, f.v, f.s));
 D.water.forEach((f) => cite("People: water and disease", f.k, f.v, f.s));
 
 /* ---------- LIVE: official feeds, fetched at build time into data/live.json ---------- */
+const AQI = [[50, "Good", "Minimal impact", C.good], [100, "Satisfactory", "Minor breathing discomfort for sensitive people", "#9ccc65"], [200, "Moderate", "Breathing discomfort for people with lung, asthma or heart disease", C.warn], [300, "Poor", "Breathing discomfort for most people on long exposure", "#ec835a"], [400, "Very poor", "Respiratory illness on long exposure", C.crit], [1e9, "Severe", "Affects healthy people; serious for people with disease", "#9b1c1c"]];
+const aqiCat = (v) => AQI.find((c) => v <= c[0]);
+const ago = (d) => { const n = Math.round((Date.now() - d) / dayMs); return n <= 0 ? "today" : n === 1 ? "1 day ago" : n + " days ago"; };
+const ist = (d) => d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " IST";
 function rLive() {
   fetch("data/live.json").then((r) => (r.ok ? r.json() : null)).then((L) => {
     if (!L) return;
     const box = $("#live");
     const blr = (L.alerts || []).filter((a) => a.bengaluru).slice(0, 3);
-    const aqi = (L.aqi || []).slice(0, 3);
-    box.innerHTML = `<div class="livecol"><p class="eyebrow">Latest official alerts naming Bengaluru (NDMA SACHET)</p><ul id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality now, highest 3 of ${(L.aqi || []).length} stations (CPCB)</p><ul id="liveAqi"></ul></div><p class="muted livefoot"></p>`;
-    const ul = $("#liveAlerts");
-    if (!blr.length) ul.innerHTML = "<li>No recent alert names Bengaluru.</li>";
-    blr.forEach((a) => { const li = document.createElement("li"); const t = document.createElement("span"); t.className = "mono"; t.textContent = a.time.replace(/:\d\d GMT$/, " GMT") + " "; li.appendChild(t); li.appendChild(document.createTextNode(a.text)); ul.appendChild(li); });
-    const ua = $("#liveAqi");
-    aqi.forEach((a) => { const li = document.createElement("li"); li.textContent = `${a.station.replace(/, Bengaluru.*$/, "")}: AQI ${a.aqi} (${a.param}), ${a.time}`; ua.appendChild(li); });
-    box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} when the site was built. This is not a real-time feed.` + ((L.errors || []).length ? " Some feeds failed; older data is shown." : "");
+    const aqi = L.aqi || [];
+    box.innerHTML = `<div class="livecol"><p class="eyebrow">Official alerts for Bengaluru (NDMA SACHET)</p><p class="livehead" id="alertHead"></p><ul class="alerts" id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality (CPCB, ${aqi.length} city stations)</p><div id="liveAqi"></div></div><p class="cap livefoot"></p>`;
+    const ul = $("#liveAlerts"), head = $("#alertHead");
+    if (!blr.length) head.textContent = "No recent alert names Bengaluru.";
+    else { const d = new Date(blr[0].time); const all = (L.alerts || []).filter((x) => x.bengaluru).length; head.textContent = `Latest: ${ago(d)}. Showing ${blr.length} of ${all} alerts in the feed that name Bengaluru.`; }
+    blr.forEach((a) => {
+      const g = a.gist || {}, d = new Date(a.time);
+      const li = document.createElement("li");
+      const t = document.createElement("b"); t.textContent = (g.kinds && g.kinds.length ? g.kinds.join(", ").replace(/^./, (c) => c.toUpperCase()) : "Weather alert") + (g.window ? ", " + g.window : "");
+      const m = document.createElement("span"); m.className = "meta"; m.textContent = `${(g.areas || []).join(" and ") || "Karnataka"} · ${ist(d)} · ${ago(d)}`;
+      const det = document.createElement("details"); const sm = document.createElement("summary"); sm.textContent = "Original text"; const p = document.createElement("p"); p.textContent = a.text; p.lang = /[\u0c80-\u0cff]/.test(a.text) ? "kn" : "en"; det.append(sm, p);
+      li.append(t, m, det); ul.appendChild(li);
+    });
+    const wrap = $("#liveAqi");
+    if (aqi.length) {
+      const vals = aqi.map((a) => a.aqi).sort((x, y) => x - y), med = vals[Math.floor(vals.length / 2)], top = aqi[0], c = aqiCat(med);
+      wrap.innerHTML = `<div class="aqirow"><span class="aqiv">${med}</span><span class="aqic" style="border-color:${c[3]};color:${c[3]}">${esc(c[1])}</span></div><p class="livehead"></p><p class="cap"></p>`;
+      wrap.querySelector(".livehead").textContent = `City median. ${c[2]}.`;
+      wrap.querySelector(".cap").textContent = `Highest: ${top.station.replace(/, Bengaluru.*$/, "")}, AQI ${top.aqi} (${aqiCat(top.aqi)[1]}, mainly ${top.param}). Reading of ${top.time.replace(/:00$/, "")} IST.`;
+    }
+    const oq = document.createElement("div"); oq.className = "oaq";
+    const rows = (L.oaq || []).filter((r) => r.pm25 != null);
+    const h = document.createElement("p"); h.className = "livehead";
+    if (rows.length) { h.textContent = "Hyperlocal sensors (OAQ): " + rows.map((r) => `${r.provider} PM2.5 ${r.pm25} \u00b5g/m\u00b3${r.nodes ? " from " + r.nodes + " sensors" : ""}`).join("; ") + "."; }
+    else { h.textContent = "Hyperlocal sensors: see the OAQ map for street-level readings across Bengaluru."; }
+    const lk = document.createElement("a"); lk.href = "https://oaq.notf.in/"; lk.target = "_blank"; lk.rel = "noopener"; lk.textContent = "Open oaq.notf.in";
+    const lic = document.createElement("p"); lic.className = "cap"; lic.textContent = "OAQ is an open platform for hyperlocal air quality data (NOTF, Rainmatter Foundation). Data licence: CC BY-NC-SA 4.0.";
+    oq.append(h, lk, lic); wrap.appendChild(oq);
+    box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} at build time. The site rebuilds every 6 hours. Alert summaries come from keywords, not a full translation; open "Original text" to read the alert.` + ((L.errors || []).length ? " One feed failed at the last build; older data is shown." : "");
+    if ((L.errors || []).every((e) => /^oaq: no API key/.test(e))) box.querySelector(".livefoot").textContent = box.querySelector(".livefoot").textContent.replace(" One feed failed at the last build; older data is shown.", "");
   }).catch(() => {});
 }
+cite("Live strip", "AQI categories and health statements", "CPCB National AQI", ["cpcb_cat"]);
+cite("Live strip", "Hyperlocal air quality sensors, Bengaluru", "link, and data at build time with an API key", ["oaq"]);
 cite("Live strip", "Public alerts for Karnataka", "fetched at build time", ["sachet_ka"]);
 cite("Live strip", "Hourly air quality, Bengaluru stations", "fetched at build time", ["cpcb_aqi"]);
 
@@ -462,12 +596,27 @@ function rAccount() {
   table($("#findings"), ["Body", "Date", "Finding", "Named in the finding or directed"], D.findings.map((f) => [f.b, f.d, f.f, f.w]));
   const lbl = { critical: "Not met", warning: "Unclear or behind", neutral: "Not yet due" };
   table($("#promises"), ["Statement", "By", "Date", "What the record shows", ""], D.promises.map((p) => [p.st, p.by, p.d, p.ev, badge(p.tone, lbl[p.tone])]));
+}
+D.offices.forEach((o) => cite("Accountability: offices", o.o, o.h + (o.since !== "NF" ? ", since " + o.since : ""), o.s));
+cite("Accountability: elected", "28 MLAs, Bengaluru district (AC 150 to 177)", "as on 01-09-2026", ["kla"]);
+cite("Accountability: elected", "4 Lok Sabha MPs", "2024", ["cm_mps"]);
+D.council.forEach((c) => cite("Accountability: council", c.d, c.e, c.s));
+D.findings.forEach((f) => cite("Accountability: findings", f.b + ", " + f.d, f.f, f.s));
+D.promises.forEach((p) => cite("Accountability: deadlines", p.st, p.ev, p.s));
+
+function rLawCharts() {
+  const tone = (s) => (/missing|repealed|set aside/.test(s) ? "critical" : /challenged|pending|NF|amended/.test(s) ? "warning" : "good");
+  counts($("#lawChart"), D.laws.map((l) => ({ t: tone(l.st) })), "t", ["good", "warning", "critical"], { good: "In force or final", warning: "Pending, challenged or amended", critical: "Missing, repealed or set aside" }, 220);
+  counts($("#promChart"), D.promises, "tone", ["critical", "warning", "neutral"], { critical: "Not met", warning: "Unclear or behind", neutral: "Not yet due" }, 150);
+}
+
+function rAC() {
   geoAll(["assembly_ac", "gba_boundary", "meta"]).then(() => {
     if (!GEO.assembly_ac) { mapFail($("#acmap"), "Constituency boundaries failed to load."); return; }
     const sp = (GEO.meta && GEO.meta.ac_spatial) || {};
     GEO.assembly_ac.features.forEach((f) => { const n = f.properties.ac_no; f.properties.pts = sp[n] || 0; });
-    const rows = GEO.assembly_ac.features.map((f) => f.properties).sort((x, y) => x.ac_no - y.ac_no);
-    table($("#acList"), ["AC", "Constituency", "Mapped flood points inside"], rows.map((p) => [String(p.ac_no), (D.mlas[p.ac_no] || [p.ac_name])[0], num(p.pts, 0)]));
+    const rows = GEO.assembly_ac.features.map((f) => f.properties).sort((x, y) => y.pts - x.pts);
+    hbar($("#acChart"), rows.map((p) => ({ k: p.ac_no + " " + (D.mlas[p.ac_no] || [p.ac_name])[0], v: p.pts, color: C.s1 })), { labelW: 200 });
     if (!mapOK()) { mapFail($("#acmap"), "The map could not start in this browser. The table lists every constituency."); return; }
     try { ACMAP = new maplibregl.Map({ container: "acmap", style: STYLE, bounds: [[77.3, 12.75], [77.85, 13.2]], attributionControl: { compact: true } }); }
     catch (e) { mapFail($("#acmap"), "The map could not start in this browser."); return; }
@@ -481,12 +630,6 @@ function rAccount() {
     });
   });
 }
-D.offices.forEach((o) => cite("Accountability: offices", o.o, o.h + (o.since !== "NF" ? ", since " + o.since : ""), o.s));
-cite("Accountability: elected", "28 MLAs, Bengaluru district (AC 150 to 177)", "as on 01-09-2026", ["kla"]);
-cite("Accountability: elected", "4 Lok Sabha MPs", "2024", ["cm_mps"]);
-D.council.forEach((c) => cite("Accountability: council", c.d, c.e, c.s));
-D.findings.forEach((f) => cite("Accountability: findings", f.b + ", " + f.d, f.f, f.s));
-D.promises.forEach((p) => cite("Accountability: deadlines", p.st, p.ev, p.s));
 
 /* ---------- PRIORITIES ---------- */
 function rPrior() {
@@ -514,10 +657,10 @@ function rSources() {
   table($("#layerSrc"), ["Layer", "Source", "Licence and note"], Object.entries(D.mapLayers).map(([k, l]) => [k, { h: link(l.src) }, l.lic]));
 }
 
-addEventListener("popstate", () => show(location.hash.slice(1)));
-addEventListener("hashchange", () => show(location.hash.slice(1)));
+addEventListener("popstate", () => { const h = location.hash.slice(1); if (renderers[h]) show(h); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (renderers[h]) show(h); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 initHeroMap();
 rLive();
-show((location.hash || "#watch").slice(1));
+show((location.hash || "#overview").slice(1));
 })();
