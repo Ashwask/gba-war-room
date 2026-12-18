@@ -3,7 +3,7 @@
 // Gaps are written as NF (not found). Edit this file, then run `python3 check.py`.
 window.WR = {
 asOf: "18 Dec 2026",
-headline: "Bengaluru has cleared about 2,330 of its 4,300 known drain encroachments. It clears about 120 a year. At this rate, the rest take 16 more monsoons. The small drains are not even mapped.",
+headline: "2,330 of 4,300 drain encroachments cleared. At 120 a year, the rest take 16 more monsoons. Small drains are not even mapped.",
 headlineCalc: {text:"Cleared since 2016-17: 1,999 (13 Sep 2022, High Court filing) and 2,326 (20 May 2025, officials). That is 327 in 2.68 years, about 122 a year (computed). Known encroachments: about 4,300 (May 2025), so about 1,970 remain. 1,970 at 122 a year is about 16 years (computed). Known encroachments rose from 2,626 (2022) to about 4,300 (2025). CAG 2021: tertiary drains are not mapped.", s:["dh_hc2022","tnm_may25","cag21"]},
 headlineDraft: false,
 
@@ -684,6 +684,7 @@ corrections: [
   {d:"18 Dec 2026", w:"Headline replaced with three countable facts (approved)", y:"The earlier draft overreached what the record shows"},
   {d:"18 Dec 2026", w:"Headline changed to the April 2026 rain record and the 2010 desilting rule", y:"Owner chose a new headline; both facts have sources (IMD via TNM; NDMA 2010)"},
   {d:"18 Dec 2026", w:"Headline changed to the drain encroachment rate (about 16 more monsoons at the current rate); working shown under the headline", y:"Owner asked for a rate-based headline; all inputs have sources; the rate and years are computed"},
+  {d:"18 Dec 2026", w:"Headline shortened to two lines", y:"Owner asked for a compact headline; same figures"},
   {d:"18 Dec 2026", w:"World Bank: shown as USD 426 m approved, signing and disbursement not public", y:"The registry figure of 0 is a stale record, not evidence that nothing was committed"},
   {d:"18 Dec 2026", w:"Supreme Court timeline: 14 Dec hearing described correctly; 16 Dec outcome marked NF; 31 Dec described as an oral request", y:"The earlier row misdated the hearing"},
   {d:"18 Dec 2026", w:"S T Somashekhar listed as Unattached", y:"The Assembly list shows him Unattached"},
