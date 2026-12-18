@@ -215,6 +215,8 @@ function subnav() {
 const holderGroup = (h) => /^High Court/.test(h) ? "Courts" : /^Union/.test(h) ? "Union" : /^State/.test(h) ? "State" : /^Corporations/.test(h) ? "Corporations" : "GBA";
 function rOverview() {
   $("#goal").textContent = D.goal;
+  $("#riskFrame").innerHTML = D.riskFrame.map((f) => `<div class="rf"><p class="eyebrow">${esc(f.k)}</p><p class="cap">${esc(f.d)}</p>${f.items.map((i) => `<div class="rfi"><span class="v">${esc(i.v)}</span><span class="k">${esc(i.k)}</span></div>`).join("")}</div>`).join("");
+  hgroup($("#riskDeaths"), deathsByHazard().map((r) => ({ k: r.k, d: r.d, n: r.n })), [{ key: "d", name: "Deaths", color: C.crit }, { key: "n", name: "Events recorded", color: C.s1 }], { labelW: 140 });
   progress($("#progress"), D.progress);
   const n = (st) => D.watch.filter((w) => w.st === st).length;
   $("#watchScore").textContent = `${n("good")} at target. ${n("warning")} behind. ${n("critical")} far from target. ${n("nf")} not in the public record.`;
@@ -233,7 +235,19 @@ function rOverview() {
   }).join("");
   $("#inPlace").innerHTML = D.watch.filter((w) => w.st === "good").map((w) => `<li><b>${esc(w.w)}.</b> ${esc(w.now)}</li>`).join("");
 }
-D.progress.forEach((r) => cite("Overview: gap to target", r.k, r.lbl, r.s));
+(function () {
+  const col = (i) => ({ good: D.hazards.filter((h) => h.c[i][0] === "good").length, part: D.hazards.filter((h) => h.c[i][0] === "warning").length });
+  const mk = (k, i) => { const c = col(i); return { k, v: c.good, t: D.hazards.length, lbl: `${c.good} of ${D.hazards.length} (${c.part} partial)`, st: "warning", s: [] }; };
+  const at = D.watch.filter((w) => w.st === "good").length;
+  D.progress = D.progress.map((r) => r.k === "HAZARD_PLAN" ? mk("Hazards with a city plan", 2) : r.k === "HAZARD_WARN" ? mk("Hazards with a warning system", 1) : r.k === "HAZARD_DEATH" ? mk("Hazards with a public death count", 5) : r.k === "Duties at target" ? Object.assign(r, { v: at, t: D.watch.length, lbl: `${at} of ${D.watch.length}` }) : r);
+})();
+D.progress.forEach((r) => cite("Overview: gap to target", r.k, r.lbl, r.s.length ? r.s : ["gba_act"]));
+D.floodProgress.forEach((r) => cite("Hazards: flood works", r.k, r.lbl, r.s));
+D.riskFrame.forEach((f) => f.items.forEach((i) => i.s.length && cite("Overview: risk frame", f.k + ": " + i.k, i.v, i.s)));
+function deathsByHazard() {
+  const g = {}; D.events.forEach((e) => { const k = { Flood: "Flood and rain", Rain: "Flood and rain", Storm: "Storm", Collapse: "Building collapse", Crowd: "Crowd crush", Fire: "Fire", Heat: "Heat", Water: "Water scarcity", Quake: "Earthquake" }[e.h] || e.h; g[k] = g[k] || { d: 0, n: 0 }; g[k].d += e.deaths || 0; g[k].n += 1; });
+  return Object.entries(g).map(([k, v]) => ({ k, d: v.d, n: v.n })).sort((a, b) => b.d - a.d);
+}
 D.watch.forEach((w) => cite("Watch list", w.w, w.now + " (" + w.asof + "; target " + w.tgt + ")", w.s));
 D.hazards.forEach((r) => r.c.forEach((c, i) => c[2].length && cite("Watch: hazard coverage", r.h + ": " + D.hazCols[i], c[1], c[2])));
 
@@ -286,10 +300,22 @@ function initHeroMap() {
     });
   });
 }
+const MODES = {
+  flood: { cap: "Shade: mapped flood points per ward (BBMP lists, about one third of the 209 official spots). Bins: 0, 1, 2 to 3, 4 to 5, 6 or more. Zero points does not mean no flooding.", show: ["fp", "fv"], hide: ["fire"], paint: ["step", ["get", "pts"], C.seq[0], 1, C.seq[1], 2, C.seq[2], 4, C.seq[3], 6, C.seq[4]] },
+  people: { cap: "Shade: people per sq km in each ward, 2011 census (computed). Bins: under 10,000, 10,000 to 20,000, 20,000 to 35,000, 35,000 to 60,000, over 60,000; brighter is denser. The newest official count is from 2011.", show: [], hide: ["fp", "fv", "fire"], paint: ["step", ["coalesce", ["get", "density_2011"], 0], C.seq[0], 10000, C.seq[1], 20000, C.seq[2], 35000, C.seq[3], 60000, C.seq[4]] },
+  fire: { cap: "Shade: distance from the ward centre to the nearest listed fire station (km, computed). Bins: under 1.5, 1.5 to 3, 3 to 4.5, 4.5 to 6, over 6; brighter is farther. The list may be incomplete. This is not a response time.", paint: ["step", ["coalesce", ["get", "fire_km"], 0], C.seq[0], 1.5, C.seq[1], 3, C.seq[2], 4.5, C.seq[3], 6, C.seq[4]], show: ["fire"], hide: ["fp", "fv"] }
+};
+const LAYER_BOX = { fp: 1, fv: 2, fire: 5 };
+function setMode(m) {
+  MAP.setPaintProperty("wards-fill", "fill-color", MODES[m].paint);
+  $("#mapCap").textContent = MODES[m].cap;
+  const vis = (id, on) => { MAP.setLayoutProperty(id, "visibility", on ? "visible" : "none"); const cb = $(`#layerbox input[data-i="${LAYER_BOX[id]}"]`); if (cb) cb.checked = on; };
+  MODES[m].show.forEach((id) => vis(id, true)); MODES[m].hide.forEach((id) => vis(id, false));
+}
 function layerBox() {
   const n = (f) => GEO[f] ? GEO[f].features.length : "?";
   const L = [
-    ["Ward shade: mapped flood points", ["wards-fill"], C.seq[3], true],
+    ["Ward shade (see above)", ["wards-fill"], C.seq[3], true],
     [`Flood-prone spots (${n("flood_prone_points")} named, BBMP list)`, ["fp"], C.crit, true],
     [`Flood-vulnerable points (${n("flood_vulnerable_points")}, BBMP 2020)`, ["fv"], "#ec835a", true],
     ["Lakes (OSM)", ["lakes"], "#5fb3e8", true],
@@ -297,8 +323,10 @@ function layerBox() {
     [`Fire stations in source list (${n("fire_stations")}; may be incomplete)`, ["fire"], C.warn, false],
     ["Corporation boundaries", ["corps", "corps-lbl"], "#e8edf4", true]
   ];
-  $("#layerbox").innerHTML = L.map((l, i) => `<label><input type="checkbox" data-i="${i}" ${l[3] ? "checked" : ""}><i style="background:${l[2]}"></i>${esc(l[0])}</label>`).join("");
-  $("#layerbox").querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => {
+  const modes = `<fieldset class="modes"><legend>Ward shade</legend>${[["flood", "Flood points"], ["people", "People per sq km (2011)"], ["fire", "Distance to fire station"]].map(([k, t], i) => `<label><input type="radio" name="mode" value="${k}" ${i ? "" : "checked"}>${t}</label>`).join("")}</fieldset>`;
+  $("#layerbox").innerHTML = modes + L.map((l, i) => `<label><input type="checkbox" data-i="${i}" ${l[3] ? "checked" : ""}><i style="background:${l[2]}"></i>${esc(l[0])}</label>`).join("");
+  $("#layerbox").querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", () => setMode(r.value)));
+  $("#layerbox").querySelectorAll("input[data-i]").forEach((inp) => inp.addEventListener("change", () => {
     const l = L[inp.dataset.i];
     const apply = () => l[1].forEach((id) => MAP.setLayoutProperty(id, "visibility", inp.checked ? "visible" : "none"));
     if (inp.checked && l[4]) geo(l[4]).then((j) => { MAP.getSource("drains").setData(j); apply(); }).catch(() => { $("#mapNote").textContent = "Drain layer failed to load."; });
@@ -310,7 +338,7 @@ function wardPanel(p) {
   const m = D.mlas[p.ac_no] || [];
   const corp = D.corps.find((c) => c.c === p.corporation) || {};
   $("#side").innerHTML = `<p class="eyebrow">${esc(p.corporation)} corporation · ${esc(p.zone_name || "")}</p><h4>Ward ${esc(p.ward_no)}: ${esc(p.ward_name)}</h4><p class="muted">${esc(p.ward_name_kn || "")}</p>
-  <dl><dt>Flood-prone spots</dt><dd>${p.fp}</dd><dt>Flood-vulnerable points</dt><dd>${p.fv}</dd><dt>Lakes (BBMP points)</dt><dd>${p.lk}</dd><dt>Fire stations in list</dt><dd>${p.fs}</dd><dt>Population (2011 census)</dt><dd>${p.population_2011 ? esc(fmt(p.population_2011, 0)) : "NF"}</dd><dt>Corporation DM plan (s.270)</dt><dd>None found</dd><dt>Elected councillor</dt><dd>None since Sep 2020</dd></dl>
+  <dl><dt>Flood-prone spots</dt><dd>${p.fp}</dd><dt>Flood-vulnerable points</dt><dd>${p.fv}</dd><dt>Lakes (BBMP points)</dt><dd>${p.lk}</dd><dt>Fire stations in list</dt><dd>${p.fs}</dd><dt>Population (2011 census)</dt><dd>${p.population_2011 ? esc(fmt(p.population_2011, 0)) : "NF"}</dd><dt>People per sq km (2011)</dt><dd>${p.density_2011 ? esc(fmt(p.density_2011, 0)) : "NF"}</dd><dt>Nearest listed fire station</dt><dd>${p.fire_km != null ? esc(p.fire_km) + " km (computed)" : "NF"}</dd><dt>Corporation DM plan (s.270)</dt><dd>None found</dd><dt>Elected councillor</dt><dd>None since Sep 2020</dd></dl>
   <p class="eyebrow">Office holders, for the record</p><dl><dt>Corporation Commissioner</dt><dd>${esc(corp.comm || "NF")} (since ${esc(corp.since || "NF")})</dd></dl>
   <p class="eyebrow">Elected representative</p><dl><dt>Assembly seat (2025 ward notification)</dt><dd>${esc(p.ac_no)} ${esc(p.ac_name || "")}</dd><dt>MLA</dt><dd>${esc(m[1] || "NF")}</dd></dl>
   <p class="muted">Names show who holds an office now; they are not a finding of fault. Points are pre-GBA BBMP lists; zero does not mean no flooding.</p>`;
@@ -343,6 +371,10 @@ function deathSummary() {
 }
 function rRecord() {
   tiles("flood");
+  hbar($("#hazDeaths"), deathsByHazard().map((r) => ({ k: r.k, v: r.d, valLabel: r.d + " (" + r.n + " events)", color: C.crit })).concat([{ k: "Heat", v: null }, { k: "Disease after floods", v: null }, { k: "Industrial and chemical", v: null }]), { labelW: 160 });
+  const cov = (i) => D.hazards.map((h) => h.c[i][0]);
+  hstack($("#hazCover"), [["Plan", 2], ["Warning", 1], ["Death count", 5]].map(([k, i]) => { const c = cov(i); return { k, good: c.filter((x) => x === "good").length, warning: c.filter((x) => x === "warning").length, nf: c.filter((x) => x === "nf" || x === "critical").length, na: c.filter((x) => x === "neutral").length }; }), [{ key: "good", name: "Exists", color: C.good }, { key: "warning", name: "Partial", color: "#b98110" }, { key: "nf", name: "Missing or not found", color: C.crit }, { key: "na", name: "Not applicable", color: C.mute }], { labelW: 100, totalW: 40 });
+  progress($("#floodProgress"), D.floodProgress);
   const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const hz = { Flood: C.s1, Storm: C.s7, Collapse: C.s2, Crowd: C.crit, Fire: C.s4 };
   const fatal = D.events.filter((e) => e.deaths > 0);

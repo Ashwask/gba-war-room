@@ -259,12 +259,33 @@ status: [
 
 // ---------- KPI tiles ----------
 kpis: [
-  {v:"11", k:"deaths in rain and storm events in Bengaluru, 2026 (news)", n:"As of Dec 2026. 10 on 29 Apr and 1 on 29 May; 1 more child death has a single source. No official total found.", s:["tnm_apr26","siasat_may26","kk_may26"], t:"N"},
-  {v:"166 of 209", k:"flood-prone spots mitigated, 43 pending", n:"As of May 2025 (BBMP Administrator). No newer official count found.", s:["tnm_may25"], t:"N"},
-  {v:"51 of 100", k:"drain water-level sensors working", n:"As of Dec 2023 (CAG). 5 street sensors gave no data.", s:["cag25_5"], t:"P"},
-  {v:"3", k:"meetings of the State DM Authority, 2017 to 2023", n:"As of the CAG audit. No staff or office as of Sep 2024.", s:["cag25_2"], t:"P"},
-  {v:"67 to 96%", k:"vacancies in State Disaster Response Force units", n:"CAG audit period 2017 to 2023. No trained divers; landline-only control rooms.", s:["cag25_2"], t:"P"},
-  {v:"USD 426 m", k:"World Bank loan approved for Bengaluru drains and lakes", n:"Approved 23 Jun 2025. Signing and disbursement not public as of 18 Dec 2026.", s:["wb_pr","wb_api"], t:"P"}
+  {v:"43", k:"deaths in 9 disaster events, 2022 to 2026", n:"News reports. Rain and storms 27, crowd crush 11, fire 5. No official series exists.", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25"], t:"N"},
+  {v:"0 of 10", k:"hazards with a city plan in force", n:"Computed from the hazard coverage grid. Crowd safety has a court SOP only.", s:["gba_act","hap26","bb_stamp"], t:"P"},
+  {v:"Not active", k:"Incident Response System", n:"CAG, tabled Dec 2025. No notification found.", s:["cag25_2"], t:"P"},
+  {v:"20 of 71", k:"fire stations against the planning norm", n:"Fire department annual report 2022-23, as reported. Norm: 1 per 10 sq km.", s:["udaya_fire","dh_fire79"], t:"N"},
+  {v:"177%", k:"groundwater use against recharge", n:"CGWB 2025. Safe is 70% or less. All 6 units over-exploited.", s:["cgwb25"], t:"P"},
+  {v:"51 of 100", k:"drain flood sensors working", n:"CAG check, Dec 2023.", s:["cag25_5"], t:"P"}
+],
+
+// ---------- Risk frame: hazard, exposure, vulnerability, capacity ----------
+riskFrame: [
+  {k:"Hazard", d:"What can strike", items:[
+    {v:"10", k:"hazards tracked", s:[]},
+    {v:"43", k:"deaths in 9 events, 2022 to 2026 (news)", s:["tnm_apr26","tnm_stamp"]},
+    {v:"111.5 mm", k:"heaviest April day of rain, 2026", s:["tnm_apr26"]},
+    {v:"41.8 C", k:"highest reading, 2024", s:["hap2526"]}]},
+  {k:"Exposure", d:"Who and what is in the way", items:[
+    {v:"84.95 lakh", k:"people, BBMP area (2011)", s:["census_pca"]},
+    {v:"20,741", k:"people per sq km, median ward (2011, computed)", s:["census_pca"]},
+    {v:"1,079", k:"houses flooded on 22 Oct 2024", s:["siasat_oct24"]}]},
+  {k:"Vulnerability", d:"Who is hit hardest", items:[
+    {v:"7.13 lakh", k:"slum residents, at least (2011)", s:["census_slum"]},
+    {v:"7.5%", k:"aged 60 and over", s:["census_c13"]},
+    {v:"2.9%", k:"with a disability", s:["census_c20"]}]},
+  {k:"Capacity", d:"Warning, response, plans, money", items:[
+    {v:"0 of 10", k:"hazards with a city plan in force", s:["gba_act"]},
+    {v:"15", k:"wards over 5 km from a listed fire station (computed)", s:["jana"]},
+    {v:"Under 1%", k:"of disaster releases went to preparedness", s:["cag25_3"]}]}
 ],
 
 // ---------- Corporations ----------
@@ -741,15 +762,21 @@ water: [
 progress: [
   {k:"Elected councils", v:0, t:5, lbl:"0 of 5", st:"critical", s:["tnm_sc5","gba_act"]},
   {k:"Corporation DM plans gazetted", v:0, t:5, lbl:"0 found of 5", st:"nf", s:["gba_act"]},
-  {k:"Drain sensors working", v:51, t:100, lbl:"51 of 100 (Dec 2023)", st:"warning", s:["cag25_5"]},
-  {k:"Rain gauges vs NDMA density", v:100, t:178, lbl:"100 of about 178", st:"warning", s:["ksndmc_uf","ndma_uf"]},
-  {k:"Flood spots mitigated", v:166, t:209, lbl:"166 of 209 (May 2025)", st:"warning", s:["tnm_may25"]},
-  {k:"Drain encroachments cleared", v:2330, t:4300, lbl:"2,330 of 4,300 (May 2025)", st:"warning", s:["tnm_may25"]},
-  {k:"Lake land reclaimed", v:17.38, t:472, lbl:"17 of 472 acres (2025)", st:"critical", s:["nie_lakes"]},
-  {k:"Lakes with sluice gates", v:13, t:100, lbl:"13 of 100 planned (2025)", st:"critical", s:["dh_sluice13","dh_sluice"]},
+  {k:"HAZARD_PLAN"},
+  {k:"HAZARD_WARN"},
+  {k:"HAZARD_DEATH"},
+  {k:"Duties at target", v:5, t:40, lbl:"5 of 40", st:"critical", s:[]},
   {k:"Fire stations vs norm", v:20, t:71, lbl:"20 of about 71", st:"warning", s:["udaya_fire","dh_fire79"]},
   {k:"Response force posts filled", v:33, t:100, lbl:"33% at best (CAG)", st:"critical", s:["cag25_2"]},
-  {k:"Volunteers given kits", v:0, t:3400, lbl:"0 of 3,400", st:"critical", s:["cag25_2"]}
+  {k:"Volunteers given kits", v:0, t:3400, lbl:"0 of 3,400", st:"critical", s:["cag25_2"]},
+  {k:"Drain sensors working", v:51, t:100, lbl:"51 of 100 (Dec 2023)", st:"warning", s:["cag25_5"]}
+],
+floodProgress: [
+  {k:"Flood spots mitigated", v:166, t:209, lbl:"166 of 209 (May 2025)", st:"warning", s:["tnm_may25"]},
+  {k:"Rain gauges vs NDMA density", v:100, t:178, lbl:"100 of about 178", st:"warning", s:["ksndmc_uf","ndma_uf"]},
+  {k:"Drain encroachments cleared", v:2330, t:4300, lbl:"2,330 of 4,300 (May 2025)", st:"warning", s:["tnm_may25"]},
+  {k:"Lake land reclaimed", v:17.38, t:472, lbl:"17 of 472 acres (2025)", st:"critical", s:["nie_lakes"]},
+  {k:"Lakes with sluice gates", v:13, t:100, lbl:"13 of 100 planned (2025)", st:"critical", s:["dh_sluice13","dh_sluice"]}
 ],
 
 // ---------- Stat tiles per section ----------

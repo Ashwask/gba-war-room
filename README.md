@@ -30,12 +30,12 @@ On 18 Dec 2026 the status was:
 
 ## What the site shows
 
-The page opens with the headline, six key numbers and the ward map. Seven tabs follow. Each tab leads with stat tiles and charts. Tables and long notes are in dropdowns.
+The page opens with the headline, six key numbers across all hazards, and the ward map. The map shade switches between flood points, people per sq km (2011) and distance to the nearest listed fire station. Seven tabs follow. Each tab leads with stat tiles and charts. Tables and long notes are in dropdowns.
 
 | Tab | Content |
 |---|---|
-| Overview | End goal; gap to target for 11 numeric duties; 40 duties by holder and status; hazard coverage grid for 10 hazards; the 40 duties by category (dropdown) |
-| Hazards | Flood and rain, heat, storms, water and disease, other emergencies. Each has tiles, charts and fact dropdowns |
+| Overview | End goal; risk frame (hazard, exposure, vulnerability, capacity); deaths and events by hazard; whole-system gap to target; 40 duties by holder and status; hazard coverage grid for 10 hazards; the 40 duties by category (dropdown) |
+| Hazards | All hazards first (deaths by hazard; plan, warning and death-count coverage), then flood and rain, heat, storms, water and disease, other emergencies. Each has tiles, charts and fact dropdowns |
 | Places and people | Who is exposed; five corporations; assembly constituency map and chart |
 | Response system | Operations centre, response tiles; plans that must exist; NDMA checklist; plan links; the chain, duties, capacity, climate governance and priorities (dropdowns) |
 | Money and works | Disaster fund; where the public record of money ends; concrete, nature-based and institution split; works list; announcements; audit findings; relief norms |
@@ -68,7 +68,7 @@ The site is static. There is no build step for the page.
 | `data/data.js` | All content and the source list (`SRC`) |
 | `data/live.json` | Feed snapshot written by `tools/fetch_feeds.py` |
 | `geo/*.geojson`, `geo/meta.json` | Map layers and point counts written by `tools/build_geo.py` |
-| `tools/build_geo.py` | Makes wards valid, rebuilds corporation outlines from wards, removes points outside GBA, joins points to wards by location (needs shapely) |
+| `tools/build_geo.py` | Makes wards valid, rebuilds corporation outlines from wards, removes points outside GBA, joins points to wards by location, computes ward area, 2011 density and distance to the nearest listed fire station (needs shapely) |
 | `tools/fetch_feeds.py` | Fetches NDMA SACHET alerts (Karnataka) and CPCB air quality into `data/live.json` (standard library only) |
 | `tools/check_links.py` | Checks every source URL |
 | `check.py` | Pre-publish checks (see below) |

@@ -227,3 +227,12 @@ table.grid td.hc{text-align:center;font-size:11px;font-weight:600;border:2px sol
 @media (max-width:900px){.strip{grid-template-columns:1fr}.mapcap{position:static;max-width:none;margin-top:8px}.subnav{top:42px}}
 [hidden]{display:none!important}
 .kpi{cursor:default}
+
+.riskframe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.rf{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.rf .eyebrow{color:var(--ink);font-weight:600}
+.rfi{display:flex;flex-direction:column;margin-top:8px}
+.rfi .v{font:500 20px/1.1 'JetBrains Mono',monospace}
+.rfi .k{font-size:12px;color:var(--ink2)}
+.modes{border:0;margin:0 0 6px;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.modes legend{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0}

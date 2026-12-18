@@ -31,7 +31,7 @@
       <p class="eyebrow">Click a ward</p>
       <p class="muted">See its flood points, lakes, fire stations and office holders.</p>
     </aside>
-    <p class="mapcap">Shade: mapped flood points per ward (BBMP lists, about one third of the 209 official spots). Zero points does not mean no flooding. <span id="mapNote" role="status"></span></p>
+    <p class="mapcap"><span id="mapCap">Shade: mapped flood points per ward (BBMP lists, about one third of the 209 official spots). Zero points does not mean no flooding.</span> <span id="mapNote" role="status"></span></p>
   </div>
   <div class="strip">
     <div id="status" class="status" aria-label="Status strip"></div>
@@ -53,8 +53,10 @@
 <!-- OVERVIEW -->
 <section class="panel" id="t-overview">
   <div class="goalbar"><span class="eyebrow">End goal</span> <b id="goal"></b></div>
+  <div class="riskframe" id="riskFrame"></div>
+  <div class="card"><h3>Deaths and events by hazard, 2022 to 2026</h3><p class="cap">News reports of each event. Heat, disease and chemical deaths are not in any public series.</p><div id="riskDeaths" class="chart"></div></div>
   <div class="grid2">
-    <div class="card"><h3>Gap to target</h3><p class="cap">Each bar is one duty with a number. The line is the written target.</p><div id="progress" class="chart"></div></div>
+    <div class="card"><h3>Gap to target, whole system</h3><p class="cap">Each bar is one duty or measure. The line is the target. Hazard rows are computed from the coverage grid.</p><div id="progress" class="chart"></div></div>
     <div class="card"><h3>40 duties by holder and status</h3><p class="cap" id="watchScore"></p><div id="watchBars" class="chart"></div></div>
   </div>
   <div class="card"><h3>Hazard coverage</h3><p class="cap">Hover or focus a cell for detail. Green: exists. Amber: partial. Red: missing (primary record). Grey: not in public record.</p><div id="hazGrid" class="tablewrap"></div></div>
@@ -64,9 +66,15 @@
 
 <!-- HAZARDS -->
 <section class="panel" id="t-hazards" hidden>
-  <nav class="subnav" aria-label="Hazards"><a href="#h-flood">Flood and rain</a><a href="#h-heat">Heat</a><a href="#h-storms">Storms</a><a href="#h-water">Water and disease</a><a href="#h-other">Other emergencies</a></nav>
+  <nav class="subnav" aria-label="Hazards"><a href="#h-all">All hazards</a><a href="#h-flood">Flood and rain</a><a href="#h-heat">Heat</a><a href="#h-storms">Storms</a><a href="#h-water">Water and disease</a><a href="#h-other">Other emergencies</a></nav>
+  <h3 id="h-all">All hazards</h3>
+  <div class="grid2">
+    <div class="card"><h4>Deaths by hazard type (news)</h4><div id="hazDeaths" class="chart"></div></div>
+    <div class="card"><h4>Coverage by hazard: plan, warning, death count</h4><div id="hazCover" class="chart"></div></div>
+  </div>
   <h3 id="h-flood">Flood and rain</h3>
   <div class="tiles" id="tiles-flood"></div>
+  <div class="card"><h4>Flood works against target</h4><div id="floodProgress" class="chart"></div></div>
   <div class="grid2">
     <div class="card"><h4>Deaths by event, 2022 to 2026</h4><p class="cap" id="deathNote"></p><div id="timeline" class="chart"></div></div>
     <div class="card"><h4>Official flood-prone spot counts</h4><div id="spots" class="chart"></div></div>
