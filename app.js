@@ -169,13 +169,12 @@ $("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.
 
 /* ---------- Tabs ---------- */
 const rendered = {};
-const renderers = { watch: rWatch, map: rMap, record: rRecord, structure: rStructure, money: rMoney, law: rLaw, account: rAccount, prior: rPrior, sources: rSources };
+const renderers = { watch: rWatch, corps: rMap, record: rRecord, structure: rStructure, money: rMoney, law: rLaw, account: rAccount, prior: rPrior, sources: rSources };
 function show(t) {
   if (!renderers[t]) t = "watch";
   document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t));
   document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== "t-" + t));
   if (!rendered[t]) { renderers[t](); rendered[t] = true; }
-  if (t === "map" && MAP) MAP.resize();
   if (t === "account" && ACMAP) ACMAP.resize();
   if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
 }
@@ -191,7 +190,7 @@ function rWatch() {
   const tally = groups.map((g) => { const ws = D.watch.filter((w) => w.L === g); return { k: g, critical: ws.filter((w) => w.st === "critical").length, warning: ws.filter((w) => w.st === "warning").length, good: ws.filter((w) => w.st === "good").length }; });
   hstack($("#watchBars"), tally, [{ key: "critical", name: "Far from target", color: C.crit }, { key: "warning", name: "Behind or unclear", color: "#b98110" }, { key: "good", name: "At target", color: C.good }], { labelW: 120, total: (r) => { const n = r.critical + r.warning + r.good; return n + (n === 1 ? " indicator" : " indicators"); } });
   const label = { critical: "Far from target", warning: "Behind or unclear", good: "At target" };
-  $("#watch").innerHTML = D.watch.map((w) => `<div class="w"><div class="L"><span>${esc(w.L)}</span><span class="badge b-${w.st}">${label[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Now</small><span>${esc(w.now)}</span></div><div><small>Target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Target basis: ${esc(w.basis)}</div><div class="next">Next change visible: ${esc(w.next)}</div></div>`).join("");
+  $("#watchGrid").innerHTML = D.watch.map((w) => `<div class="w"><div class="L"><span>${esc(w.L)}</span><span class="badge b-${w.st}">${label[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Now</small><span>${esc(w.now)}</span></div><div><small>Target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Target basis: ${esc(w.basis)}</div><div class="next">Next change visible: ${esc(w.next)}</div></div>`).join("");
 }
 D.watch.forEach((w) => cite("Watch list", w.w, w.now + " (target " + w.tgt + ")", w.s));
 
@@ -207,13 +206,14 @@ function countBy(fc, key) { const m = {}; fc.features.forEach((f) => { const k =
 const STYLE = "https://tiles.openfreemap.org/styles/dark";
 
 D.corps.forEach((c) => cite("GBA now", c.full, c.wards + " wards, " + c.area + " sq km, commissioner " + c.comm, c.s.concat(["tnm_gba", "dchron_area", "dh_369"])));
-function rMap() {
+function rMap() { loadGeo().then(corpPanels); }
+function initHeroMap() {
   loadGeo().then(() => {
     const fp = countBy(GEO.flood_prone_points, "uid"), fv = countBy(GEO.flood_vulnerable_points, "uid"), lk = countBy(GEO.lakes_bbmp_points, "uid"), fs = countBy(GEO.fire_stations, "uid");
     GEO.gba_wards.features.forEach((f) => { const u = f.properties.uid; f.properties.fp = fp[u] || 0; f.properties.fv = fv[u] || 0; f.properties.pts = (fp[u] || 0) + (fv[u] || 0); f.properties.lk = lk[u] || 0; f.properties.fs = fs[u] || 0; });
-    corpPanels();
-    MAP = new maplibregl.Map({ container: "map", style: STYLE, bounds: [[77.43, 12.83], [77.79, 13.14]], fitBoundsOptions: { padding: 20 }, attributionControl: { compact: true } });
-    MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    const wide = innerWidth > 900;
+    MAP = new maplibregl.Map({ container: "map", style: STYLE, bounds: [[77.40, 12.82], [77.82, 13.15]], fitBoundsOptions: { padding: { top: 20, bottom: wide ? 40 : 20, left: wide ? 300 : 10, right: wide ? 330 : 10 } }, attributionControl: { compact: true }, cooperativeGestures: !wide });
+    MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     MAP.on("load", () => {
       const add = (id, data) => MAP.addSource(id, { type: "geojson", data });
       add("wards", GEO.gba_wards); add("corps", GEO.gba_corporations); add("lakes", GEO.lakes); add("drains", GEO.drains_osm);
@@ -405,5 +405,7 @@ function rSources() {
 }
 
 addEventListener("hashchange", () => show(location.hash.slice(1)));
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+initHeroMap();
 show((location.hash || "#watch").slice(1));
 })();

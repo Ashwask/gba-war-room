@@ -24,14 +24,25 @@
 </header>
 
 <section class="hero">
-  <p class="draft" id="draft" hidden>Draft headline, awaiting approval</p>
-  <h2 id="headline"></h2>
+  <div class="mapwrap hero-map">
+    <div id="map" role="region" aria-label="Map of the Greater Bengaluru Authority area"></div>
+    <div class="layerbox" id="layerbox"></div>
+    <div class="hero-card">
+      <p class="draft" id="draft" hidden>Draft headline, awaiting approval</p>
+      <h2 id="headline"></h2>
+      <p class="muted">369 wards, 5 corporations. Ward shade = mapped flood-prone and flood-vulnerable points. Click a ward.</p>
+    </div>
+    <aside class="side" id="side">
+      <p class="eyebrow">Click a ward</p>
+      <p class="muted">See its flood points, lakes, fire stations, and who is answerable for it. Points come from BBMP lists published before the GBA split; GBA has not published a 2026 list.</p>
+    </aside>
+  </div>
   <div id="kpis" class="kpis"></div>
 </section>
 
 <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" data-t="watch" aria-selected="true">Watch</button>
-  <button role="tab" data-t="map">GBA now</button>
+  <button role="tab" data-t="corps">Corporations</button>
   <button role="tab" data-t="record">Bengaluru record</button>
   <button role="tab" data-t="structure">Structure</button>
   <button role="tab" data-t="money">Money</button>
@@ -54,21 +65,11 @@
     <p class="muted">Each target comes from a law, guideline, court order or the government's own commitment. Nothing here is a demand; it is the gap between the written duty and the record.</p>
   </div>
   <div id="watchBars" class="chart"></div>
-  <div id="watch" class="watch"></div>
+  <div id="watchGrid" class="watch"></div>
 </section>
 
 <!-- MAP -->
-<section class="panel" id="t-map" hidden>
-  <div class="maprow">
-    <div class="mapwrap">
-      <div id="map" role="region" aria-label="Map of GBA"></div>
-      <div class="layerbox" id="layerbox"></div>
-    </div>
-    <aside class="side" id="side">
-      <p class="eyebrow">Click a ward</p>
-      <p class="muted">Ward shade = mapped flood-prone and flood-vulnerable points in the ward. Points come from BBMP lists published before the GBA split; GBA has not published a 2026 list.</p>
-    </aside>
-  </div>
+<section class="panel" id="t-corps" hidden>
   <h3>Five corporations</h3>
   <div id="corpTable" class="tablewrap"></div>
   <p class="muted" id="corpNote"></p>
