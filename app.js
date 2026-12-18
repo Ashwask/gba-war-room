@@ -150,8 +150,8 @@ const badge = (tone, text) => ({ h: `<span class="badge b-${tone}">${esc(text)}<
 /* ---------- Header ---------- */
 $("#asof").textContent = D.asOf;
 $("#headline").textContent = D.headline;
-cite("Headline", "Heaviest April day of rain on record, 29 Apr 2026", "111.5 mm (IMD)", ["tnm_apr26"]);
-cite("Headline", "Desilt drains before 31 March every year", "NDMA Urban Flooding Guidelines 2010", ["ndma_uf"]);
+$("#headlineCalc").textContent = D.headlineCalc.text;
+cite("Headline", "Drain encroachments cleared, rate and years left (computed)", "about 2,330 of 4,300; about 122 a year; about 16 years", D.headlineCalc.s);
 $("#draft").hidden = !D.headlineDraft;
 $("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v + " (" + s.d + ")", s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(s.d)}</span></div>`; }).join("");
 $("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi" data-tip="${esc(k.n)}"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div></div>`; }).join("");
@@ -215,6 +215,9 @@ function subnav() {
 const holderGroup = (h) => /^High Court/.test(h) ? "Courts" : /^Union/.test(h) ? "Union" : /^State/.test(h) ? "State" : /^Corporations/.test(h) ? "Corporations" : "GBA";
 function rOverview() {
   $("#goal").textContent = D.goal;
+  $("#healthTiles").innerHTML = D.healthTiles.map((t) => `<div class="tile"><div class="v">${esc(t.v)}</div><div class="k">${esc(t.k)}</div></div>`).join("");
+  table($("#health"), ["Hazard", "Health pathway", "Record"], D.health.map((h) => [h.h, h.p, h.v]));
+  $("#healthNote").textContent = D.healthNote;
   $("#riskFrame").innerHTML = D.riskFrame.map((f) => `<div class="rf"><p class="eyebrow">${esc(f.k)}</p><p class="cap">${esc(f.d)}</p>${f.items.map((i) => `<div class="rfi"><span class="v">${esc(i.v)}</span><span class="k">${esc(i.k)}</span></div>`).join("")}</div>`).join("");
   hgroup($("#riskDeaths"), deathsByHazard().map((r) => ({ k: r.k, d: r.d, n: r.n })), [{ key: "d", name: "Deaths", color: C.crit }, { key: "n", name: "Events recorded", color: C.s1 }], { labelW: 140 });
   progress($("#progress"), D.progress);
@@ -241,6 +244,8 @@ function rOverview() {
   const at = D.watch.filter((w) => w.st === "good").length;
   D.progress = D.progress.map((r) => r.k === "HAZARD_PLAN" ? mk("Hazards with a city plan", 2) : r.k === "HAZARD_WARN" ? mk("Hazards with a warning system", 1) : r.k === "HAZARD_DEATH" ? mk("Hazards with a public death count", 5) : r.k === "Duties at target" ? Object.assign(r, { v: at, t: D.watch.length, lbl: `${at} of ${D.watch.length}` }) : r);
 })();
+D.health.forEach((h) => cite("Overview: health", h.h + ": " + h.p, h.v, h.s));
+D.healthTiles.forEach((t) => t.s.length && cite("Overview: health", t.k, t.v, t.s));
 D.progress.forEach((r) => cite("Overview: gap to target", r.k, r.lbl, r.s.length ? r.s : ["gba_act"]));
 D.floodProgress.forEach((r) => cite("Hazards: flood works", r.k, r.lbl, r.s));
 D.riskFrame.forEach((f) => f.items.forEach((i) => i.s.length && cite("Overview: risk frame", f.k + ": " + i.k, i.v, i.s)));

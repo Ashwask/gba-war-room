@@ -20,6 +20,7 @@
   </div>
   <p class="draft" id="draft" hidden>Draft headline. It needs approval.</p>
   <h1 id="headline" class="headline"></h1>
+  <details class="calc"><summary>How we got 16</summary><p id="headlineCalc"></p></details>
   <div id="kpis" class="kpis"></div>
 </header>
 
@@ -54,9 +55,10 @@
 <section class="panel" id="t-overview">
   <div class="goalbar"><span class="eyebrow">End goal</span> <b id="goal"></b></div>
   <div class="riskframe" id="riskFrame"></div>
+  <div class="card"><h3>Disasters and health</h3><div class="tiles" id="healthTiles"></div><details class="fold inner"><summary>How each hazard reaches health</summary><div id="health" class="tablewrap"></div></details><p class="cap" id="healthNote"></p></div>
   <div class="card"><h3>Deaths and events by hazard, 2022 to 2026</h3><p class="cap">News reports of each event. Heat, disease and chemical deaths are not in any public series.</p><div id="riskDeaths" class="chart"></div></div>
   <div class="grid2">
-    <div class="card"><h3>Gap to target, whole system</h3><p class="cap">Each bar is one duty or measure. The line is the target. Hazard rows are computed from the coverage grid.</p><div id="progress" class="chart"></div></div>
+    <div class="card"><h3>Gap to target, whole system</h3><p class="cap">Each bar is one duty or measure. The line is the target. We compute the hazard rows from the coverage grid.</p><div id="progress" class="chart"></div></div>
     <div class="card"><h3>40 duties by holder and status</h3><p class="cap" id="watchScore"></p><div id="watchBars" class="chart"></div></div>
   </div>
   <div class="card"><h3>Hazard coverage</h3><p class="cap">Hover or focus a cell for detail. Green: exists. Amber: partial. Red: missing (primary record). Grey: not in public record.</p><div id="hazGrid" class="tablewrap"></div></div>

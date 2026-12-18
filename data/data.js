@@ -3,7 +3,8 @@
 // Gaps are written as NF (not found). Edit this file, then run `python3 check.py`.
 window.WR = {
 asOf: "18 Dec 2026",
-headline: "On 29 April 2026 Bengaluru had its heaviest April day of rain on record. The rule to clear its drains by 31 March dates from 2010.",
+headline: "Bengaluru has cleared about 2,330 of its 4,300 known drain encroachments. It clears about 120 a year. At this rate, the rest take 16 more monsoons. The small drains are not even mapped.",
+headlineCalc: {text:"Cleared since 2016-17: 1,999 (13 Sep 2022, High Court filing) and 2,326 (20 May 2025, officials). That is 327 in 2.68 years, about 122 a year (computed). Known encroachments: about 4,300 (May 2025), so about 1,970 remain. 1,970 at 122 a year is about 16 years (computed). Known encroachments rose from 2,626 (2022) to about 4,300 (2025). CAG 2021: tertiary drains are not mapped.", s:["dh_hc2022","tnm_may25","cag21"]},
 headlineDraft: false,
 
 // ---------- Sources ----------
@@ -682,6 +683,7 @@ method: [
 corrections: [
   {d:"18 Dec 2026", w:"Headline replaced with three countable facts (approved)", y:"The earlier draft overreached what the record shows"},
   {d:"18 Dec 2026", w:"Headline changed to the April 2026 rain record and the 2010 desilting rule", y:"Owner chose a new headline; both facts have sources (IMD via TNM; NDMA 2010)"},
+  {d:"18 Dec 2026", w:"Headline changed to the drain encroachment rate (about 16 more monsoons at the current rate); working shown under the headline", y:"Owner asked for a rate-based headline; all inputs have sources; the rate and years are computed"},
   {d:"18 Dec 2026", w:"World Bank: shown as USD 426 m approved, signing and disbursement not public", y:"The registry figure of 0 is a stale record, not evidence that nothing was committed"},
   {d:"18 Dec 2026", w:"Supreme Court timeline: 14 Dec hearing described correctly; 16 Dec outcome marked NF; 31 Dec described as an oral request", y:"The earlier row misdated the hearing"},
   {d:"18 Dec 2026", w:"S T Somashekhar listed as Unattached", y:"The Assembly list shows him Unattached"},
@@ -839,6 +841,26 @@ tiles: {
   ]
 },
 dengue: [{y:"2022", v:2335},{y:"2023", v:11136},{y:"2024", v:15282}],
+
+// ---------- Disasters and health ----------
+health: [
+  {h:"Flood, rain and storms", p:"Deaths and injuries", v:"27 deaths in 6 events, 2022 to 2026; 7 injured at the Bowring wall (news)", s:["tnm_apr26","fed_may25","dh_babu"]},
+  {h:"Flood, rain and storms", p:"Electrocution", v:"6 deaths in rain events in this record; 118 electrical accident deaths in the BESCOM area, Apr to Oct 2024 (all causes)", s:["quint_akh","fed_may25","tnm_apr26","dh_bescom"]},
+  {h:"Floods, standing water", p:"Mosquito and water-borne disease", v:"Dengue in BBMP limits: 2,335 (2022), 11,136 (2023), 15,282 (2024). Leptospirosis: 198 cases to Nov 2025", s:["dh_dengue","nk_lepto"]},
+  {h:"Heat", p:"Heat illness", v:"10 suspected heatstroke cases, Mar to Apr 2026; no city heat death count found", s:["an_hs26"]},
+  {h:"Water scarcity", p:"Unsafe water, sanitation", v:"Groundwater use at 177% of recharge; 6,900 of 14,000 public borewells dry in 2024 (CM)", s:["cgwb25","water24"]},
+  {h:"Air", p:"Respiratory health", v:"Hourly AQI from 7 city stations in the live strip (CPCB)", s:["cpcb_aqi"]},
+  {h:"Crowd crush", p:"Trauma", v:"11 dead and 56 to 70 injured, Jun 2025", s:["tnm_stamp"]},
+  {h:"All hazards", p:"Emergency care", v:"About 65 to 70 108-ambulances in the city (2026); heatstroke beds required in public hospitals, Mar to Jul (circular, news)", s:["print_108","print_hs"]},
+  {h:"All hazards", p:"Hospitals as assets at risk", v:"A Bowring and Lady Curzon Hospital wall killed 7 (Apr 2026). No list of hospitals in flood zones found", s:["tnm_apr26"]}
+],
+healthTiles: [
+  {v:"15,282", k:"dengue cases, BBMP limits, 2024 (6.5 times 2022)", s:["dh_dengue"]},
+  {v:"6", k:"electrocution deaths in rain events in this record", s:["quint_akh","fed_may25","tnm_apr26"]},
+  {v:"65 to 70", k:"108 ambulances for about 85 lakh people (2011 count)", s:["print_108","census_pca"]},
+  {v:"0", k:"city series that link health outcomes to each hazard", s:[]}
+],
+healthNote:"Why there is no correlation chart: no public city series links health outcomes to each hazard by year. Rain data comes from different stations. In 2022, the wettest year on record, dengue was lowest (2,335). A link between floods and disease needs ward and week data, which is not public.",
 
 // ---------- Hazard coverage matrix ----------
 // cell: [tone, text, sources]. tone: good | warning | critical | neutral
