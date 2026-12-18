@@ -737,6 +737,82 @@ water: [
   {k:"Leptospirosis, Bengaluru Urban", v:"198 cases by mid-Nov 2025", s:["nk_lepto"]}
 ],
 
+// ---------- Gap to target (numeric duties only) ----------
+progress: [
+  {k:"Elected councils", v:0, t:5, lbl:"0 of 5", st:"critical", s:["tnm_sc5","gba_act"]},
+  {k:"Corporation DM plans gazetted", v:0, t:5, lbl:"0 found of 5", st:"nf", s:["gba_act"]},
+  {k:"Drain sensors working", v:51, t:100, lbl:"51 of 100 (Dec 2023)", st:"warning", s:["cag25_5"]},
+  {k:"Rain gauges vs NDMA density", v:100, t:178, lbl:"100 of about 178", st:"warning", s:["ksndmc_uf","ndma_uf"]},
+  {k:"Flood spots mitigated", v:166, t:209, lbl:"166 of 209 (May 2025)", st:"warning", s:["tnm_may25"]},
+  {k:"Drain encroachments cleared", v:2330, t:4300, lbl:"2,330 of 4,300 (May 2025)", st:"warning", s:["tnm_may25"]},
+  {k:"Lake land reclaimed", v:17.38, t:472, lbl:"17 of 472 acres (2025)", st:"critical", s:["nie_lakes"]},
+  {k:"Lakes with sluice gates", v:13, t:100, lbl:"13 of 100 planned (2025)", st:"critical", s:["dh_sluice13","dh_sluice"]},
+  {k:"Fire stations vs norm", v:20, t:71, lbl:"20 of about 71", st:"warning", s:["udaya_fire","dh_fire79"]},
+  {k:"Response force posts filled", v:33, t:100, lbl:"33% at best (CAG)", st:"critical", s:["cag25_2"]},
+  {k:"Volunteers given kits", v:0, t:3400, lbl:"0 of 3,400", st:"critical", s:["cag25_2"]}
+],
+
+// ---------- Stat tiles per section ----------
+tiles: {
+  flood: [
+    {v:"111.5 mm", k:"heaviest April day on record, 29 Apr 2026", s:["tnm_apr26"]},
+    {v:"209", k:"official flood-prone spots (May 2025)", s:["tnm_may25"]},
+    {v:"842 km", k:"primary and secondary drains (CAG 2021)", s:["cag21"]},
+    {v:"79%", k:"water bodies lost, 1973 to 2016 (IISc)", s:["iisc_lc"]}
+  ],
+  heat: [
+    {v:"41.8 C", k:"highest reading, Bengaluru Urban, Apr 2024", s:["hap2526"]},
+    {v:"38.2 C", k:"mean land surface temperature, 2019 (32.5 C in 1989)", s:["lst_fr"]},
+    {v:"0", k:"city heat action plans found", s:["cm_hap"]},
+    {v:"10", k:"suspected heatstroke cases, Mar to Apr 2026 (news)", s:["an_hs26"]}
+  ],
+  storms: [
+    {v:"949", k:"trees down in 30 days, Apr to May 2026", s:["nk_949"]},
+    {v:"8", k:"deaths from tree and branch falls in 3 years", s:["nk_asm"]},
+    {v:"118", k:"electrical accident deaths, BESCOM area, Apr to Oct 2024", s:["dh_bescom"]},
+    {v:"4", k:"lightning deaths in Bengaluru Urban, 2011 to 2024", s:["tlap"]}
+  ],
+  water: [
+    {v:"177%", k:"groundwater extraction against recharge (safe: 70% or less)", s:["cgwb25"]},
+    {v:"6 of 6", k:"groundwater units over-exploited", s:["cgwb25"]},
+    {v:"775 MLD", k:"Cauvery Stage V, opened Oct 2024", s:["cm_cauvery"]},
+    {v:"198", k:"leptospirosis cases, Bengaluru Urban, to Nov 2025", s:["nk_lepto"]}
+  ],
+  other: [
+    {v:"11", k:"deaths in the Chinnaswamy crowd crush, Jun 2025", s:["tnm_stamp"]},
+    {v:"9", k:"deaths in the Babusapalya building collapse, Oct 2024", s:["dh_babu"]},
+    {v:"5", k:"deaths in the Nagarthpete fire, Aug 2025", s:["fire25"]},
+    {v:"Zone II", k:"seismic zone (low)", s:["bmtpc"]}
+  ],
+  people: [
+    {v:"84.95 lakh", k:"people in the BBMP area (2011 census)", s:["census_pca"]},
+    {v:"7.13 lakh", k:"slum residents, at least (8.4%)", s:["census_slum"]},
+    {v:"7.5%", k:"aged 60 and over (district, 2011)", s:["census_c13"]},
+    {v:"2.9%", k:"people with a disability (district, 2011)", s:["census_c20"]},
+    {v:"1,079", k:"houses flooded on 22 Oct 2024", s:["siasat_oct24"]}
+  ],
+  system: [
+    {v:"4", k:"desktops in the State Emergency Operations Centre (Sep 2023)", s:["cag25_2"]},
+    {v:"Not active", k:"Incident Response System (CAG)", s:["cag25_2"]},
+    {v:"65 to 70", k:"108 ambulances in the city (2026)", s:["print_108"]},
+    {v:"5.2 lakh", k:"Namma 112 calls in 2025", s:["dh_112"]},
+    {v:"10,000", k:"Megha Sandesha app downloads in 5 years", s:["cm_megha"]}
+  ],
+  money: [
+    {v:"Rs 1,025 cr", k:"Karnataka disaster response fund, 2025-26", s:["pib_sdrf"]},
+    {v:"Rs 238.72 cr", k:"urban flood programme sanctioned for Bengaluru", s:["dh_ndmf"]},
+    {v:"USD 426 m", k:"World Bank loan approved, Jun 2025", s:["wb_pr"]},
+    {v:"Under 1%", k:"of disaster releases went to preparedness, 2017 to 2023", s:["cag25_3"]}
+  ],
+  law: [
+    {v:"30 to 0 m", k:"lake buffer after the 2025 amendment (by lake size)", s:["ktcda_bill"]},
+    {v:"Half", k:"drain buffers after the 2025 notice", s:["dh_swdbuf"]},
+    {v:"0", k:"State DM Rules notified", s:["udaya_rules"]},
+    {v:"2,290", k:"days without an elected council (10 Sep 2020 to 18 Dec 2026, computed)", s:["tnm_sc1"]}
+  ]
+},
+dengue: [{y:"2022", v:2335},{y:"2023", v:11136},{y:"2024", v:15282}],
+
 // ---------- Hazard coverage matrix ----------
 // cell: [tone, text, sources]. tone: good | warning | critical | neutral
 hazCols: ["Record", "Warning", "Plan", "Money", "Owner", "Death count"],

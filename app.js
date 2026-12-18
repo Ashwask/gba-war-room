@@ -154,15 +154,16 @@ cite("Headline", "Heaviest April day of rain on record, 29 Apr 2026", "111.5 mm 
 cite("Headline", "Desilt drains before 31 March every year", "NDMA Urban Flooding Guidelines 2010", ["ndma_uf"]);
 $("#draft").hidden = !D.headlineDraft;
 $("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v + " (" + s.d + ")", s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(s.d)}</span></div>`; }).join("");
-$("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div><div class="n">${esc(k.n)}</div></div>`; }).join("");
+$("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi" data-tip="${esc(k.n)}"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div></div>`; }).join("");
+bindTips($("#kpis"));
 
 /* ---------- Tabs (ARIA tabs pattern: arrows, Home, End; Back steps between tabs) ---------- */
 const rendered = {};
-const renderers = { watch: rWatch, corps: rCorps, record: rRecord, hazards: rHazards, people: rPeople, structure: rStructure, money: rMoney, law: rLaw, account: rAccount, prior: rPrior, sources: rSources };
+const renderers = { overview: rOverview, hazards: () => { rRecord(); rHazards(); rWater(); }, places: rPlaces, system: rSystem, money: () => { tiles("money"); rMoney(); }, account: () => { tiles("law"); rLaw(); rAccount(); rLawCharts(); }, sources: rSources };
 const tabs = [...document.querySelectorAll("#tabs [role=tab]")];
 tabs.forEach((b) => { b.id = "tab-" + b.dataset.t; b.setAttribute("aria-controls", "t-" + b.dataset.t); const p = $("#t-" + b.dataset.t); p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); p.tabIndex = 0; });
 function show(t, push) {
-  if (!renderers[t]) t = "watch";
+  if (!renderers[t]) t = "overview";
   tabs.forEach((b) => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
   document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== "t-" + t));
   if (!rendered[t]) { renderers[t](); rendered[t] = true; }
@@ -180,22 +181,59 @@ tabs.forEach((b, i) => {
   });
 });
 
-/* ---------- WATCH ---------- */
+/* ---------- SMALL HELPERS: stat tiles, folds, gap-to-target bars, count charts ---------- */
+const TONE = { good: C.good, warning: "#b98110", critical: C.crit, nf: C.mute, neutral: C.mute };
+function tiles(key) {
+  const el = $("#tiles-" + key); if (!el) return;
+  el.innerHTML = D.tiles[key].map((t) => `<div class="tile"><div class="v">${esc(t.v)}</div><div class="k">${esc(t.k)}</div></div>`).join("");
+}
+Object.entries(D.tiles).forEach(([k, arr]) => arr.forEach((t) => cite("Stat tiles: " + k, t.k, t.v, t.s)));
+function progress(el, rows) {
+  const W = measure(el), lw = Math.min(250, W * 0.42), rh = 26, pad = 6, vw = 130, bw = W - lw - vw;
+  let g = "";
+  rows.forEach((r, i) => {
+    const y = i * (rh + pad), share = Math.min(1, r.v / r.t), len = Math.max(r.v > 0 ? 3 : 0, share * bw);
+    g += `<g data-tip="${esc(r.k + ": " + r.lbl + " (" + ST[r.st] + ")")}"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`;
+    g += `<text x="${lw - 8}" y="${y + rh / 2 + 4}" text-anchor="end" class="lbl">${esc(trunc(r.k, Math.floor(lw / 7.2)))}</text>`;
+    g += `<rect x="${lw}" y="${y + 5}" width="${bw}" height="${rh - 10}" rx="3" fill="#2a3545"/>`;
+    if (len) g += `<path d="${barPath(lw, y + 5, len, rh - 10)}" fill="${TONE[r.st]}"/>`;
+    g += `<line x1="${lw + bw}" x2="${lw + bw}" y1="${y + 2}" y2="${y + rh - 2}" stroke="#e8edf4" stroke-width="2"/>`;
+    g += `<text x="${lw + bw + 8}" y="${y + rh / 2 + 4}">${esc(r.lbl)}</text></g>`;
+  });
+  el.innerHTML = svg(W, rows.length * (rh + pad), g, rows.map((r) => r.k + ": " + r.lbl).join("; "));
+  bindTips(el);
+}
+function counts(el, items, key, order, labels, lw) {
+  const m = {}; items.forEach((x) => (m[x[key]] = (m[x[key]] || 0) + 1));
+  hbar(el, order.filter((k) => m[k]).map((k) => ({ k: labels[k], v: m[k], color: TONE[{ exists: "good", partial: "warning", missing: "critical", unknown: "nf", behind: "warning", aligned: "good", "no reference": "nf", neutral: "neutral" }[k] || k] || C.s1 })), { labelW: lw || 170 });
+}
+function subnav() {
+  document.querySelectorAll(".subnav a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const t = $(a.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+}
+
+/* ---------- OVERVIEW ---------- */
 const holderGroup = (h) => /^High Court/.test(h) ? "Courts" : /^Union/.test(h) ? "Union" : /^State/.test(h) ? "State" : /^Corporations/.test(h) ? "Corporations" : "GBA";
-function rWatch() {
+function rOverview() {
   $("#goal").textContent = D.goal;
-  $("#goalLayers").innerHTML = D.goalLayers.map((l) => `<div class="layer"><b>${esc(l.k)}</b><div class="v">${esc(l.v)}</div><p>${esc(l.d)}</p></div>`).join("");
-  const hz = { good: "Exists", warning: "Partial", critical: "Missing", nf: "Not in record", neutral: "n/a" };
-  $("#hazMatrix").innerHTML = `<table><thead><tr><th scope="col">Hazard</th>${D.hazCols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.hazards.map((r) => `<tr><th scope="row">${esc(r.h)}</th>${r.c.map((c) => `<td><span class="badge b-${c[0]}">${hz[c[0]]}</span><div class="cell">${esc(c[1])}</div></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  progress($("#progress"), D.progress);
   const n = (st) => D.watch.filter((w) => w.st === st).length;
-  $("#watchScore").textContent = `${D.watch.length} written duties: ${n("good")} at target, ${n("warning")} behind, ${n("critical")} far from target, ${n("nf")} not in the public record`;
-  $("#statusRule").textContent = D.statusRule;
-  $("#inPlace").innerHTML = D.watch.filter((w) => w.st === "good").map((w) => `<li><b>${esc(w.w)}.</b> ${esc(w.now)}</li>`).join("");
+  $("#watchScore").textContent = `${n("good")} at target. ${n("warning")} behind. ${n("critical")} far from target. ${n("nf")} not in the public record.`;
   const order = ["State", "GBA", "Corporations", "Union", "Courts"];
   const tally = order.map((g) => { const ws = D.watch.filter((w) => holderGroup(w.holder) === g); return { k: g, critical: ws.filter((w) => w.st === "critical").length, warning: ws.filter((w) => w.st === "warning").length, nf: ws.filter((w) => w.st === "nf").length, good: ws.filter((w) => w.st === "good").length }; }).filter((r) => r.critical + r.warning + r.nf + r.good);
-  hstack($("#watchBars"), tally, [{ key: "critical", name: ST.critical, color: C.crit }, { key: "warning", name: ST.warning, color: "#b98110" }, { key: "nf", name: ST.nf, color: C.mute }, { key: "good", name: ST.good, color: C.good }], { labelW: 120, total: (r) => { const t = r.critical + r.warning + r.nf + r.good; return t + (t === 1 ? " duty" : " duties"); } });
-  $("#watchGrid").innerHTML = D.watch.map((w) => `<div class="w"><div class="L"><span>${esc(w.L)} · ${esc(w.holder)}</span><span class="badge b-${w.st}">${ST[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Latest public record (${esc(w.asof)})</small><span>${esc(w.now)}</span></div><div><small>Written target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Target basis: ${esc(w.basis)}</div><div class="next">Next change visible: ${esc(w.next)}</div></div>`).join("");
+  hstack($("#watchBars"), tally, [{ key: "critical", name: ST.critical, color: C.crit }, { key: "warning", name: ST.warning, color: "#b98110" }, { key: "nf", name: ST.nf, color: C.mute }, { key: "good", name: ST.good, color: C.good }], { labelW: 110, totalW: 70, total: (r) => String(r.critical + r.warning + r.nf + r.good) });
+  const hz = { good: "Exists", warning: "Partial", critical: "Missing", nf: "Not found", neutral: "n/a" };
+  $("#hazGrid").innerHTML = `<table class="grid"><thead><tr><th scope="col">Hazard</th>${D.hazCols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.hazards.map((r) => `<tr><th scope="row">${esc(r.h)}</th>${r.c.map((c, i) => `<td class="hc hc-${c[0]}" data-tip="${esc(r.h + ", " + D.hazCols[i] + ": " + c[1])}">${hz[c[0]]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  bindTips($("#hazGrid"));
+  $("#statusRule").textContent = D.statusRule;
+  const cats = [...new Set(D.watch.map((w) => w.L))];
+  $("#watchFolds").innerHTML = cats.map((c) => {
+    const ws = D.watch.filter((w) => w.L === c);
+    const sum = ["critical", "warning", "nf", "good"].map((st) => ws.filter((w) => w.st === st).length ? `<span class="badge b-${st}">${ws.filter((w) => w.st === st).length} ${ST[st].toLowerCase()}</span>` : "").join(" ");
+    return `<details class="fold inner"><summary>${esc(c)} <span class="muted">(${ws.length})</span> ${sum}</summary><div class="watch">${ws.map((w) => `<div class="w"><div class="L"><span>${esc(w.holder)}</span><span class="badge b-${w.st}">${ST[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Record (${esc(w.asof)})</small><span>${esc(w.now)}</span></div><div><small>Target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Basis: ${esc(w.basis)}. Next: ${esc(w.next)}.</div></div>`).join("")}</div></details>`;
+  }).join("");
+  $("#inPlace").innerHTML = D.watch.filter((w) => w.st === "good").map((w) => `<li><b>${esc(w.w)}.</b> ${esc(w.now)}</li>`).join("");
 }
+D.progress.forEach((r) => cite("Overview: gap to target", r.k, r.lbl, r.s));
 D.watch.forEach((w) => cite("Watch list", w.w, w.now + " (" + w.asof + "; target " + w.tgt + ")", w.s));
 D.hazards.forEach((r) => r.c.forEach((c, i) => c[2].length && cite("Watch: hazard coverage", r.h + ": " + D.hazCols[i], c[1], c[2])));
 
@@ -304,6 +342,7 @@ function deathSummary() {
   return `${sum(fatal)} deaths across ${fatal.length} events in this record (news reports). In rain or storm events: ${sum(rain)} (${Object.keys(years).sort().map((y) => y + ": " + years[y]).join(", ")}), of which ${sum(single)} rests on a single source. Other emergencies: ${sum(other)} (${other.map((e) => e.h.toLowerCase() + " " + e.deaths).join(", ")}). No official annual series exists.`;
 }
 function rRecord() {
+  tiles("flood");
   const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const hz = { Flood: C.s1, Storm: C.s7, Collapse: C.s2, Crowd: C.crit, Fire: C.s4 };
   const fatal = D.events.filter((e) => e.deaths > 0);
@@ -316,7 +355,7 @@ function rRecord() {
   hstack($("#spots"), D.floodSpots.map((s) => ({ k: s.y, done: s.done || 0, open: s.done == null ? 0 : s.n - s.done, unk: s.done == null ? s.n : 0 })), [{ key: "done", name: "Mitigated (stated)", color: C.s3 }, { key: "open", name: "Pending", color: C.crit }, { key: "unk", name: "Status not stated", color: C.mute }], { labelW: 80 });
   hstack($("#enc"), D.swd.enc.map((e) => ({ k: e.d, cl: e.cl, op: e.id - e.cl })), [{ key: "cl", name: "Cleared", color: C.s3 }, { key: "op", name: "Not cleared", color: C.crit }], { labelW: 150, total: (r) => fmt(r.cl + r.op, 0) + " identified" });
   $("#swdNote").textContent = D.swd.cag + " Drain length: " + D.swd.length.map((l) => fmt(l.v, 0) + " km (" + l.k + ")").join("; ") + ".";
-  hbar($("#lakesChart"), D.lakes.filter((l) => /^Water bodies/.test(l.k)).map((l) => ({ k: l.k, v: l.v, color: C.s1 })), { labelW: 250 });
+  hbar($("#lakesChart"), D.lakes.filter((l) => /^Water bodies/.test(l.k)).map((l) => ({ k: (l.k.match(/\d{4}/) || [l.k])[0], v: l.v, color: C.s1 })), { labelW: 60 });
   $("#landcover").textContent = D.landcover + " BBMP counted 183 live lakes in its custody in 2025; that count uses a different definition and is not comparable.";
   const lk = (re) => (D.lakes.find((l) => re.test(l.k)) || {}).v;
   hbar($("#lakeRecl"), [{ k: "Encroached", v: lk(/encroached, BBMP/), color: C.crit }, { k: "Reclaimed", v: lk(/reclaimed/), color: C.s3 }], { labelW: 110 });
@@ -334,7 +373,15 @@ D.lakes.forEach((l) => cite("Bengaluru record: lakes", l.k, fmt(l.v), l.s));
 cite("Bengaluru record: lakes", "Land cover change 1973 to 2016", "built-up 8% to 77%", ["iisc_lc"]);
 
 /* ---------- HEAT AND STORMS ---------- */
+function rWater() {
+  tiles("water"); tiles("other");
+  hbar($("#gw"), [{ k: "Bengaluru Urban", v: 177.28, valLabel: "177%", color: C.crit }, { k: "Safe limit", v: 70, valLabel: "70%", color: C.mute }], { labelW: 120 });
+  hbar($("#dengue"), D.dengue.map((r) => ({ k: r.y, v: r.v, color: C.s2 })), { labelW: 60 });
+  table($("#water"), ["Item", "Record"], D.water.map((f) => [f.k, f.v]));
+}
+cite("Hazards: water and disease", "Dengue cases, BBMP limits 2022 to 2024", "2,335; 11,136; 15,282", ["dh_dengue"]);
 function rHazards() {
+  tiles("heat"); tiles("storms"); subnav();
   hbar($("#heatMax"), D.heatMax.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: r.v >= 40 ? C.crit : C.s2 })), { labelW: 60, max: 42 });
   $("#heatMaxNote").textContent = D.heatMaxNote;
   hbar($("#lst"), D.lst.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: C.s2 })), { labelW: 60, max: 40 });
@@ -359,11 +406,19 @@ cite("Storms", "Cloud-to-ground strikes, Bengaluru Urban 2020 to 2024", "2,931 t
 cite("Storms", "Tree falls by financial year", "351, 1,121, 1,430 (2026-27 so far)", ["nk_asm"]);
 D.stormFacts.forEach((f) => cite("Storms", f.k, f.v, f.s));
 
-/* ---------- PEOPLE AND CAPACITY ---------- */
-function rPeople() {
+/* ---------- PLACES AND PEOPLE ---------- */
+function rPlaces() {
+  tiles("people");
   table($("#exposure"), ["Item", "Record"], D.exposure.map((f) => [f.k, f.v]));
+  rCorps(); rAC();
+}
+/* ---------- RESPONSE SYSTEM ---------- */
+function rSystem() {
+  tiles("system");
+  rStructure(); rPrior();
   table($("#capacity"), ["Item", "Record"], D.capacity.map((f) => [f.k, f.v]));
-  table($("#water"), ["Item", "Record"], D.water.map((f) => [f.k, f.v]));
+  counts($("#planChart"), D.plans, "st", ["exists", "partial", "missing", "unknown"], { exists: "Exists", partial: "Partial", missing: "Missing", unknown: "Not in public record" });
+  counts($("#ndmaChart"), D.ndmaCheck, "st", ["partial", "behind", "unknown"], { partial: "Partial", behind: "Behind", unknown: "Not in public record" });
 }
 D.exposure.forEach((f) => cite("People: exposure", f.k, f.v, f.s));
 D.capacity.forEach((f) => cite("People: capacity", f.k, f.v, f.s));
@@ -464,12 +519,27 @@ function rAccount() {
   table($("#findings"), ["Body", "Date", "Finding", "Named in the finding or directed"], D.findings.map((f) => [f.b, f.d, f.f, f.w]));
   const lbl = { critical: "Not met", warning: "Unclear or behind", neutral: "Not yet due" };
   table($("#promises"), ["Statement", "By", "Date", "What the record shows", ""], D.promises.map((p) => [p.st, p.by, p.d, p.ev, badge(p.tone, lbl[p.tone])]));
+}
+D.offices.forEach((o) => cite("Accountability: offices", o.o, o.h + (o.since !== "NF" ? ", since " + o.since : ""), o.s));
+cite("Accountability: elected", "28 MLAs, Bengaluru district (AC 150 to 177)", "as on 01-09-2026", ["kla"]);
+cite("Accountability: elected", "4 Lok Sabha MPs", "2024", ["cm_mps"]);
+D.council.forEach((c) => cite("Accountability: council", c.d, c.e, c.s));
+D.findings.forEach((f) => cite("Accountability: findings", f.b + ", " + f.d, f.f, f.s));
+D.promises.forEach((p) => cite("Accountability: deadlines", p.st, p.ev, p.s));
+
+function rLawCharts() {
+  const tone = (s) => (/missing|repealed|set aside/.test(s) ? "critical" : /challenged|pending|NF|amended/.test(s) ? "warning" : "good");
+  counts($("#lawChart"), D.laws.map((l) => ({ t: tone(l.st) })), "t", ["good", "warning", "critical"], { good: "In force or final", warning: "Pending, challenged or amended", critical: "Missing, repealed or set aside" }, 220);
+  counts($("#promChart"), D.promises, "tone", ["critical", "warning", "neutral"], { critical: "Not met", warning: "Unclear or behind", neutral: "Not yet due" }, 150);
+}
+
+function rAC() {
   geoAll(["assembly_ac", "gba_boundary", "meta"]).then(() => {
     if (!GEO.assembly_ac) { mapFail($("#acmap"), "Constituency boundaries failed to load."); return; }
     const sp = (GEO.meta && GEO.meta.ac_spatial) || {};
     GEO.assembly_ac.features.forEach((f) => { const n = f.properties.ac_no; f.properties.pts = sp[n] || 0; });
-    const rows = GEO.assembly_ac.features.map((f) => f.properties).sort((x, y) => x.ac_no - y.ac_no);
-    table($("#acList"), ["AC", "Constituency", "Mapped flood points inside"], rows.map((p) => [String(p.ac_no), (D.mlas[p.ac_no] || [p.ac_name])[0], num(p.pts, 0)]));
+    const rows = GEO.assembly_ac.features.map((f) => f.properties).sort((x, y) => y.pts - x.pts);
+    hbar($("#acChart"), rows.map((p) => ({ k: p.ac_no + " " + (D.mlas[p.ac_no] || [p.ac_name])[0], v: p.pts, color: C.s1 })), { labelW: 200 });
     if (!mapOK()) { mapFail($("#acmap"), "The map could not start in this browser. The table lists every constituency."); return; }
     try { ACMAP = new maplibregl.Map({ container: "acmap", style: STYLE, bounds: [[77.3, 12.75], [77.85, 13.2]], attributionControl: { compact: true } }); }
     catch (e) { mapFail($("#acmap"), "The map could not start in this browser."); return; }
@@ -483,12 +553,6 @@ function rAccount() {
     });
   });
 }
-D.offices.forEach((o) => cite("Accountability: offices", o.o, o.h + (o.since !== "NF" ? ", since " + o.since : ""), o.s));
-cite("Accountability: elected", "28 MLAs, Bengaluru district (AC 150 to 177)", "as on 01-09-2026", ["kla"]);
-cite("Accountability: elected", "4 Lok Sabha MPs", "2024", ["cm_mps"]);
-D.council.forEach((c) => cite("Accountability: council", c.d, c.e, c.s));
-D.findings.forEach((f) => cite("Accountability: findings", f.b + ", " + f.d, f.f, f.s));
-D.promises.forEach((p) => cite("Accountability: deadlines", p.st, p.ev, p.s));
 
 /* ---------- PRIORITIES ---------- */
 function rPrior() {
@@ -516,10 +580,10 @@ function rSources() {
   table($("#layerSrc"), ["Layer", "Source", "Licence and note"], Object.entries(D.mapLayers).map(([k, l]) => [k, { h: link(l.src) }, l.lic]));
 }
 
-addEventListener("popstate", () => show(location.hash.slice(1)));
-addEventListener("hashchange", () => show(location.hash.slice(1)));
+addEventListener("popstate", () => { const h = location.hash.slice(1); if (renderers[h]) show(h); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (renderers[h]) show(h); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 initHeroMap();
 rLive();
-show((location.hash || "#watch").slice(1));
+show((location.hash || "#overview").slice(1));
 })();

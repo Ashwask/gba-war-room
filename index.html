@@ -16,247 +16,188 @@
 <header class="top">
   <div class="brand">
     <span class="dot" aria-hidden="true"></span>
-    <div>
-      <h1>GBA Disaster War Room</h1>
-      <p class="sub">Greater Bengaluru Authority. 5 city corporations. 369 wards (2025 notice). Checked <span id="asof"></span>.</p>
-    </div>
+    <p class="site">GBA Disaster War Room <span class="sub">Greater Bengaluru Authority. 5 corporations. 369 wards. Checked <span id="asof"></span>.</span></p>
   </div>
-  <div id="status" class="status" aria-label="Status strip"></div>
+  <p class="draft" id="draft" hidden>Draft headline. It needs approval.</p>
+  <h1 id="headline" class="headline"></h1>
+  <div id="kpis" class="kpis"></div>
 </header>
 
 <section class="hero">
   <div class="mapwrap hero-map">
     <div id="map" role="region" aria-label="Map of the Greater Bengaluru Authority area"></div>
     <div class="layerbox" id="layerbox"></div>
-    <div class="hero-card">
-      <p class="draft" id="draft" hidden>Draft headline. It needs approval.</p>
-      <h2 id="headline"></h2>
-      <p class="muted">The shade shows mapped flood points in each ward. These points come from BBMP lists made before GBA. They show about one third of the 209 official spots. A ward with zero points can still flood. Click a ward for more data.</p>
-      <p class="muted" id="mapNote" role="status"></p>
-    </div>
     <aside class="side" id="side">
       <p class="eyebrow">Click a ward</p>
-      <p class="muted">The panel shows the flood points, lakes and fire stations in the ward. It also shows the office holders for the ward.</p>
+      <p class="muted">See its flood points, lakes, fire stations and office holders.</p>
     </aside>
+    <p class="mapcap">Shade: mapped flood points per ward (BBMP lists, about one third of the 209 official spots). Zero points does not mean no flooding. <span id="mapNote" role="status"></span></p>
   </div>
-  <div class="live" id="live" aria-live="polite"></div>
-  <div id="kpis" class="kpis"></div>
+  <div class="strip">
+    <div id="status" class="status" aria-label="Status strip"></div>
+    <div class="live" id="live" aria-live="polite"></div>
+  </div>
 </section>
 
 <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
-  <button role="tab" data-t="watch" aria-selected="true">Watch</button>
-  <button role="tab" data-t="corps">Corporations</button>
-  <button role="tab" data-t="record">Bengaluru record</button>
-  <button role="tab" data-t="hazards">Heat and storms</button>
-  <button role="tab" data-t="people">People and capacity</button>
-  <button role="tab" data-t="structure">Structure</button>
+  <button role="tab" data-t="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-t="hazards">Hazards</button>
+  <button role="tab" data-t="places">Places and people</button>
+  <button role="tab" data-t="system">Response system</button>
   <button role="tab" data-t="money">Money and works</button>
-  <button role="tab" data-t="law">Law</button>
-  <button role="tab" data-t="account">Accountability</button>
-  <button role="tab" data-t="prior">Priorities</button>
-  <button role="tab" data-t="sources">Sources and method</button>
+  <button role="tab" data-t="account">Law and accountability</button>
+  <button role="tab" data-t="sources">Sources</button>
 </nav>
 
 <main>
-<!-- WATCH -->
-<section class="panel" id="t-watch">
-  <div class="goal">
-    <p class="eyebrow">The end goal that the record points to</p>
-    <h3 id="goal"></h3>
-    <div id="goalLayers" class="layers"></div>
+<!-- OVERVIEW -->
+<section class="panel" id="t-overview">
+  <div class="goalbar"><span class="eyebrow">End goal</span> <b id="goal"></b></div>
+  <div class="grid2">
+    <div class="card"><h3>Gap to target</h3><p class="cap">Each bar is one duty with a number. The line is the written target.</p><div id="progress" class="chart"></div></div>
+    <div class="card"><h3>40 duties by holder and status</h3><p class="cap" id="watchScore"></p><div id="watchBars" class="chart"></div></div>
   </div>
-  <h3>Hazard coverage</h3>
-  <p class="muted">Each row is one hazard. Each column asks one question: is there a record, a warning, a plan, money, an owner and a death count? Green means it exists. Amber means it is partial. Red means a primary record shows it is missing. Grey means we did not find it in a public record.</p>
-  <div id="hazMatrix" class="tablewrap"></div>
-  <div class="row-head">
-    <h3>Watch list</h3>
-    <p class="score" id="watchScore"></p>
-    <p class="muted" id="statusRule"></p>
-  </div>
-  <h4>In place</h4>
-  <ul id="inPlace" class="gaps"></ul>
-  <h4>Duties by holder and status</h4>
-  <div id="watchBars" class="chart"></div>
-  <div id="watchGrid" class="watch"></div>
+  <div class="card"><h3>Hazard coverage</h3><p class="cap">Hover or focus a cell for detail. Green: exists. Amber: partial. Red: missing (primary record). Grey: not in public record.</p><div id="hazGrid" class="tablewrap"></div></div>
+  <details class="fold"><summary>The 40 duties, by category</summary><p class="cap" id="statusRule"></p><div id="watchFolds"></div></details>
+  <details class="fold"><summary>In place (duties at target)</summary><ul id="inPlace" class="gaps"></ul></details>
 </section>
 
-<!-- CORPORATIONS -->
-<section class="panel" id="t-corps" hidden>
-  <h3>Five corporations</h3>
-  <div id="corpTable" class="tablewrap"></div>
-  <p class="muted" id="corpNote"></p>
-  <div class="grid2">
-    <div><h4>Mapped flood points per 100 sq km (indicative; partial 2020 lists)</h4><div id="corpDensity" class="chart"></div></div>
-    <div><h4>Mapped points by corporation</h4><div id="corpPoints" class="chart"></div></div>
-  </div>
-</section>
-
-<!-- RECORD -->
-<section class="panel" id="t-record" hidden>
-  <h3>Deaths in disaster events, Bengaluru, 2022 to 2026</h3>
-  <p class="muted" id="deathNote"></p>
-  <div id="timeline" class="chart"></div>
-  <div id="events" class="tablewrap"></div>
-  <div class="grid2">
-    <div><h4>Selected single-day rain records (4 months with a source; IMD). Blue: set since 2024.</h4><div id="rainRec" class="chart"></div></div>
-    <div><h4>Annual rainfall, Bengaluru Urban district (mm, KSNDMC)</h4><div id="annual" class="chart"></div><p class="muted">The City observatory recorded 1,958.6 mm in 2022, its wettest year. That is a different station, so it is not on this chart.</p></div>
-  </div>
-  <div class="grid2">
-    <div><h4>Official counts of flood-prone spots</h4><div id="spots" class="chart"></div></div>
-    <div><h4>Drain encroachments: cleared and not cleared</h4><div id="enc" class="chart"></div><p class="muted" id="swdNote"></p></div>
-  </div>
-  <div class="grid2">
-    <div><h4>Water bodies, Greater Bangalore (IISc)</h4><div id="lakesChart" class="chart"></div><p class="muted" id="landcover"></p></div>
-    <div><h4>Lake land: encroached and reclaimed (acres, 2025)</h4><div id="lakeRecl" class="chart"></div></div>
-  </div>
-  <h4>Where the official numbers do not agree</h4>
-  <div id="conflicts" class="tablewrap"></div>
-</section>
-
-<!-- HEAT AND STORMS -->
+<!-- HAZARDS -->
 <section class="panel" id="t-hazards" hidden>
-  <h3>Heat</h3>
+  <nav class="subnav" aria-label="Hazards"><a href="#h-flood">Flood and rain</a><a href="#h-heat">Heat</a><a href="#h-storms">Storms</a><a href="#h-water">Water and disease</a><a href="#h-other">Other emergencies</a></nav>
+  <h3 id="h-flood">Flood and rain</h3>
+  <div class="tiles" id="tiles-flood"></div>
   <div class="grid2">
-    <div><h4>Highest reading in Bengaluru Urban district each year (C, KSNDMC)</h4><div id="heatMax" class="chart"></div><p class="muted" id="heatMaxNote"></p></div>
-    <div><h4>Mean land surface temperature, Bengaluru (C, Landsat)</h4><div id="lst" class="chart"></div><p class="muted" id="lstNote"></p></div>
-  </div>
-  <div id="heatFacts" class="tablewrap"></div>
-  <h4>Three state heat action plans</h4>
-  <div id="hapCompare" class="tablewrap"></div>
-  <h3>Storms: lightning, wind, hail and tree falls</h3>
-  <div class="grid2">
-    <div><h4>Lightning deaths, Karnataka (state plan data)</h4><div id="lightKA" class="chart"></div></div>
-    <div><h4>Cloud-to-ground lightning strikes, Bengaluru Urban</h4><div id="strikesBU" class="chart"></div></div>
+    <div class="card"><h4>Deaths by event, 2022 to 2026</h4><p class="cap" id="deathNote"></p><div id="timeline" class="chart"></div></div>
+    <div class="card"><h4>Official flood-prone spot counts</h4><div id="spots" class="chart"></div></div>
   </div>
   <div class="grid2">
-    <div><h4>Trees fallen in GBA by financial year (Assembly answer; counting method not stated)</h4><div id="treeFalls" class="chart"></div></div>
-    <div><h4>The storm record</h4><div id="stormFacts" class="tablewrap"></div></div>
+    <div class="card"><h4>Drain encroachments: cleared and not cleared</h4><div id="enc" class="chart"></div></div>
+    <div class="card"><h4>Lake land, acres (2025)</h4><div id="lakeRecl" class="chart"></div><h4>Water bodies, Greater Bangalore (IISc)</h4><div id="lakesChart" class="chart"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Single-day rain records (IMD; blue: since 2024)</h4><div id="rainRec" class="chart"></div></div>
+    <div class="card"><h4>Annual rain, Bengaluru Urban district (mm)</h4><div id="annual" class="chart"></div></div>
+  </div>
+  <details class="fold"><summary>All events</summary><div id="events" class="tablewrap"></div></details>
+  <details class="fold"><summary>Where official numbers do not agree</summary><div id="conflicts" class="tablewrap"></div></details>
+  <details class="fold"><summary>Notes on drains and lakes</summary><p class="muted" id="swdNote"></p><p class="muted" id="landcover"></p></details>
+
+  <h3 id="h-heat">Heat</h3>
+  <div class="tiles" id="tiles-heat"></div>
+  <div class="grid2">
+    <div class="card"><h4>Highest reading each year, Bengaluru Urban (C)</h4><div id="heatMax" class="chart"></div></div>
+    <div class="card"><h4>Mean land surface temperature (C)</h4><div id="lst" class="chart"></div></div>
+  </div>
+  <details class="fold"><summary>Three state heat plans compared</summary><div id="hapCompare" class="tablewrap"></div></details>
+  <details class="fold"><summary>Heat facts and notes</summary><div id="heatFacts" class="tablewrap"></div><p class="muted" id="heatMaxNote"></p><p class="muted" id="lstNote"></p></details>
+
+  <h3 id="h-storms">Storms: lightning, wind, hail, tree falls</h3>
+  <div class="tiles" id="tiles-storms"></div>
+  <div class="grid3">
+    <div class="card"><h4>Trees fallen in GBA by year</h4><div id="treeFalls" class="chart"></div></div>
+    <div class="card"><h4>Lightning strikes, Bengaluru Urban</h4><div id="strikesBU" class="chart"></div></div>
+    <div class="card"><h4>Lightning deaths, Karnataka</h4><div id="lightKA" class="chart"></div></div>
+  </div>
+  <details class="fold"><summary>Storm facts</summary><div id="stormFacts" class="tablewrap"></div></details>
+
+  <h3 id="h-water">Water and disease</h3>
+  <div class="tiles" id="tiles-water"></div>
+  <div class="grid2">
+    <div class="card"><h4>Groundwater extraction against recharge, Bengaluru Urban (CGWB 2025)</h4><div id="gw" class="chart"></div></div>
+    <div class="card"><h4>Dengue cases, BBMP limits</h4><div id="dengue" class="chart"></div></div>
+  </div>
+  <details class="fold"><summary>Water and disease facts</summary><div id="water" class="tablewrap"></div></details>
+
+  <h3 id="h-other">Other emergencies</h3>
+  <div class="tiles" id="tiles-other"></div>
+</section>
+
+<!-- PLACES AND PEOPLE -->
+<section class="panel" id="t-places" hidden>
+  <h3>People</h3>
+  <div class="tiles" id="tiles-people"></div>
+  <details class="fold"><summary>Exposure facts</summary><div id="exposure" class="tablewrap"></div></details>
+  <h3>Five corporations</h3>
+  <div class="grid2">
+    <div class="card"><h4>Mapped flood points per 100 sq km (indicative)</h4><div id="corpDensity" class="chart"></div></div>
+    <div class="card"><h4>Mapped points by corporation</h4><div id="corpPoints" class="chart"></div></div>
+  </div>
+  <details class="fold"><summary>Corporation table</summary><div id="corpTable" class="tablewrap"></div><p class="muted" id="corpNote"></p></details>
+  <h3>Assembly constituencies</h3>
+  <div class="maprow wide">
+    <div class="mapwrap small"><div id="acmap"></div></div>
+    <div class="card"><h4>Mapped flood points inside each constituency</h4><div id="acChart" class="chart"></div></div>
   </div>
 </section>
 
-<!-- PEOPLE AND CAPACITY -->
-<section class="panel" id="t-people" hidden>
-  <h3>Who is exposed</h3>
-  <p class="muted">The newest official population data is from the 2011 census. No official 2026 figure exists for the city.</p>
-  <div id="exposure" class="tablewrap"></div>
-  <h3>Response capacity and warnings</h3>
-  <div id="capacity" class="tablewrap"></div>
-  <h3>Water and disease</h3>
-  <div id="water" class="tablewrap"></div>
-</section>
-
-<!-- STRUCTURE -->
-<section class="panel" id="t-structure" hidden>
-  <h3>Who sits where in the chain</h3>
-  <p class="muted">The chain goes from national to ward level. Red means a primary record shows the body is missing. Grey means we did not find it in a public record.</p>
-  <div id="tiers" class="tiers"></div>
-  <h3>Who does what in a flood</h3>
-  <p class="muted">No official duty chart for Bengaluru floods exists. Each row is a duty that a law, plan or court order states.</p>
-  <div id="duties" class="tablewrap"></div>
-  <h3>Plans that must exist</h3>
-  <div id="plans" class="plans"></div>
-  <h3>Climate governance</h3>
-  <p class="muted">The climate action plan, its cell, and its links to disaster plans.</p>
-  <div id="climate" class="tablewrap"></div>
+<!-- RESPONSE SYSTEM -->
+<section class="panel" id="t-system" hidden>
+  <div class="tiles" id="tiles-system"></div>
+  <div class="card"><h3>Plans that must exist</h3><div id="planChart" class="chart"></div><div id="plans" class="plans"></div></div>
   <div class="grid2">
-    <div><h4>Climate action plan targets</h4><div id="bcapTargets" class="tablewrap"></div></div>
-    <div><h4>Do the plans refer to each other?</h4><div id="links" class="tablewrap"></div></div>
+    <div class="card"><h4>NDMA urban flood checklist</h4><div id="ndmaChart" class="chart"></div></div>
+    <div class="card"><h4>Do the plans refer to each other?</h4><div id="links" class="tablewrap"></div></div>
   </div>
+  <details class="fold"><summary>The chain, national to ward</summary><p class="cap">Red: a primary record shows it is missing. Grey dashed: not in public record.</p><div id="tiers" class="tiers"></div></details>
+  <details class="fold"><summary>Who does what in a flood</summary><div id="duties" class="tablewrap"></div></details>
+  <details class="fold"><summary>Response capacity and warnings</summary><div id="capacity" class="tablewrap"></div></details>
+  <details class="fold"><summary>NDMA checklist detail</summary><div id="ndma" class="tablewrap"></div></details>
+  <details class="fold"><summary>Climate governance</summary><div id="climate" class="tablewrap"></div><h4>Climate plan targets</h4><div id="bcapTargets" class="tablewrap"></div></details>
+  <details class="fold"><summary>Priorities and alignment in official documents</summary><div id="priorities" class="tablewrap"></div><div id="alignment" class="tablewrap"></div></details>
 </section>
 
 <!-- MONEY AND WORKS -->
 <section class="panel" id="t-money" hidden>
-  <h3>State disaster response fund, Karnataka (Rs crore)</h3>
-  <div id="sdrf" class="chart"></div>
-  <p class="muted" id="sdrfNote"></p>
+  <div class="tiles" id="tiles-money"></div>
+  <div class="card"><h3>State disaster response fund, Karnataka (Rs crore)</h3><div id="sdrf" class="chart"></div><p class="cap" id="sdrfNote"></p></div>
   <h3>Where the public record of money ends</h3>
   <div id="pipes" class="pipes"></div>
-  <h3>What the money buys</h3>
-  <p class="muted">Each row is one work or solution. The stage shows how far it went. Most work-level lists are not public.</p>
-  <div id="works" class="tablewrap"></div>
-  <h4>Concrete works, nature-based works and institutions, by money stream</h4>
-  <div id="worksSplit" class="chart"></div>
-  <p class="muted" id="worksSplitNote"></p>
-  <h4>Audit findings on works</h4>
-  <ul id="worksAudit" class="gaps"></ul>
+  <div class="card"><h3>What the money buys: concrete, nature-based, institutions</h3><div id="worksSplit" class="chart"></div></div>
+  <details class="fold"><summary>Works and solutions (16)</summary><div id="works" class="tablewrap"></div><p class="muted" id="worksSplitNote"></p></details>
   <div class="grid2">
-    <div><h4>Money announced or budgeted for Bengaluru flood works (Rs crore)</h4><div id="announce" class="chart"></div><p class="muted" id="announceNote"></p></div>
-    <div><h4>Audit findings on money (Rs crore)</h4><div id="cagMoney" class="chart"></div><p class="muted" id="prepShare"></p></div>
+    <div class="card"><h4>Announced or budgeted for flood works (Rs crore; do not add)</h4><div id="announce" class="chart"></div></div>
+    <div class="card"><h4>Audit findings on money (Rs crore)</h4><div id="cagMoney" class="chart"></div></div>
   </div>
-  <h3>Relief norms and what Bengaluru paid</h3>
-  <div id="comp" class="tablewrap"></div>
-  <p class="muted" id="paid"></p>
+  <details class="fold"><summary>Audit findings on works</summary><ul id="worksAudit" class="gaps"></ul><p class="muted" id="prepShare"></p><p class="muted" id="announceNote"></p></details>
+  <details class="fold"><summary>Relief norms and what Bengaluru paid</summary><div id="comp" class="tablewrap"></div><p class="muted" id="paid"></p></details>
 </section>
 
-<!-- LAW -->
-<section class="panel" id="t-law" hidden>
-  <h3>Acts, rules, bye-laws and court orders</h3>
-  <div class="filters" id="lawFilters"></div>
-  <div id="laws" class="tablewrap"></div>
-  <div class="grid2">
-    <div><h4>Lake buffer by lake size (metres)</h4><div id="lakeBuf" class="chart"></div></div>
-    <div><h4>Drain buffer (metres)</h4><div id="drainBuf" class="chart"></div></div>
-  </div>
-  <h3>Gaps between law and practice (from official records)</h3>
-  <ul id="lawGaps" class="gaps"></ul>
-</section>
-
-<!-- ACCOUNTABILITY -->
+<!-- LAW AND ACCOUNTABILITY -->
 <section class="panel" id="t-account" hidden>
-  <h3>Offices with a disaster duty</h3>
-  <p class="muted">Names show the current office holders. A name is not a finding of personal fault. Some dates come from news reports; check them against the government order.</p>
-  <div id="offices" class="tablewrap"></div>
-  <h3>Elected council: none since 10 Sep 2020</h3>
-  <div id="council" class="council"></div>
-  <h3>Assembly constituencies: mapped flood points</h3>
-  <p class="muted">The shade shows mapped flood points inside each constituency boundary. Some constituencies go outside GBA.</p>
-  <div class="maprow wide">
-    <div class="mapwrap small"><div id="acmap"></div></div>
-    <div id="acList" class="tablewrap aclist"></div>
+  <div class="tiles" id="tiles-law"></div>
+  <div class="grid2">
+    <div class="card"><h4>Lake buffer by lake size (m)</h4><div id="lakeBuf" class="chart"></div></div>
+    <div class="card"><h4>Drain buffer (m)</h4><div id="drainBuf" class="chart"></div></div>
   </div>
-  <h4>MLAs, Bengaluru district (Assembly list, 1 Sep 2026)</h4>
-  <p class="muted">MLAs are members of the GBA (GBA Act s.9). The list is for reference.</p>
-  <div id="mlaList" class="tablewrap"></div>
-  <h4>Lok Sabha MPs (2024)</h4>
-  <div id="mps" class="tablewrap"></div>
-  <h3>What official findings say</h3>
-  <div id="findings" class="tablewrap"></div>
-  <h3>Stated deadlines and what the record shows</h3>
-  <div id="promises" class="tablewrap"></div>
+  <div class="grid2">
+    <div class="card"><h4>Laws and orders by status</h4><div id="lawChart" class="chart"></div></div>
+    <div class="card"><h4>Stated deadlines: what the record shows</h4><div id="promChart" class="chart"></div></div>
+  </div>
+  <div class="card"><h3>Elected council: none since 10 Sep 2020</h3><div id="council" class="council"></div></div>
+  <details class="fold"><summary>Acts, rules, bye-laws and court orders</summary><div class="filters" id="lawFilters"></div><div id="laws" class="tablewrap"></div></details>
+  <details class="fold"><summary>Gaps between law and practice</summary><ul id="lawGaps" class="gaps"></ul></details>
+  <details class="fold"><summary>Offices with a disaster duty</summary><p class="cap">Names show current office holders. A name is not a finding of fault.</p><div id="offices" class="tablewrap"></div></details>
+  <details class="fold"><summary>What official findings say</summary><div id="findings" class="tablewrap"></div></details>
+  <details class="fold"><summary>Stated deadlines in detail</summary><div id="promises" class="tablewrap"></div></details>
+  <details class="fold"><summary>MLAs and MPs</summary><p class="cap">MLAs are members of the GBA (GBA Act s.9). For reference.</p><div id="mlaList" class="tablewrap"></div><div id="mps" class="tablewrap"></div></details>
 </section>
 
-<!-- PRIORITIES -->
-<section class="panel" id="t-prior" hidden>
-  <h3>NDMA urban flood checklist and the Bengaluru record</h3>
-  <div id="ndma" class="tablewrap"></div>
-  <h3>Priorities in official documents</h3>
-  <div id="priorities" class="tablewrap"></div>
-  <h3>Alignment, where a document states it</h3>
-  <div id="alignment" class="tablewrap"></div>
-</section>
-
-<!-- SOURCES AND METHOD -->
+<!-- SOURCES -->
 <section class="panel" id="t-sources" hidden>
-  <h3>Method</h3>
-  <ul id="method" class="gaps"></ul>
-  <h3>Corrections</h3>
-  <p class="muted">To send a correction, open an issue at <a href="https://github.com/Ashwask/gba-war-room/issues" target="_blank" rel="noopener">github.com/Ashwask/gba-war-room/issues</a>. Attach a document. We publish each correction here.</p>
-  <div id="corrections" class="tablewrap"></div>
-  <h3>Not found (NF)</h3>
-  <p class="muted">We searched for these items and did not find them in a public source. This is a gap in the public record. It is not proof that the item does not exist.</p>
-  <ul id="nf" class="gaps"></ul>
+  <details class="fold" open><summary>Method</summary><ul id="method" class="gaps"></ul></details>
+  <details class="fold"><summary>Corrections</summary><p class="cap">Send a correction: open an issue at <a href="https://github.com/Ashwask/gba-war-room/issues" target="_blank" rel="noopener">github.com/Ashwask/gba-war-room/issues</a> with a document.</p><div id="corrections" class="tablewrap"></div></details>
+  <details class="fold"><summary>Not found (NF)</summary><p class="cap">A gap in the public record. Not proof of absence.</p><ul id="nf" class="gaps"></ul></details>
   <h3>Each figure and its source</h3>
-  <p class="muted">P means a primary record (law, gazette, court, CAG, government or multilateral document). N means a news report.</p>
+  <p class="cap">P: primary record. N: news report.</p>
   <div id="cites"></div>
-  <h3>All sources</h3>
-  <div id="srcList" class="tablewrap"></div>
-  <h3>Map layers</h3>
-  <div id="layerSrc" class="tablewrap"></div>
+  <details class="fold"><summary>All sources</summary><div id="srcList" class="tablewrap"></div></details>
+  <details class="fold"><summary>Map layers</summary><div id="layerSrc" class="tablewrap"></div></details>
 </section>
 </main>
 
 <footer>
-  <p>This is a public record only. Each figure has a source on the Sources tab. NF means not found. Map data: bharatlas (Urban Morph), OpenCity, Janaagraha and OpenStreetMap contributors. Basemap: OpenFreeMap, OpenMapTiles, OpenStreetMap. Live alerts: NDMA SACHET. Air quality: CPCB. Fonts load from Google Fonts, which receives your IP address.</p>
+  <p>A public record only. Each figure has a source on the Sources tab. Map data: bharatlas (Urban Morph), OpenCity, Janaagraha, OpenStreetMap contributors. Basemap: OpenFreeMap. Alerts: NDMA SACHET. Air quality: CPCB. Fonts load from Google Fonts, which receives your IP address.</p>
 </footer>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>

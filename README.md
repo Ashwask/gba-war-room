@@ -1,67 +1,125 @@
 # GBA Disaster War Room
 
-An open war room on disaster risk in the Greater Bengaluru Authority (GBA) area: five city corporations, 369 wards. It records what has happened, who is answerable, where the money goes, what the law requires, and how far the record is from what the law requires.
+Live site: https://ashwask.github.io/gba-war-room/
 
-Transparency record only. It makes no demands and has no calls to action.
+This site is a public record of disaster risk in the Greater Bengaluru Authority (GBA) area. The area has 5 city corporations and 369 wards (2025 notice). The site shows what happened, who holds each duty, where the money goes, and what the law requires. Every figure has a source.
 
-## End goal it tracks
+The site is a record only. It makes no demands and has no calls to action.
+
+## End goal
 
 > Every disaster duty in law has a named owner, a working instrument and a public number.
 
-The Watch tab tracks 40 written duties, each with its duty holder, the date of the latest public record and a status set by a published rule. Each has a current value, a target taken from a law, guideline, court order or the government's own commitment, and the place where the next change will show up.
+The Watch tab tracks 40 written duties. Each duty has a target from a law, guideline, court order or government commitment. Each duty also shows its holder (Union, State, GBA or corporation), the latest public record and the date of that record.
 
-## Tabs
+On 18 Dec 2026 the status was:
 
-| Tab | What it shows |
+| Status | Duties |
 |---|---|
-| Watch | End goal, hazard coverage matrix (10 hazards), watch list of 40 duties with status rule, duty holder and date |
-| Hero map | Ward map at the top of every page (flood-prone and flood-vulnerable points, lakes, drains, fire stations); click a ward |
-| Corporations | Five corporations table and charts |
-| Bengaluru record | Deaths by event 2022 to 2026, rain records, flood spots, drain encroachments, lakes, conflicting figures |
-| People and capacity | Who is exposed (census, slums, elderly, disability), response capacity (EOC, IRS, fire, ambulances, alerts), water and disease |
-| Heat and storms | Heat peaks, land surface temperature, three state heat plans compared; lightning deaths and strikes, tree falls |
-| Structure | National to ward chain, documented flood duties, plans that should exist, climate governance (climate plan, cell, links between plans) |
-| Money and works | State disaster fund, where the public record of money ends, what the money buys (works tracker, concrete vs nature-based split), audit findings, relief norms |
-| Law | Acts, rules, bye-laws, court and Lokayukta orders; buffer changes; documented gaps |
-| Accountability | Offices and holders, council absence since 2020, MLAs by constituency, findings, deadlines |
-| Priorities | NDMA 2010 checklist, stated priorities, alignment |
-| Sources and method | Method, status rule, corrections log and channel, NF list, every figure with its source, map layer licences |
+| At target | 5 |
+| Behind | 7 |
+| Far from target | 14 |
+| Not in public record | 14 |
 
-## Rules
+### Status rule
 
-- Only sourced figures. Every figure carries a source id in `data/data.js`; sources show only on the Sources tab.
-- NF = not found in a verifiable source. It is a gap in the public record, not proof of absence.
-- Conflicting official figures are shown side by side.
-- No em or en dashes. `python3 check.py` fails on them and on any missing source id.
+- **At target:** the record meets the written target.
+- **Behind:** the record is at least half way, or the target is advisory.
+- **Far from target:** the record is under half way, and an official or primary record shows this.
+- **Not in public record:** we found no verifiable public source. This can mean unpublished. It is not proof of absence.
 
-## Live strip
+## What the site shows
 
-`tools/fetch_feeds.py` fetches two keyless official feeds at build time into `data/live.json`: NDMA SACHET public alerts for Karnataka and CPCB hourly air quality. Neither allows browser cross-origin reads, so the `pages` workflow rebuilds the site every 6 hours. The strip says when it was fetched; it is not real time.
+The page opens with the headline, six key numbers and the ward map. Seven tabs follow. Each tab leads with stat tiles and charts. Tables and long notes are in dropdowns.
 
-## Writing standard
+| Tab | Content |
+|---|---|
+| Overview | End goal; gap to target for 11 numeric duties; 40 duties by holder and status; hazard coverage grid for 10 hazards; the 40 duties by category (dropdown) |
+| Hazards | Flood and rain, heat, storms, water and disease, other emergencies. Each has tiles, charts and fact dropdowns |
+| Places and people | Who is exposed; five corporations; assembly constituency map and chart |
+| Response system | Operations centre, response tiles; plans that must exist; NDMA checklist; plan links; the chain, duties, capacity, climate governance and priorities (dropdowns) |
+| Money and works | Disaster fund; where the public record of money ends; concrete, nature-based and institution split; works list; announcements; audit findings; relief norms |
+| Law and accountability | Buffer changes; laws by status; deadlines by status; council timeline; laws, gaps, office holders, findings, MLAs and MPs (dropdowns) |
+| Sources | Method, corrections, not-found list, each figure and its source, all sources, map layers |
 
-Page text follows ASD-STE100 (Simplified Technical English) writing rules. `check.py` measures four rules (sentence length up to 25 words, active voice, unapproved words, noun clusters) on every sentence of six or more words and fails below 70%. It does not check the full STE dictionary.
+The live strip under the map shows the latest NDMA public alerts that name Bengaluru and CPCB air quality. The site fetches them at build time. They are not real time.
+
+## Rules for content
+
+- Use only figures with a source. Each figure has a source id in `data/data.js`. Sources show only on the Sources tab.
+- Mark each source P (primary record) or N (news report).
+- Write NF (not found) for gaps. NF is a gap in the public record, not proof of absence.
+- Show both figures when official figures do not agree.
+- Name officials as office holders only. A name is not a finding of fault.
+- Do not use em or en dashes.
+- Write page text to ASD-STE100 (Simplified Technical English) rules. See "Checks" below.
+
+## Corrections
+
+Open an issue at https://github.com/Ashwask/gba-war-room/issues and attach a document. Each correction goes into the log on the Sources tab (`corrections` in `data/data.js`).
 
 ## How it works
 
-Static site, no build step. `index.html` + `app.js` render `data/data.js` and `geo/*.geojson`. Charts are plain SVG; maps use MapLibre GL 4.7.1 with the OpenFreeMap dark basemap (no API key).
+The site is static. There is no build step for the page.
 
-To update: edit `data/data.js`, run `python3 check.py`, open a pull request. After changing map layers, run `python3 -I tools/build_geo.py` (needs shapely) to clip points to GBA, re-join them to wards and rewrite `geo/meta.json`. `tools/check_links.py` runs weekly in CI. Research notes behind every figure are in `research/`.
+| Path | Purpose |
+|---|---|
+| `index.html`, `app.js`, `style.css` | Page, rendering, charts (plain SVG), maps (MapLibre GL 4.7.1, OpenFreeMap dark basemap, no API key) |
+| `data/data.js` | All content and the source list (`SRC`) |
+| `data/live.json` | Feed snapshot written by `tools/fetch_feeds.py` |
+| `geo/*.geojson`, `geo/meta.json` | Map layers and point counts written by `tools/build_geo.py` |
+| `tools/build_geo.py` | Makes wards valid, rebuilds corporation outlines from wards, removes points outside GBA, joins points to wards by location (needs shapely) |
+| `tools/fetch_feeds.py` | Fetches NDMA SACHET alerts (Karnataka) and CPCB air quality into `data/live.json` (standard library only) |
+| `tools/check_links.py` | Checks every source URL |
+| `check.py` | Pre-publish checks (see below) |
+| `research/01` to `research/12` | Research notes behind every figure |
+| `research/reviews/` | Four adversarial reviews (facts, expert gaps, framing, technical) and their findings |
+
+### Workflows
+
+| Workflow | When | What it does |
+|---|---|---|
+| `check` | Each push and pull request | Runs `check.py` |
+| `pages` | Push to `main`, every 6 hours, manual | Fetches feeds, runs `check.py`, deploys to GitHub Pages |
+| `links` | Mondays 09:00 IST | Runs `tools/check_links.py`; fails on 404, 410 or DNS errors |
+
+### Checks
+
+`python3 check.py` (needs node) fails if:
+
+- a text file has an em or en dash
+- a source id in `data/data.js` or `app.js` is not in `SRC`
+- `app.js` or `data/data.js` does not parse
+- `geo/meta.json` is missing or its counts do not add up
+- less than 70% of sentences pass the Simplified Technical English check
+
+The STE check tests four writing rules on each sentence of six or more words: 25 words or fewer, active voice, no unapproved words, no noun clusters. It does not check the full STE dictionary. Run `python3 check.py -v` to list the sentences that fail.
+
+## How to update
+
+1. Make a branch.
+2. Edit `data/data.js`. Give each new figure a source id in `SRC`.
+3. If you change map layers, run `python3 -I tools/build_geo.py`.
+4. Run `python3 check.py`.
+5. Open a pull request. Merge when the `check` workflow passes.
 
 ## Map layers and licences
 
 | File | Source | Licence |
 |---|---|---|
-| gba_wards, gba_corporations, gba_zones, gba_boundary | GBA delimitation 2025 via OpenCity, through bharatlas (Urban Morph) | CC0 label on bharatlas; upstream is the authority |
-| assembly_ac | Local Government Directory via bharatlas | CC0 |
-| lakes, drains_osm | OpenStreetMap contributors | ODbL. Drains are a proxy, not the official raja kaluve map |
-| flood_prone_points, flood_vulnerable_points, fire_stations, lakes_bbmp_points | BBMP lists on OpenCity, via Janaagraha ward-info-dashboard | Mirror states no licence; upstream licence not verified |
+| `gba_wards`, `gba_corporations`, `gba_boundary` | GBA ward delimitation 2025 via OpenCity, through bharatlas (Urban Morph) | CC0 label on bharatlas; the upstream body is the authority |
+| `assembly_ac` | Local Government Directory via bharatlas | CC0 |
+| `lakes`, `drains_osm` | OpenStreetMap contributors | ODbL. Drains are a stand-in, not the official raja kaluve map |
+| `flood_prone_points`, `flood_vulnerable_points`, `fire_stations`, `lakes_bbmp_points` | BBMP lists on OpenCity, via the Janaagraha ward-info-dashboard | The copy states no licence; upstream licence not checked |
+
+Points outside GBA are removed. The source had 21 fire stations (18 inside GBA) and 207 lake points (183 inside GBA).
+
+Code: MIT (see `LICENSE`).
 
 ## Open items
 
-- Headline approved 18 Dec 2026.
-- After merge, switch GitHub Pages to deploy from the `pages` workflow (Settings, Pages, Source: GitHub Actions).
-- Licence of the BBMP point layers (OpenCity) not verified.
-- Several news-sourced figures (Deccan Herald, Business Standard pages blocked automated fetching) need a browser check; see `research/`.
-- ECI result pages were down; MP list is news-sourced.
-
+- The CPCB air quality feed does not answer GitHub's servers. The live strip keeps the last good reading and says so.
+- Licence of the BBMP point layers (OpenCity) is not checked.
+- Some news figures come from search snippets, because Deccan Herald and other sites blocked automated reading. Check them in a browser. The research notes mark each one.
+- The election commission results site was down, so the MP list comes from news.
+- Not yet researched: earthquake preparedness. Not found: industrial hazard units and the district off-site plan, lists of hospitals and schools in flood zones, any damage and needs assessment, GBA control room numbers.
