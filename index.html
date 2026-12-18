@@ -54,15 +54,17 @@
 <!-- OVERVIEW -->
 <section class="panel" id="t-overview">
   <div class="goalbar"><span class="eyebrow">End goal</span> <b id="goal"></b></div>
+  <div class="stages" id="stages"></div>
+  <p class="cap" id="stageNote"></p>
   <div class="riskframe" id="riskFrame"></div>
   <div class="card"><h3>Disasters and health</h3><div class="tiles" id="healthTiles"></div><details class="fold inner"><summary>How each hazard reaches health</summary><div id="health" class="tablewrap"></div></details><p class="cap" id="healthNote"></p></div>
   <div class="card"><h3>Deaths and events by hazard, 2022 to 2026</h3><p class="cap">News reports of each event. Heat, disease and chemical deaths are not in any public series.</p><div id="riskDeaths" class="chart"></div></div>
   <div class="grid2">
     <div class="card"><h3>Gap to target, whole system</h3><p class="cap">Each bar is one duty or measure. The line is the target. We compute the hazard rows from the coverage grid.</p><div id="progress" class="chart"></div></div>
-    <div class="card"><h3>40 duties by holder and status</h3><p class="cap" id="watchScore"></p><div id="watchBars" class="chart"></div></div>
+    <div class="card"><h3 id="dutyTitle">Duties by holder and status</h3><p class="cap" id="watchScore"></p><div id="watchBars" class="chart"></div></div>
   </div>
   <div class="card"><h3>Hazard coverage</h3><p class="cap">Hover or focus a cell for detail. Green: exists. Amber: partial. Red: missing (primary record). Grey: not in public record.</p><div id="hazGrid" class="tablewrap"></div></div>
-  <details class="fold"><summary>The 40 duties, by category</summary><p class="cap" id="statusRule"></p><div id="watchFolds"></div></details>
+  <details class="fold"><summary id="foldTitle">The duties, by stage</summary><p class="cap" id="statusRule"></p><div id="watchFolds"></div></details>
   <details class="fold"><summary>In place (duties at target)</summary><ul id="inPlace" class="gaps"></ul></details>
 </section>
 
@@ -207,7 +209,7 @@
 </main>
 
 <footer>
-  <p>A public record only. Each figure has a source on the Sources tab. Map data: bharatlas (Urban Morph), OpenCity, Janaagraha, OpenStreetMap contributors. Basemap: OpenFreeMap. Alerts: NDMA SACHET. Air quality: CPCB. Fonts load from Google Fonts, which receives your IP address.</p>
+  <p>A public record only. Each figure has a source on the Sources tab. Map data: bharatlas (Urban Morph), OpenCity, Janaagraha, OpenStreetMap contributors. Basemap: OpenFreeMap. Alerts: NDMA SACHET. Air quality: CPCB and <a href="https://oaq.notf.in/" target="_blank" rel="noopener">OAQ (oaq.notf.in)</a>, CC BY-NC-SA 4.0. Fonts load from Google Fonts, which receives your IP address.</p>
 </footer>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>

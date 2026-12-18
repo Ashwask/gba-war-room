@@ -217,6 +217,15 @@ function subnav() {
 const holderGroup = (h) => /^High Court/.test(h) ? "Courts" : /^Union/.test(h) ? "Union" : /^State/.test(h) ? "State" : /^Corporations/.test(h) ? "Corporations" : "GBA";
 function rOverview() {
   $("#goal").textContent = D.goal;
+  $("#dutyTitle").textContent = `${D.watch.length} duties by holder and status`;
+  $("#foldTitle").textContent = `The ${D.watch.length} duties, by stage`;
+  $("#stages").innerHTML = D.stages.map((g, i) => {
+    const ws = D.watch.filter((w) => w.stage === i + 1);
+    const seg = ["critical", "warning", "nf", "good"].map((st) => { const n = ws.filter((w) => w.st === st).length; return n ? `<i style="flex:${n};background:${TONE[st]}" title="${n} ${ST[st]}"></i>` : ""; }).join("");
+    return `<div class="cyc"><div class="rule"></div><p class="sn">${esc(g.n)}</p><h3>${esc(g.k)}</h3><p class="sd">${esc(g.d)}</p><p class="st">${esc(g.tools)}</p><div class="sv"><span class="v">${esc(g.stat)}</span><span class="k">${esc(g.statk)}</span></div><div class="sbar" role="img" aria-label="${ws.length} duties: ${["critical", "warning", "nf", "good"].map((st) => ws.filter((w) => w.st === st).length + " " + ST[st].toLowerCase()).join(", ")}">${seg}</div><p class="sc">${ws.length} ${ws.length === 1 ? "duty" : "duties"}: ${ws.filter((w) => w.st === "good").length} at target</p></div>`;
+  }).join("");
+  const sc = D.stages.map((g, i) => D.watch.filter((w) => w.stage === i + 1).length);
+  $("#stageNote").textContent = `Of ${D.watch.length} written duties, ${sc[0]} are about averting and warning. Only ${sc[1]} cover recording losses, ${sc[2]} cover paying relief and ${sc[3]} cover recovery. The law looks forward; the record of what happens after a disaster is thin.`;
   $("#healthTiles").innerHTML = D.healthTiles.map((t) => `<div class="tile"><div class="v">${esc(t.v)}</div><div class="k">${esc(t.k)}</div></div>`).join("");
   table($("#health"), ["Hazard", "Health pathway", "Record"], D.health.map((h) => [h.h, h.p, h.v]));
   $("#healthNote").textContent = D.healthNote;
@@ -232,11 +241,11 @@ function rOverview() {
   $("#hazGrid").innerHTML = `<table class="grid"><thead><tr><th scope="col">Hazard</th>${D.hazCols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.hazards.map((r) => `<tr><th scope="row">${esc(r.h)}</th>${r.c.map((c, i) => `<td class="hc hc-${c[0]}" data-tip="${esc(r.h + ", " + D.hazCols[i] + ": " + c[1])}">${hz[c[0]]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   bindTips($("#hazGrid"));
   $("#statusRule").textContent = D.statusRule;
-  const cats = [...new Set(D.watch.map((w) => w.L))];
-  $("#watchFolds").innerHTML = cats.map((c) => {
-    const ws = D.watch.filter((w) => w.L === c);
+  $("#watchFolds").innerHTML = D.stages.map((g, gi) => {
+    const c = g.n + " " + g.k;
+    const ws = D.watch.filter((w) => w.stage === gi + 1);
     const sum = ["critical", "warning", "nf", "good"].map((st) => ws.filter((w) => w.st === st).length ? `<span class="badge b-${st}">${ws.filter((w) => w.st === st).length} ${ST[st].toLowerCase()}</span>` : "").join(" ");
-    return `<details class="fold inner"><summary>${esc(c)} <span class="muted">(${ws.length})</span> ${sum}</summary><div class="watch">${ws.map((w) => `<div class="w"><div class="L"><span>${esc(w.holder)}</span><span class="badge b-${w.st}">${ST[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Record (${esc(w.asof)})</small><span>${esc(w.now)}</span></div><div><small>Target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Basis: ${esc(w.basis)}. Next: ${esc(w.next)}.</div></div>`).join("")}</div></details>`;
+    return `<details class="fold inner"><summary>${esc(c)} <span class="muted">(${ws.length})</span> ${sum}</summary><div class="watch">${ws.map((w) => `<div class="w"><div class="L"><span>${esc(w.L)} · ${esc(w.holder)}</span><span class="badge b-${w.st}">${ST[w.st]}</span></div><div class="what">${esc(w.w)}</div><div class="pair"><div><small>Record (${esc(w.asof)})</small><span>${esc(w.now)}</span></div><div><small>Target</small><span>${esc(w.tgt)}</span></div></div><div class="basis">Basis: ${esc(w.basis)}. Next: ${esc(w.next)}.</div></div>`).join("")}</div></details>`;
   }).join("");
   $("#inPlace").innerHTML = D.watch.filter((w) => w.st === "good").map((w) => `<li><b>${esc(w.w)}.</b> ${esc(w.now)}</li>`).join("");
 }
@@ -248,6 +257,7 @@ function rOverview() {
 })();
 D.health.forEach((h) => cite("Overview: health", h.h + ": " + h.p, h.v, h.s));
 D.healthTiles.forEach((t) => t.s.length && cite("Overview: health", t.k, t.v, t.s));
+D.stages.forEach((g) => g.s.length && cite("Overview: disaster cycle", g.n + " " + g.k + ": " + g.statk, g.stat, g.s));
 D.progress.forEach((r) => cite("Overview: gap to target", r.k, r.lbl, r.s.length ? r.s : ["gba_act"]));
 D.floodProgress.forEach((r) => cite("Hazards: flood works", r.k, r.lbl, r.s));
 D.riskFrame.forEach((f) => f.items.forEach((i) => i.s.length && cite("Overview: risk frame", f.k + ": " + i.k, i.v, i.s)));
@@ -493,10 +503,20 @@ function rLive() {
       wrap.querySelector(".livehead").textContent = `City median. ${c[2]}.`;
       wrap.querySelector(".cap").textContent = `Highest: ${top.station.replace(/, Bengaluru.*$/, "")}, AQI ${top.aqi} (${aqiCat(top.aqi)[1]}, mainly ${top.param}). Reading of ${top.time.replace(/:00$/, "")} IST.`;
     }
+    const oq = document.createElement("div"); oq.className = "oaq";
+    const rows = (L.oaq || []).filter((r) => r.pm25 != null);
+    const h = document.createElement("p"); h.className = "livehead";
+    if (rows.length) { h.textContent = "Hyperlocal sensors (OAQ): " + rows.map((r) => `${r.provider} PM2.5 ${r.pm25} \u00b5g/m\u00b3${r.nodes ? " from " + r.nodes + " sensors" : ""}`).join("; ") + "."; }
+    else { h.textContent = "Hyperlocal sensors: see the OAQ map for street-level readings across Bengaluru."; }
+    const lk = document.createElement("a"); lk.href = "https://oaq.notf.in/"; lk.target = "_blank"; lk.rel = "noopener"; lk.textContent = "Open oaq.notf.in";
+    const lic = document.createElement("p"); lic.className = "cap"; lic.textContent = "OAQ is an open platform for hyperlocal air quality data (NOTF, Rainmatter Foundation). Data licence: CC BY-NC-SA 4.0.";
+    oq.append(h, lk, lic); wrap.appendChild(oq);
     box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} at build time. The site rebuilds every 6 hours. Alert summaries come from keywords, not a full translation; open "Original text" to read the alert.` + ((L.errors || []).length ? " One feed failed at the last build; older data is shown." : "");
+    if ((L.errors || []).every((e) => /^oaq: no API key/.test(e))) box.querySelector(".livefoot").textContent = box.querySelector(".livefoot").textContent.replace(" One feed failed at the last build; older data is shown.", "");
   }).catch(() => {});
 }
 cite("Live strip", "AQI categories and health statements", "CPCB National AQI", ["cpcb_cat"]);
+cite("Live strip", "Hyperlocal air quality sensors, Bengaluru", "link, and data at build time with an API key", ["oaq"]);
 cite("Live strip", "Public alerts for Karnataka", "fetched at build time", ["sachet_ka"]);
 cite("Live strip", "Hourly air quality, Bengaluru stations", "fetched at build time", ["cpcb_aqi"]);
 

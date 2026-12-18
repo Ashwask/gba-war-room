@@ -5,7 +5,7 @@ Feeds (keyless, no CORS, so they cannot be read from the browser):
 Feed text is untrusted: only plain text is kept, and the page renders it with textContent.
 A failed feed keeps the previous snapshot and records the error.
 """
-import json, re, pathlib, datetime, urllib.request, html
+import json, re, os, pathlib, datetime, urllib.request, urllib.parse, html
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
@@ -76,13 +76,48 @@ def cpcb():
             out.append({"station": clean(st.get("id", ""), 120), "aqi": int(aqi.get("Value")), "param": clean(aqi.get("Predominant_Parameter", ""), 20), "time": clean(st.get("lastupdate", ""), 30)})
     return sorted(out, key=lambda r: -r["aqi"])
 
+# OAQ (oaq.notf.in) Open Environmental Intelligence API v1. Needs an API key (env OAQ_API_KEY, a CI secret).
+# Documented flow: broker handshake -> 24 h signed URL prefix -> GET files under https://oaq.notf.in/v1/.
+# Data licence: CC BY-NC-SA 4.0 (attribution: OAQ, oaq.notf.in, and each provider).
+OAQ_BROKER = "https://us-central1-oaqdms.cloudfunctions.net/brokerData"
+OAQ_BASE = "https://oaq.notf.in/v1/"
+def oaq():
+    key = os.environ.get("OAQ_API_KEY")
+    if not key:
+        raise RuntimeError("no OAQ_API_KEY")
+    sess = json.loads(get(OAQ_BROKER + "?" + urllib.parse.urlencode({"action": "api_session", "token": key, "domain": "https://oaq.notf.in"})))
+    sig = sess.get("signature") or sess.get("data", {}).get("signature")
+    if isinstance(sig, dict):
+        sig = urllib.parse.urlencode(sig)
+    def fetch(path):
+        return json.loads(get(OAQ_BASE + path + ("&" if "?" in path else "?") + sig.lstrip("?")))
+    provs = fetch("meta/providers.json")
+    plist = provs if isinstance(provs, list) else provs.get("providers", [])
+    out = []
+    for pv in plist:
+        pid = pv.get("id") if isinstance(pv, dict) else pv
+        label = (pv.get("label") or pv.get("name") or pid) if isinstance(pv, dict) else pid
+        try:
+            summ = fetch(f"provider={pid}/live/global/summary.json")
+        except Exception:
+            continue
+        rows = summ if isinstance(summ, list) else summ.get("cities", summ.get("data", []))
+        for r in rows if isinstance(rows, list) else []:
+            city = str(r.get("city") or r.get("name") or "")
+            if not re.search(r"bengaluru|bangalore", city, re.I):
+                continue
+            pm = r.get("pm25") or r.get("avg_pm25") or r.get("pm25_avg")
+            nodes = r.get("active_nodes") or r.get("nodes") or r.get("count")
+            out.append({"provider": clean(str(label), 60), "pm25": round(float(pm), 1) if pm is not None else None, "nodes": int(nodes) if nodes is not None else None})
+    return out
+
 prev = json.loads(OUT.read_text()) if OUT.exists() else {}
 live = {"fetched": datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC"), "errors": []}
-for key, fn, src in (("alerts", sachet, SACHET), ("aqi", cpcb, CPCB)):
+for key, fn, src in (("alerts", sachet, SACHET), ("aqi", cpcb, CPCB), ("oaq", oaq, "https://oaq.notf.in")):
     try:
         live[key] = fn(); live[key + "_src"] = src
     except Exception as e:
         live[key] = prev.get(key, []); live[key + "_src"] = src
-        live["errors"].append(f"{key}: {type(e).__name__}")
+        live["errors"].append(f"{key}: {type(e).__name__}" if key != "oaq" or os.environ.get("OAQ_API_KEY") else "oaq: no API key set")
 OUT.write_text(json.dumps(live, ensure_ascii=False, indent=1))
 print(live["fetched"], len(live["alerts"]), "alerts,", sum(a["bengaluru"] for a in live["alerts"]), "Bengaluru;", len(live["aqi"]), "AQI stations; errors:", live["errors"])

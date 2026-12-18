@@ -1,6 +1,8 @@
 {
- "fetched": "18 Dec 2026 13:57 UTC",
- "errors": [],
+ "fetched": "18 Dec 2026 14:00 UTC",
+ "errors": [
+  "oaq: no API key set"
+ ],
  "alerts": [
   {
    "text": "Very High Forest Fire Risk is likely to occur over forest area near you, in next 7 days.Source : FSI",
@@ -193,5 +195,7 @@
    "time": "18-12-2026 19:00:00"
   }
  ],
- "aqi_src": "https://airquality.cpcb.gov.in/caaqms/rss_feed"
+ "aqi_src": "https://airquality.cpcb.gov.in/caaqms/rss_feed",
+ "oaq": [],
+ "oaq_src": "https://oaq.notf.in"
 }

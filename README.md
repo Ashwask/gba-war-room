@@ -10,7 +10,7 @@ The site is a record only. It makes no demands and has no calls to action.
 
 > Every disaster duty in law has a named owner, a working instrument and a public number.
 
-The Watch tab tracks 40 written duties. Each duty has a target from a law, guideline, court order or government commitment. Each duty also shows its holder (Union, State, GBA or corporation), the latest public record and the date of that record.
+The Overview tracks 42 written duties, grouped into the four stages of the disaster cycle. Each duty has a target from a law, guideline, court order or government commitment. Each duty also shows its holder (Union, State, GBA or corporation), the latest public record and the date of that record.
 
 On 18 Dec 2026 the status was:
 
@@ -34,7 +34,7 @@ The page opens with the headline, six key numbers across all hazards, and the wa
 
 | Tab | Content |
 |---|---|
-| Overview | End goal; risk frame (hazard, exposure, vulnerability, capacity); deaths and events by hazard; whole-system gap to target; 40 duties by holder and status; hazard coverage grid for 10 hazards; the 40 duties by category (dropdown) |
+| Overview | End goal; disaster cycle in four stages (avert and warn, record and assess, pay and relieve, recover and relocate) with each stage's duties and status; risk frame (hazard, exposure, vulnerability, capacity); deaths and events by hazard; whole-system gap to target; 40 duties by holder and status; hazard coverage grid for 10 hazards; the 40 duties by category (dropdown) |
 | Hazards | All hazards first (deaths by hazard; plan, warning and death-count coverage), then flood and rain, heat, storms, water and disease, other emergencies. Each has tiles, charts and fact dropdowns |
 | Places and people | Who is exposed; five corporations; assembly constituency map and chart |
 | Response system | Operations centre, response tiles; plans that must exist; NDMA checklist; plan links; the chain, duties, capacity, climate governance and priorities (dropdowns) |
@@ -69,7 +69,7 @@ The site is static. There is no build step for the page.
 | `data/live.json` | Feed snapshot written by `tools/fetch_feeds.py` |
 | `geo/*.geojson`, `geo/meta.json` | Map layers and point counts written by `tools/build_geo.py` |
 | `tools/build_geo.py` | Makes wards valid, rebuilds corporation outlines from wards, removes points outside GBA, joins points to wards by location, computes ward area, 2011 density and distance to the nearest listed fire station (needs shapely) |
-| `tools/fetch_feeds.py` | Fetches NDMA SACHET alerts (Karnataka) and CPCB air quality into `data/live.json` (standard library only) |
+| `tools/fetch_feeds.py` | Fetches NDMA SACHET alerts (Karnataka, with an English keyword summary), CPCB air quality and, when the `OAQ_API_KEY` secret is set, OAQ hyperlocal sensor summaries for Bengaluru (oaq.notf.in, CC BY-NC-SA 4.0) into `data/live.json` (standard library only) |
 | `tools/check_links.py` | Checks every source URL |
 | `check.py` | Pre-publish checks (see below) |
 | `research/01` to `research/12` | Research notes behind every figure |
@@ -118,6 +118,7 @@ Code: MIT (see `LICENSE`).
 
 ## Open items
 
+- OAQ data needs an API key from oaq.notf.in. Add it as the repository secret `OAQ_API_KEY`. Until then the air card links to OAQ.
 - The CPCB air quality feed does not answer GitHub's servers. The live strip keeps the last good reading and says so.
 - Licence of the BBMP point layers (OpenCity) is not checked.
 - Some news figures come from search snippets, because Deccan Herald and other sites blocked automated reading. Check them in a browser. The research notes mark each one.
