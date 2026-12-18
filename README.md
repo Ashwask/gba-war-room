@@ -59,7 +59,7 @@ To update: edit `data/data.js`, run `python3 check.py`, open a pull request. Aft
 
 ## Open items
 
-- Headline is a draft pending approval.
+- Headline approved 18 Dec 2026.
 - After merge, switch GitHub Pages to deploy from the `pages` workflow (Settings, Pages, Source: GitHub Actions).
 - Licence of the BBMP point layers (OpenCity) not verified.
 - Several news-sourced figures (Deccan Herald, Business Standard pages blocked automated fetching) need a browser check; see `research/`.
