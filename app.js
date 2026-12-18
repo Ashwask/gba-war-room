@@ -150,6 +150,8 @@ const badge = (tone, text) => ({ h: `<span class="badge b-${tone}">${esc(text)}<
 /* ---------- Header ---------- */
 $("#asof").textContent = D.asOf;
 $("#headline").textContent = D.headline;
+cite("Headline", "Heaviest April day of rain on record, 29 Apr 2026", "111.5 mm (IMD)", ["tnm_apr26"]);
+cite("Headline", "Desilt drains before 31 March every year", "NDMA Urban Flooding Guidelines 2010", ["ndma_uf"]);
 $("#draft").hidden = !D.headlineDraft;
 $("#status").innerHTML = D.status.map((s) => { cite("Status strip", s.k, s.v + " (" + s.d + ")", s.s); return `<div class="chip tone-${s.tone}"><span class="k">${esc(s.k)}</span><b>${esc(s.v)}</b><span>${esc(s.d)}</span></div>`; }).join("");
 $("#kpis").innerHTML = D.kpis.map((k) => { cite("Headline numbers", k.k, k.v, k.s); return `<div class="kpi"><div class="v">${esc(k.v)}</div><div class="k">${esc(k.k)}</div><div class="n">${esc(k.n)}</div></div>`; }).join("");

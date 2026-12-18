@@ -3,7 +3,7 @@
 // Gaps are written as NF (not found). Edit this file, then run `python3 check.py`.
 window.WR = {
 asOf: "18 Dec 2026",
-headline: "No elected council since September 2020. No corporation disaster plan found under the GBA Act. Half the drain flood sensors were not working at the last audit (December 2023).",
+headline: "On 29 April 2026 Bengaluru had its heaviest April day of rain on record. The rule to clear its drains by 31 March dates from 2010.",
 headlineDraft: false,
 
 // ---------- Sources ----------
@@ -660,6 +660,7 @@ method: [
 ],
 corrections: [
   {d:"18 Dec 2026", w:"Headline replaced with three countable facts (approved)", y:"The earlier draft overreached what the record shows"},
+  {d:"18 Dec 2026", w:"Headline changed to the April 2026 rain record and the 2010 desilting rule", y:"Owner chose a new headline; both facts have sources (IMD via TNM; NDMA 2010)"},
   {d:"18 Dec 2026", w:"World Bank: shown as USD 426 m approved, signing and disbursement not public", y:"The registry figure of 0 is a stale record, not evidence that nothing was committed"},
   {d:"18 Dec 2026", w:"Supreme Court timeline: 14 Dec hearing described correctly; 16 Dec outcome marked NF; 31 Dec described as an oral request", y:"The earlier row misdated the hearing"},
   {d:"18 Dec 2026", w:"S T Somashekhar listed as Unattached", y:"The Assembly list shows him Unattached"},
