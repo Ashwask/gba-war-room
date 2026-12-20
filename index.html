@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GBA Disaster War Room</title>
-<meta name="description" content="A public record of disaster risk in the Greater Bengaluru Authority area. It shows what happened, who holds each duty, where the money goes, and what the law requires. Every figure has a source.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:">
+<title>GBA Disaster War Room: an independent public record</title>
+<meta name="description" content="An independent public record of disaster risk in the Greater Bengaluru Authority area. It shows what happened, who holds each duty, where the money goes, and what the law requires. Every figure has a source.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -13,14 +13,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23d03b3b%22/%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#tabs">Skip to sections</a>
 <header class="top">
   <div class="brand">
     <span class="dot" aria-hidden="true"></span>
-    <p class="site">GBA Disaster War Room <span class="sub">Greater Bengaluru Authority. 5 corporations. 369 wards. Checked <span id="asof"></span>.</span></p>
+    <p class="site">GBA Disaster War Room <span class="sub">Independent public record. Not a government site. GBA does not run or endorse it. It does not issue warnings. Greater Bengaluru Authority area: 5 corporations, 369 wards. Checked <span id="asof"></span>.</span></p>
   </div>
   <p class="draft" id="draft" hidden>Draft headline. It needs approval.</p>
   <h1 id="headline" class="headline"></h1>
-  <details class="calc"><summary>How we got 16</summary><p id="headlineCalc"></p></details>
+  <details class="calc"><summary>How we got these numbers</summary><p id="headlineCalc"></p></details>
   <div id="kpis" class="kpis"></div>
 </header>
 
@@ -29,8 +30,9 @@
     <div id="map" role="region" aria-label="Map of the Greater Bengaluru Authority area"></div>
     <div class="layerbox" id="layerbox"></div>
     <aside class="side" id="side">
-      <p class="eyebrow">Click a ward</p>
-      <p class="muted">See its flood points, lakes, fire stations and office holders.</p>
+      <label class="eyebrow" for="wardPick">Click a ward or choose one</label>
+      <select id="wardPick" class="wardpick" disabled><option>Loading wards</option></select>
+      <div id="wardInfo"><p class="muted">See its flood points, lakes, fire stations and office holders.</p></div>
     </aside>
     <p class="mapcap"><span id="mapCap">Shade: mapped flood points per ward (BBMP lists, about one third of the 209 official spots). Zero points does not mean no flooding.</span> <span id="mapNote" role="status"></span></p>
   </div>
@@ -63,7 +65,7 @@
     <div class="card"><h3>Gap to target, whole system</h3><p class="cap">Each bar is one duty or measure. The line is the target. We compute the hazard rows from the coverage grid.</p><div id="progress" class="chart"></div></div>
     <div class="card"><h3 id="dutyTitle">Duties by holder and status</h3><p class="cap" id="watchScore"></p><div id="watchBars" class="chart"></div></div>
   </div>
-  <div class="card"><h3>Hazard coverage</h3><p class="cap">Hover or focus a cell for detail. Green: exists. Amber: partial. Red: missing (primary record). Grey: not in public record.</p><div id="hazGrid" class="tablewrap"></div></div>
+  <div class="card"><h3>Hazard coverage</h3><p class="cap">Hover or focus a cell for detail. Green: exists. Amber: partial. Red: missing (primary record). Grey stripes: not in public record. Dark: not applicable or not researched.</p><div id="hazGrid" class="tablewrap"></div></div>
   <details class="fold"><summary id="foldTitle">The duties, by stage</summary><p class="cap" id="statusRule"></p><div id="watchFolds"></div></details>
   <details class="fold"><summary>In place (duties at target)</summary><ul id="inPlace" class="gaps"></ul></details>
 </section>
@@ -212,8 +214,8 @@
   <p>A public record only. Each figure has a source on the Sources tab. Map data: bharatlas (Urban Morph), OpenCity, Janaagraha, OpenStreetMap contributors. Basemap: OpenFreeMap. Alerts: NDMA SACHET. Air quality: CPCB and <a href="https://oaq.notf.in/" target="_blank" rel="noopener">OAQ (oaq.notf.in)</a>, CC BY-NC-SA 4.0. Fonts load from Google Fonts, which receives your IP address.</p>
 </footer>
 <div id="tip" class="tip" role="tooltip" hidden></div>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
-<script src="data/data.js"></script>
-<script src="app.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous" defer></script>
+<script src="data/data.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
