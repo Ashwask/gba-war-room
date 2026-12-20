@@ -182,6 +182,7 @@ SRC: {
   udaya_fire:["Udayavani: 52 more fire stations needed in Bengaluru", "https://udayavani.com/english-news/52-more-fire-stations-needed-in-bengaluru", "N", "2023"],
   dh_fire79: ["Deccan Herald: fire forces' nightmare (SFAC norm, 79 stations)", "https://www.deccanherald.com/india/karnataka/bengaluru/fire-forces-nightmare-2240555", "N", "2023"],
   sachet_ka: ["NDMA SACHET public alert feed, Karnataka", "https://sachet.ndma.gov.in/cap_public_website/rss/rss_karnataka.xml", "P", "live"],
+  cpcb_pm:   ["CPCB National AQI: PM2.5 breakpoints (24-hour)", "https://cpcb.nic.in/National-Air-Quality-Index/", "P", "2014"],
   cpcb_cat:  ["CPCB National Air Quality Index: categories and health impacts", "https://cpcb.nic.in/National-Air-Quality-Index/", "P", "2014"],
   oaq:       ["OAQ: Open Air Quality, India's air measured by its people (NOTF, Rainmatter Foundation; data CC BY-NC-SA 4.0)", "https://oaq.notf.in/", "P", "live"],
   cpcb_aqi:  ["CPCB CAAQMS hourly AQI feed", "https://airquality.cpcb.gov.in/caaqms/rss_feed", "P", "live"],

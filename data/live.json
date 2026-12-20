@@ -1,7 +1,7 @@
 {
- "fetched": "18 Dec 2026 14:00 UTC",
+ "fetched": "20 Dec 2026 11:07 UTC",
  "errors": [
-  "oaq: no API key set"
+  "aqi: URLError"
  ],
  "alerts": [
   {
@@ -196,6 +196,22 @@
   }
  ],
  "aqi_src": "https://airquality.cpcb.gov.in/caaqms/rss_feed",
- "oaq": [],
+ "oaq": [
+  {
+   "provider": "CPCB",
+   "pm25": 47.7,
+   "nodes": null
+  },
+  {
+   "provider": "Airnet",
+   "pm25": 37.9,
+   "nodes": null
+  },
+  {
+   "provider": "Aurassure",
+   "pm25": 45.5,
+   "nodes": null
+  }
+ ],
  "oaq_src": "https://oaq.notf.in"
 }
