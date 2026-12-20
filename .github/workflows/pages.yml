@@ -25,9 +25,11 @@ jobs:
         env:
           OAQ_API_KEY: ${{ secrets.OAQ_API_KEY }}
       - run: python3 check.py
+      - name: Copy only the site files
+        run: mkdir _site && cp -r index.html app.js style.css data geo _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: . }
+        with: { path: _site }
   deploy:
     needs: build
     runs-on: ubuntu-latest

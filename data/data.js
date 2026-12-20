@@ -3,8 +3,8 @@
 // Gaps are written as NF (not found). Edit this file, then run `python3 check.py`.
 window.WR = {
 asOf: "18 Dec 2026",
-headline: "2,330 of 4,300 drain encroachments cleared. At 120 a year, the rest take 16 more monsoons. Small drains are not even mapped.",
-headlineCalc: {text:"Cleared since 2016-17: 1,999 (13 Sep 2022, High Court filing) and 2,326 (20 May 2025, officials). That is 327 in 2.68 years, about 122 a year (computed). Known encroachments: about 4,300 (May 2025), so about 1,970 remain. 1,970 at 122 a year is about 16 years (computed). Known encroachments rose from 2,626 (2022) to about 4,300 (2025). CAG 2021: tertiary drains are not mapped.", s:["dh_hc2022","tnm_may25","cag21"]},
+headline: "2,330 drain encroachments removed, about 120 a year. About 630 a year were added to the list since 2022. The list grows faster than it shrinks.",
+headlineCalc: {text:"Removed or resolved since 2016-17: 1,999 (13 Sep 2022, High Court filing) and 2,326 (20 May 2025, officials). That is 327 in 2.68 years, about 122 a year (computed). From the Oct 2022 filing (2,052) the rate is about 107 a year. Officials added 556 cases from Sep 2022 to Aug 2023 and 1,134 after that: about 1,690 in 2.68 years, about 630 a year (computed). Known total in May 2025: about 4,300, with about 1,970 still in place. With no new cases, 1,970 at 107 to 122 a year takes 16 to 18 years. The record does not say how much of the rise is new encroachment and how much is new survey. By the status rule of this site, this duty is Behind (54% removed).", s:["dh_hc2022","hc_2022","tnm_may25"]},
 headlineDraft: false,
 
 // ---------- Sources ----------
@@ -194,6 +194,7 @@ SRC: {
   dh_dengue: ["Deccan Herald: take preventive measures for dengue, BBMP chief", "https://www.deccanherald.com/india/karnataka/bengaluru/take-preventive-measures-for-dengue-bbmp-chief-instructs-officials-3477243", "N", "Apr 2025"],
   nk_lepto:  ["News Karnataka: leptospirosis cases rise to 2,042 in Karnataka", "https://newskarnataka.com/karnataka/bengaluru/leptospirosis-cases-rise-to-2042-in-karnataka-by-mid-november-say-health-officials/16112025/", "N", "16 Nov 2025"],
   udaya_alp: ["Udayavani: Bengaluru second city with 90 m aerial ladder platform", "https://english.udayavani.com/article/bengaluru-becomes-second-city-in-india-to-have-90-metre-aerial-ladder-platform-for-fire-services/1368831", "N", "Oct 2022"],
+  ncrb_adsi: ["NCRB: Accidental Deaths and Suicides in India (yearly; city tables for 53 mega cities, by cause)", "https://www.ncrb.gov.in/accidental-deaths-suicides-in-india-adsi.html", "P", "yearly"],
   undrr:     ["UNDRR: Sendai Framework for Disaster Risk Reduction 2015 to 2030", "https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030", "P", "2015"],
   dh_bcapt:  ["Deccan Herald: action plan to help Bengaluru become carbon neutral by 2050", "https://www.deccanherald.com/india/karnataka/bengaluru/govt-action-plan-to-help-bengaluru-become-carbon-neutral-by-2050-2772580", "N", "Dec 2023"]
 },
@@ -202,8 +203,8 @@ SRC: {
 goal: "Every disaster duty in law has a named owner, a working instrument and a public number.",
 goalLayers: [
   {k:"Duty in law", v:"Mostly written", d:"DM Act, GBA Act s.270, NDMA guidelines and court orders assign almost every duty."},
-  {k:"Working instrument", v:"Mostly missing", d:"Plans, sensors, the forecast model, response staff and elected councils are often missing, not working or not found in the record."},
-  {k:"Public number", v:"Mostly absent", d:"Deaths, relief paid, money reaching Bengaluru and works completed are not published."}
+  {k:"Working instrument", v:"Often missing or not found", d:"Plans, sensors, the forecast model, response staff and elected councils are often missing, not working or not found in the record."},
+  {k:"Public number", v:"Often not published", d:"Deaths for each event, relief paid, money reaching Bengaluru and works completed are not published as a city series."}
 ],
 // target = what a law, guideline, court order or the government's own commitment says. status: critical | warning | good
 // st: good = meets the written target; warning = at least half way, or the target is advisory ("should");
@@ -227,7 +228,7 @@ watch: [
   {stage:1, L:"Money", holder:"State (Revenue)", w:"World Bank loan signed and disbursing", now:"The Bank approved USD 426 m on 23 Jun 2025. Signing and payments are not public. The registry still shows Pipeline.", asof:"18 Dec 2026", tgt:"Signed and disbursing", basis:"Board approval 23 Jun 2025", st:"nf", next:"World Bank registry", s:["wb_pr","wb_api"]},
   {stage:3, L:"Money", holder:"Union", w:"Heatwave and lightning eligible for SDRF and NDRF", now:"Added to the notified list for 2026 to 2031", asof:"Aug 2026", tgt:"Eligible", basis:"16th Finance Commission recommendation", st:"good", next:"MHA guidelines", s:["dte_hl","hap26"]},
   {stage:3, L:"Money", holder:"State (Revenue)", w:"Bengaluru share of state disaster funds published", now:"None found", asof:"Dec 2026", tgt:"Published every year", basis:"In the spirit of RTI Act s.4(1)(b) proactive disclosure (no rule names a city share)", st:"nf", next:"Revenue Dept (DM) disclosures", s:["rti","pib_sdrf"]},
-  {stage:3, L:"Money", holder:"State, GBA", w:"Relief paid per event published", now:"Found for 1 of the last 4 events (2022)", asof:"Dec 2026", tgt:"Every event", basis:"In the spirit of RTI Act s.4(1)(b)", st:"nf", next:"After each event", s:["dh_comp22","rti"]},
+  {stage:3, L:"Money", holder:"State, GBA", w:"Relief paid per event published", now:"Payment record found for the 2022 floods only (Rs 26.74 crore). Ex gratia was announced after later events (for example Kengeri, Oct 2024); payment records not found", asof:"Dec 2026", tgt:"Every event", basis:"In the spirit of RTI Act s.4(1)(b)", st:"nf", next:"After each event", s:["dh_comp22","rti"]},
   {stage:1, L:"Heat", holder:"State (KSDMA)", w:"State heat plan covers the Greater Bengaluru area", now:"Heat Action Plan 2026 has a Greater Bengaluru section", asof:"2026", tgt:"State plan covering all districts and GBA", basis:"NDMA heat wave guidelines", st:"good", next:"Heat Action Plan 2027", s:["hap26"]},
   {stage:1, L:"Heat", holder:"GBA, State", w:"Bengaluru heat action plan with a heat nodal officer", now:"None found; state plan names the GBA Chief Commissioner as DM lead only", asof:"Dec 2026", tgt:"City or megacity heat plan", basis:"The 2024-25 and 2025-26 state heat plans call for a megacity plan for Bengaluru (advisory)", st:"warning", next:"Before heat season, 1 Mar 2027", s:["hap2425","hap2526","hap26"]},
   {stage:2, L:"Heat", holder:"State (Health)", w:"Suspected heat deaths investigated, coded and published", now:"No Bengaluru figure found", asof:"Dec 2026", tgt:"Every suspected death coded (ICD-10 T67, X30) and reported", basis:"Karnataka Heat Action Plan 2026 s.6.5", st:"nf", next:"Heat season Mar to Jun 2027", s:["hap26"]},
@@ -257,17 +258,17 @@ watch: [
 // ---------- Status strip ----------
 status: [
   {k:"Elected council", v:"None", d:"DAYS_SINCE:2020-09-10", tone:"critical", s:["tnm_sc1","tnm_sc5"]},
-  {k:"Civic polls", v:"Ordered for Dec 2026", d:"Supreme Court; 16 Dec outcome not found", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
+  {k:"Civic polls", v:"Ordered for Dec 2026", d:"Supreme Court; 16 Dec outcome not found (checked 18 Dec)", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
   {k:"Urban DM Authority", v:"No gazette notice", d:"Set up for BBMP, Jul 2025", tone:"warning", s:["dh_udma","pib_udma"]},
-  {k:"Corporation DM plans", v:"0 of 5 found", d:"Required every year (s.270)", tone:"critical", s:["gba_act"]},
+  {k:"Corporation DM plans", v:"0 of 5 found", d:"Required every year (s.270)", tone:"nf", s:["gba_act"]},
   {k:"Drain desilting due", v:"31 Mar 2027", d:"DAYS_UNTIL:2027-03-31", tone:"neutral", s:["ndma_uf"]}
 ],
 // ---------- KPI tiles ----------
 kpis: [
-  {v:"43", k:"deaths in 9 disaster events, 2022 to 2026", n:"News reports. Rain and storms 27, crowd crush 11, fire 5. No official series exists.", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25"], t:"N"},
-  {v:"0 of 10", k:"hazards with a city plan in force", n:"Computed from the hazard coverage grid. Crowd safety has a court SOP only.", s:["gba_act","hap26","bb_stamp"], t:"P"},
-  {v:"Not active", k:"Incident Response System", n:"CAG, tabled Dec 2025. No notification found.", s:["cag25_2"], t:"P"},
-  {v:"20 of 71", k:"fire stations against the planning norm", n:"Fire department annual report 2022-23, as reported. Norm: 1 per 10 sq km.", s:["udaya_fire","dh_fire79"], t:"N"},
+  {v:"43", k:"deaths in 9 disaster events, 2022 to 2026", n:"DEATHS_BY_HAZARD", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25","dh_kengeri","kk_may26","siasat_may26","quint_akh"], t:"N"},
+  {v:"0 of 5", k:"corporation disaster plans found (GBA Act s.270)", n:"Each corporation must prepare a plan every year. We found none in the public record. This is not proof that none exists. State plans cover flood, heat and lightning.", s:["gba_act"], t:"P"},
+  {v:"Yet to activate", k:"Incident Response System (CAG audit to 2023)", n:"CAG report tabled Dec 2025. We found no later notification.", s:["cag25_2"], t:"P"},
+  {v:"20", k:"fire stations (2022-23, news); advisory norm about 71", n:"Fire department annual report 2022-23, as reported in news. The norm of 1 station per 10 sq km is advisory.", s:["udaya_fire","dh_fire79"], t:"N"},
   {v:"177%", k:"groundwater use against recharge", n:"CGWB 2025. Safe is 70% or less. All 6 units over-exploited.", s:["cgwb25"], t:"P"},
   {v:"51 of 100", k:"drain flood sensors working", n:"CAG check, Dec 2023.", s:["cag25_5"], t:"P"}
 ],
@@ -276,20 +277,20 @@ kpis: [
 riskFrame: [
   {k:"Hazard", d:"What can strike", items:[
     {v:"10", k:"hazards tracked", s:[]},
-    {v:"43", k:"deaths in 9 events, 2022 to 2026 (news)", s:["tnm_apr26","tnm_stamp"]},
+    {v:"43", k:"deaths in 9 events, 2022 to 2026 (news)", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25","dh_kengeri","kk_may26","siasat_may26","quint_akh"]},
     {v:"111.5 mm", k:"heaviest April day of rain, 2026", s:["tnm_apr26"]},
     {v:"41.8 C", k:"highest reading, 2024", s:["hap2526"]}]},
   {k:"Exposure", d:"Who and what is in the way", items:[
     {v:"84.95 lakh", k:"people, BBMP area (2011)", s:["census_pca"]},
-    {v:"20,741", k:"people per sq km, median ward (2011, computed)", s:["census_pca"]},
+    {v:"20,741", k:"people per sq km, median ward (2011 count given to 2025 wards, computed)", s:["opencity_w"]},
     {v:"1,079", k:"houses flooded on 22 Oct 2024", s:["siasat_oct24"]}]},
   {k:"Vulnerability", d:"Who is hit hardest", items:[
     {v:"7.13 lakh", k:"slum residents, at least (2011)", s:["census_slum"]},
     {v:"7.5%", k:"aged 60 and over", s:["census_c13"]},
     {v:"2.9%", k:"with a disability", s:["census_c20"]}]},
   {k:"Capacity", d:"Warning, response, plans, money", items:[
-    {v:"0 of 10", k:"hazards with a city plan in force", s:["gba_act"]},
-    {v:"15", k:"wards over 5 km from a listed fire station (computed)", s:["jana"]},
+    {v:"0 of 5", k:"corporation disaster plans found (s.270)", s:["gba_act"]},
+    {v:"15", k:"wards with a centre over 5 km in a straight line from a station in an incomplete list (computed; not a response time)", s:["jana"]},
     {v:"Under 1%", k:"of disaster releases went to preparedness", s:["cag25_3"]}]}
 ],
 
@@ -675,7 +676,7 @@ nf: [
 ],
 // ---------- Method and corrections ----------
 method: [
-  {k:"What this is", v:"This site is a public record of disaster duties in the GBA area. It shows what the law and official documents require. It also shows what the public record contains. It makes no demands. We call it a war room because it puts in one place what a city disaster room must see."},
+  {k:"What this is", v:"This site is a public record of disaster duties in the GBA area. It shows what the law and official documents require. It also shows what the public record contains. It makes no demands. It is an independent public record, not a government site. We call it a war room because it puts in one place what the public record shows about disaster duties."},
   {k:"Which duties we track", v:"We track duties that a law, guideline, court order or government commitment gives for the GBA area. Any level of government can hold the duty. Each row names its duty holder. The list shows duties that are met and duties that are not."},
   {k:"How status is set", v:"At target: the record meets the written target. Behind: at least half way, or the target is advisory. Far from target: under half way, shown by an official or primary record. Not in public record: no verifiable public source either way."},
   {k:"Not found (NF)", v:"Searched for and not found in a verifiable public source. It is a gap in the public record, not proof that something does not exist."},
@@ -685,6 +686,16 @@ method: [
   {k:"Corrections", v:"Any office or reader can send a correction with a document by opening an issue at github.com/Ashwask/gba-war-room/issues. We publish each correction in the log below."}
 ],
 corrections: [
+  {d:"20 Dec 2026", w:"Headline now gives both rates: about 120 a year removed and about 630 a year added since 2022. The working shows 16 to 18 years only if no new cases come", y:"The known total rose from 2,626 to about 4,300, so a fixed count of years was too low (second review)"},
+  {d:"20 Dec 2026", w:"Removed 'Small drains are not even mapped'", y:"It rested on a CAG audit of 2013 to 2018; a 2022 tertiary drain map exists on OpenCity, and a 2023 court survey order is on record"},
+  {d:"20 Dec 2026", w:"'No official city series of deaths' changed: NCRB gives yearly city totals by cause; no official count for each event", y:"NCRB ADSI has city tables"},
+  {d:"20 Dec 2026", w:"'0 of 10 hazards with a plan' replaced by '0 of 5 corporation plans found (s.270)'", y:"One required plan was counted once for each hazard, and one hazard is not researched"},
+  {d:"20 Dec 2026", w:"Rain and collapse deaths: 7 events, not 6; death split now computed from the event list; electrocutions shown as 5 plus 1 from a single source", y:"Counts checked against the event list"},
+  {d:"20 Dec 2026", w:"Not-found items shown grey again in the status strip and hazard charts; 'Not researched' and 'Not applicable' shown apart", y:"Regression from the first review"},
+  {d:"20 Dec 2026", w:"Dengue row renamed 'Vector and water-borne disease'; rain and dengue sentence and ambulance ratio removed", y:"They suggested links that the record does not show"},
+  {d:"20 Dec 2026", w:"Recovery figure shown as 22,496 of 1,10,407 'not started at audit', statewide", y:"Matches the CAG wording"},
+  {d:"20 Dec 2026", w:"Density cites the ward delimitation, not the census; fire distance labelled straight line from an incomplete list", y:"Source and method stated"},
+  {d:"20 Dec 2026", w:"Header says: independent public record, not a government site", y:"The name could read as an official control room"},
   {d:"18 Dec 2026", w:"Headline replaced with three countable facts (approved)", y:"The earlier draft overreached what the record shows"},
   {d:"18 Dec 2026", w:"Headline changed to the April 2026 rain record and the 2010 desilting rule", y:"Owner chose a new headline; both facts have sources (IMD via TNM; NDMA 2010)"},
   {d:"18 Dec 2026", w:"Headline changed to the drain encroachment rate (about 16 more monsoons at the current rate); working shown under the headline", y:"Owner asked for a rate-based headline; all inputs have sources; the rate and years are computed"},
@@ -768,9 +779,9 @@ water: [
 // ---------- Disaster cycle: four stages ----------
 stages: [
   {n:"01", k:"Avert and warn", d:"Forecasts, alerts, plans and works that reduce harm before it lands.", tools:"Rain gauges, drain sensors, public alerts, desilting, drain and lake works, fire stations, plans", stat:"51 of 100", statk:"drain sensors working (Dec 2023)", s:["cag25_5"]},
-  {n:"02", k:"Record and assess", d:"Counting what was lost: lives, health, homes, money.", tools:"News tallies, CAG audits, NCRB, disease surveillance, state lightning data", stat:"0", statk:"official city series of disaster deaths", s:[]},
-  {n:"03", k:"Pay and relieve", d:"Fixed payments after an event, for a fixed list of losses.", tools:"SDRF ex gratia (Rs 5 lakh a death), house damage relief, household payouts", stat:"1 of 4", statk:"recent events with a published city payout", s:["dh_comp22"]},
-  {n:"04", k:"Recover and relocate", d:"Rebuilding, and moving people who cannot stay where they were.", tools:"House rebuilding after relief; alternative housing for people moved off drains", stat:"22,496", statk:"paid house-damage cases where rebuilding never started (Karnataka, 2019 to 2023)", s:["cag25_es"]}
+  {n:"02", k:"Record and assess", d:"Counting what was lost: lives, health, homes, money.", tools:"News tallies, CAG audits, NCRB, disease surveillance, state lightning data", stat:"0", statk:"official counts of deaths for each event. NCRB gives yearly city totals by cause", s:["ncrb_adsi"]},
+  {n:"03", k:"Pay and relieve", d:"Fixed payments after an event, for a fixed list of losses.", tools:"SDRF ex gratia (Rs 5 lakh a death), house damage relief, household payouts", stat:"1", statk:"event with a published city payment record (2022 floods). Amounts were announced after later events", s:["dh_comp22","dh_kengeri"]},
+  {n:"04", k:"Recover and relocate", d:"Rebuilding, and moving people who cannot stay where they were.", tools:"House rebuilding after relief; alternative housing for people moved off drains", stat:"22,496 of 1,10,407", statk:"approved and paid house-damage cases not started at audit (Karnataka, 2019 to 2023; no Bengaluru figure found)", s:["cag25_es"]}
 ],
 
 // ---------- Gap to target (numeric duties only) ----------
@@ -780,9 +791,9 @@ progress: [
   {k:"HAZARD_PLAN"},
   {k:"HAZARD_WARN"},
   {k:"HAZARD_DEATH"},
-  {k:"Duties at target", v:5, t:40, lbl:"5 of 40", st:"critical", s:[]},
+  {k:"Duties at target", v:5, t:42, lbl:"5 of 42", st:"neutral", s:[]},
   {k:"Fire stations vs norm", v:20, t:71, lbl:"20 of about 71", st:"warning", s:["udaya_fire","dh_fire79"]},
-  {k:"Response force posts filled", v:33, t:100, lbl:"33% at best (CAG)", st:"critical", s:["cag25_2"]},
+  {k:"Response force posts filled", v:33, t:100, lbl:"33% at most filled (CAG)", st:"critical", s:["cag25_2"]},
   {k:"Volunteers given kits", v:0, t:3400, lbl:"0 of 3,400", st:"critical", s:["cag25_2"]},
   {k:"Drain sensors working", v:51, t:100, lbl:"51 of 100 (Dec 2023)", st:"warning", s:["cag25_5"]}
 ],
@@ -850,16 +861,16 @@ tiles: {
     {v:"30 to 0 m", k:"lake buffer after the 2025 amendment (by lake size)", s:["ktcda_bill"]},
     {v:"Half", k:"drain buffers after the 2025 notice", s:["dh_swdbuf"]},
     {v:"0", k:"State DM Rules notified", s:["udaya_rules"]},
-    {v:"2,290", k:"days without an elected council (10 Sep 2020 to 18 Dec 2026, computed)", s:["tnm_sc1"]}
+    {v:"DAYS:2020-09-10", k:"days without an elected council (since 10 Sep 2020, computed)", s:["tnm_sc1"]}
   ]
 },
 dengue: [{y:"2022", v:2335},{y:"2023", v:11136},{y:"2024", v:15282}],
 
 // ---------- Disasters and health ----------
 health: [
-  {h:"Flood, rain and storms", p:"Deaths and injuries", v:"27 deaths in 6 events, 2022 to 2026; 7 injured at the Bowring wall (news)", s:["tnm_apr26","fed_may25","dh_babu"]},
-  {h:"Flood, rain and storms", p:"Electrocution", v:"6 deaths in rain events in this record; 118 electrical accident deaths in the BESCOM area, Apr to Oct 2024 (all causes)", s:["quint_akh","fed_may25","tnm_apr26","dh_bescom"]},
-  {h:"Floods, standing water", p:"Mosquito and water-borne disease", v:"Dengue in BBMP limits: 2,335 (2022), 11,136 (2023), 15,282 (2024). Leptospirosis: 198 cases to Nov 2025", s:["dh_dengue","nk_lepto"]},
+  {h:"Flood, rain and storms", p:"Deaths and injuries", v:"27 deaths in 7 rain, storm or collapse events, 2022 to 2026; 7 injured at the Bowring wall (news)", s:["tnm_apr26","fed_may25","dh_babu","dh_kengeri","quint_akh","kk_may26","siasat_may26"]},
+  {h:"Flood, rain and storms", p:"Electrocution", v:"5 deaths in rain events in this record, plus 1 from a single source; 118 electrical accident deaths in the BESCOM area, Apr to Oct 2024 (all causes)", s:["quint_akh","fed_may25","tnm_apr26","kk_may26","dh_bescom"]},
+  {h:"Vector and water-borne disease", p:"Mosquito and water-borne disease", v:"Dengue in BBMP limits, all causes: 2,335 (2022), 11,136 (2023), 15,282 (2024). Leptospirosis: 198 cases to Nov 2025. No public series links these cases to floods", s:["dh_dengue","nk_lepto"]},
   {h:"Heat", p:"Heat illness", v:"10 suspected heatstroke cases, Mar to Apr 2026; no city heat death count found", s:["an_hs26"]},
   {h:"Water scarcity", p:"Unsafe water, sanitation", v:"Groundwater use at 177% of recharge; 6,900 of 14,000 public borewells dry in 2024 (CM)", s:["cgwb25","water24"]},
   {h:"Air", p:"Respiratory health", v:"Hourly AQI from 7 city stations in the live strip (CPCB)", s:["cpcb_aqi"]},
@@ -868,12 +879,12 @@ health: [
   {h:"All hazards", p:"Hospitals as assets at risk", v:"A Bowring and Lady Curzon Hospital wall killed 7 (Apr 2026). No list of hospitals in flood zones found", s:["tnm_apr26"]}
 ],
 healthTiles: [
-  {v:"15,282", k:"dengue cases, BBMP limits, 2024 (6.5 times 2022)", s:["dh_dengue"]},
-  {v:"6", k:"electrocution deaths in rain events in this record", s:["quint_akh","fed_may25","tnm_apr26"]},
-  {v:"65 to 70", k:"108 ambulances for about 85 lakh people (2011 count)", s:["print_108","census_pca"]},
-  {v:"0", k:"city series that link health outcomes to each hazard", s:[]}
+  {v:"15,282", k:"dengue cases, BBMP limits, 2024 (all causes; no public series links them to floods)", s:["dh_dengue"]},
+  {v:"5 + 1", k:"electrocution deaths in rain events in this record (1 from a single source)", s:["quint_akh","fed_may25","tnm_apr26","kk_may26"]},
+  {v:"65 to 70", k:"108 ambulances in the city (news, 2026); other fleets not counted", s:["print_108"]},
+  {v:"0", k:"public city series that link health outcomes to each hazard", s:[]}
 ],
-healthNote:"Why there is no correlation chart: no public city series links health outcomes to each hazard by year. Rain data comes from different stations. In 2022, the wettest year on record, dengue was lowest (2,335). A link between floods and disease needs ward and week data, which is not public.",
+healthNote:"Why there is no correlation chart: no public city series links health outcomes to each hazard by year. A link between floods and disease needs ward and week data, which is not public.",
 
 // ---------- Hazard coverage matrix ----------
 // cell: [tone, text, sources]. tone: good | warning | critical | neutral
@@ -885,7 +896,7 @@ hazards: [
     ["warning","State flood plan 2021; no city SOP or corporation plan",["cag25_5","gba_act"]],
     ["warning","Rs 238.72 cr sanctioned (NDMF); spending NF; World Bank loan not committed",["dh_ndmf","wb_api"]],
     ["good","Corporations own drains (GBA Act s.15)",["gba_act"]],
-    ["nf","No official toll found",[]]]},
+    ["warning","No official toll for each event; NCRB gives yearly city totals by cause",["ncrb_adsi"]]]},
   {h:"Heat", c:[
     ["warning","Peaks reported; no heatwave-day count",["ksndmc_24","hap2526"]],
     ["warning","Station thresholds in HAP 2026; city alert count NF",["hap26"]],
@@ -906,19 +917,19 @@ hazards: [
     ["nf","Yearly fire hazard plan required (s.270); none found",["gba_act"]],
     ["warning","Rs 7.69 cr rescue funds unspent (CAG)",["cag25_es"]],
     ["good","Fire and Emergency Services; NOC for 21 m and above",["prs_fire23"]],
-    ["nf","No annual city series found",[]]]},
+    ["warning","NCRB gives yearly city totals by cause; no count for each event",["ncrb_adsi"]]]},
   {h:"Building and wall collapse", c:[
     ["warning","Events only (Babusapalya 9, Bowring wall 7)",["dh_babu","tnm_apr26"]],
     ["neutral","Not applicable",[]],
     ["nf","No building safety audit report found",[]],
-    ["neutral","Not found",[]],
+    ["nf","Not found",[]],
     ["good","Corporations sanction buildings (bye-laws)",["gba_act"]],
-    ["nf","No annual series found",[]]]},
+    ["warning","NCRB gives yearly city totals by cause; no count for each event",["ncrb_adsi"]]]},
   {h:"Crowd crush", c:[
     ["good","Stampede: 11 dead, commission report",["tnm_stamp"]],
     ["neutral","Not applicable",[]],
     ["warning","High Court SOP in force; Crowd Bill pending",["bb_stamp","prs_crowd"]],
-    ["neutral","Not found",[]],
+    ["nf","Not found",[]],
     ["good","Police; organisers liable under SOP",["bb_stamp"]],
     ["good","Known (11)",["tnm_stamp"]]]},
   {h:"Water scarcity", c:[
@@ -928,18 +939,18 @@ hazards: [
     ["warning","Cauvery Stage V, 775 MLD, opened Oct 2024",["cm_cauvery"]],
     ["good","BWSSB (GBA member)",["gba_act"]],
     ["neutral","Not applicable",[]]]},
-  {h:"Disease after floods", c:[
-    ["warning","Dengue in BBMP limits: 2,335 (2022), 11,136 (2023), 15,282 (2024)",["dh_dengue"]],
+  {h:"Vector and water-borne disease", c:[
+    ["warning","Dengue in BBMP limits, all causes: 2,335 (2022), 11,136 (2023), 15,282 (2024)",["dh_dengue"]],
     ["nf","Outbreak surveillance exists (IDSP); city alerts not found",[]],
     ["nf","No flood SOP with a health annex found",[]],
-    ["neutral","Not found",[]],
+    ["nf","Not found",[]],
     ["warning","State Health Dept; corporation health wings",[]],
     ["nf","Deaths not found",[]]]},
   {h:"Industrial and chemical", c:[
     ["nf","Major accident hazard units in Bengaluru Urban: count not found",[]],
     ["neutral","Not applicable",[]],
     ["nf","District off-site emergency plan and crisis group: not found",[]],
-    ["neutral","Not found",[]],
+    ["nf","Not found",[]],
     ["warning","Factories and boilers department; district crisis group (by rule)",[]],
     ["nf","Not found",[]]]},
   {h:"Earthquake", c:[

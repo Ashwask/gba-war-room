@@ -1,7 +1,7 @@
 """Pre-publish checks. Run: python3 check.py   (needs node)
 1. No em or en dashes in any text file.
 2. Every source id used anywhere in data/data.js or in cite() calls in app.js exists in SRC; unused sources are listed.
-3. JS parses; geo/meta.json is present and consistent.
+3. JS parses; geo/meta.json is present and consistent; data/live.json is strict JSON; the death KPI matches the event list.
 4. Simplified Technical English (ASD-STE100) writing-rule check on page text. Fails below 70%.
    This is a heuristic for four writing rules (sentence length, passive voice, unapproved words,
    noun clusters). It does not check the STE dictionary in full.
@@ -15,7 +15,7 @@ def fail(msg):
     print(msg); bad += 1
 
 # 1. dashes
-files = [p for p in root.rglob("*") if p.suffix in {".html", ".js", ".css", ".md", ".py", ".yml", ".json"} and ".git" not in p.parts and "node_modules" not in p.parts and p.parent.name != "research"]
+files = [p for p in root.rglob("*") if p.suffix in {".html", ".js", ".css", ".md", ".py", ".yml", ".json"} and ".git" not in p.parts and "node_modules" not in p.parts and p.parent.name != "research" and p.name != "live.json"]  # live.json is feed text; the fetcher strips dashes
 for f in files:
     for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if chr(0x2014) in line or chr(0x2013) in line:
@@ -40,7 +40,8 @@ const texts = []; const tw = (o, k) => {
   else if (Array.isArray(o)) o.forEach((x) => tw(x, k)); else if (o && typeof o === "object") for (const [kk, v] of Object.entries(o)) if (!["SRC", "mlas", "mps", "nf"].includes(kk)) tw(v, kk);
 };
 tw(D, null);
-console.log(JSON.stringify({ src: Object.keys(D.SRC), used: [...used], texts }));
+const fatal = D.events.filter((e) => e.deaths > 0);
+console.log(JSON.stringify({ src: Object.keys(D.SRC), used: [...used], texts, deaths: fatal.reduce((a, e) => a + e.deaths, 0), events: fatal.length, kpi0: D.kpis[0] }));
 """
 out = subprocess.run(["node", "-e", js, str(root / "data" / "data.js")], capture_output=True, text=True)
 if out.returncode:
@@ -68,6 +69,19 @@ else:
     for k, v in M["points"].items():
         if v["inside_gba"] + v["dropped_zero_coords"] + v["dropped_outside_gba"] != v["source_total"]:
             fail(f"geo meta inconsistent for {k}")
+
+live = root / "data" / "live.json"
+if live.exists():
+    def bad_const(c): raise ValueError("non-standard JSON constant " + c)
+    try:
+        L = json.loads(live.read_text(encoding="utf-8"), parse_constant=bad_const)
+        for k in ("fetched", "alerts", "aqi", "errors"):
+            if k not in L: fail(f"live.json missing {k}")
+    except ValueError as e:
+        fail(f"live.json invalid: {e}")
+k0 = R["kpi0"]
+if k0["v"] != str(R["deaths"]) or f'in {R["events"]} ' not in k0["k"]:
+    fail(f'death KPI "{k0["v"]} {k0["k"]}" does not match events ({R["deaths"]} deaths in {R["events"]} events)')
 
 # 4. STE heuristic on page text
 html = (root / "index.html").read_text(encoding="utf-8")

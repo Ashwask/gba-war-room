@@ -32,12 +32,13 @@ h4{font-size:14px;color:var(--ink2);margin:20px 0 8px;font-weight:600}
 .tone-warning{border-left:3px solid var(--warning)}
 .tone-good{border-left:3px solid var(--good)}
 .tone-neutral{border-left:3px solid var(--muted)}
+.tone-nf{border-left:3px dashed var(--muted)}
 
 .hero{padding:16px 24px 8px;max-width:1600px;margin:0 auto}
 .hero-map{height:min(80vh,780px)}
 .hero-card{position:absolute;left:12px;bottom:16px;max-width:min(430px,calc(100% - 24px));background:rgba(28,36,48,.92);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(4px)}
 .hero-card .muted{margin:8px 0 0}
-.hero-map .side{position:absolute;top:10px;right:10px;width:300px;max-height:calc(100% - 20px);background:rgba(35,45,59,.95)}
+.hero-map .side{position:absolute;top:10px;right:10px;width:300px;max-height:calc(100% - 140px);background:rgba(35,45,59,.95)}
 .hero h2{font-size:clamp(16px,1.5vw,19px);line-height:1.35;font-weight:600}
 .draft{display:inline-block;margin:0 0 8px;font-size:11px;padding:2px 8px;border-radius:99px;border:1px dashed var(--warning);color:var(--warning)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0 6px}
@@ -178,8 +179,9 @@ footer{border-top:1px solid var(--line);padding:16px 24px;color:var(--muted);fon
 .live .mono{font:500 11px 'JetBrains Mono',monospace;color:var(--muted)}
 .livefoot{grid-column:1/-1;margin:0}
 :focus-visible{outline:2px solid #6da7ec;outline-offset:2px}
-[data-tip]:focus{outline:none}
-[data-tip]:focus-visible rect{stroke:#6da7ec;stroke-width:2}
+svg [data-tip]:focus{outline:none}
+[data-tip]:focus-visible{outline:2px solid #6da7ec;outline-offset:2px}
+svg [data-tip].on rect,svg [data-tip].on path{stroke:#6da7ec;stroke-width:2}
 th{color:#c3ccd8}
 th[scope=row]{background:transparent;text-transform:none;font-size:13px;letter-spacing:0;color:var(--ink);font-weight:600;position:static}
 @media (max-width:900px){.live{grid-template-columns:1fr}}
@@ -279,3 +281,26 @@ table.grid td.hc{text-align:center;font-size:11px;font-weight:600;border:2px sol
 .cyc .sc{font-size:12px;color:var(--muted);margin:6px 0 0}
 @media (max-width:900px){.stages{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.stages{grid-template-columns:1fr}}
+
+/* review 2: mobile hero map, skip link, ward picker, sub-nav anchors, tab hint, print */
+@media (max-width:900px){
+  .hero-map.mapwrap{height:auto}
+  .hero-map #map{flex:none}
+  .subnav{flex-wrap:nowrap;overflow-x:auto}
+  .subnav a{white-space:nowrap}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .chip .k,.cap,.mut{font-size:12px}
+}
+h3[id^="h-"]{scroll-margin-top:100px}
+@media (max-width:900px){h3[id^="h-"]{scroll-margin-top:130px}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:60;background:var(--panel);color:var(--ink);padding:8px 12px;border:1px solid var(--s1);border-radius:8px}
+.skip:focus{left:8px}
+.wardpick{width:100%;margin:6px 0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font:13px Inter,sans-serif}
+svg[role=img]:focus-visible{outline:2px solid #6da7ec;outline-offset:2px}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#000;--ink2:#222;--muted:#444;--line:#bbb;--grid:#ddd}
+  html,body{background:#fff!important;color:#000}
+  .tabs,.hero-map,.skip,.subnav,.live{display:none!important}
+  .panel[hidden]{display:block!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px}
+}
