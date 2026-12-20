@@ -45,7 +45,7 @@ SRC: {
   siasat_may26:["Siasat: auto driver killed after compound wall collapses", "https://www.siasat.com/bengaluru-auto-driver-killed-after-compound-wall-collapses-during-heavy-rain-3479496/", "N", "29 May 2026"],
   kk_may26: ["Kerala Kaumudi: child dies of electrocution after power line snaps (single source; archived copy)", "http://web.archive.org/web/20260519144705/https://keralakaumudi.com/en/india/general/bengaluru-rain-horror-child-dies-of-electrocution-after-power-line-snaps-onto-road-1749897", "N", "19 May 2026"],
   fed_may25: ["The Federal: Bengaluru floods toll rises to 3", "https://thefederal.com/category/states/south/karnataka/bengaluru-floods-toll-rises-to-3-child-elderly-man-electrocuted-more-rain-187800", "N", "20 May 2025"],
-  tnm_may25: ["The News Minute: Bengaluru infra fails crucial rain test", "https://www.thenewsminute.com/karnataka/bengalurus-infra-fails-crucial-rain-test-crumbles-before-monsoon-arrives", "N", "20 May 2025"],
+  tnm_may25: ["The News Minute: May 2025 rain and city infrastructure", "https://www.thenewsminute.com/karnataka/bengalurus-infra-fails-crucial-rain-test-crumbles-before-monsoon-arrives", "N", "20 May 2025"],
   may25_rec: ["Asianet Newsable: highest ever May rainfall 307.9 mm", "https://newsable.asianetnews.com/karnataka-news/bengaluru-records-highest-ever-may-rainfall-at-307-9-mm-breaks-2023-record/articleshow-5igw5zp", "N", "26 May 2025"],
   dh_babu:   ["Deccan Herald: Babusapalya building collapse toll rises to 9", "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-death-toll-in-babusapalya-building-collapse-rises-to-9-3248506", "N", "25 Oct 2024"],
   tnm_oct24: ["The News Minute: building collapse as record rain lashes city", "https://www.thenewsminute.com/karnataka/bengaluru-building-collapse-one-dead-five-missing-as-record-rain-lashes-city", "N", "22 Oct 2024"],
@@ -53,7 +53,7 @@ SRC: {
   tnm_stamp: ["The News Minute: stampede commission finds fault with police, RCB, organisers", "https://www.thenewsminute.com/karnataka/bengaluru-stampede-commission-finds-fault-with-police-rcb-organisers", "N", "Jul 2025"],
   sf_cunha:  ["South First: Cabinet accepts D'Cunha panel report", "https://thesouthfirst.com/karnataka/karnataka-cabinet-accepts-dcunha-panel-report-on-chinnaswamy-stampede-rcb-ksca-police-officials-held-liable", "N", "24 Jul 2025"],
   dte_2022: ["Down To Earth: why Bengaluru is flooding repeatedly", "https://downtoearth.org.in/climate-change/multiple-troughs-la-nina-why-bengaluru-is-flooding-repeatedly-this-monsoon-84742", "N", "Sep 2022"],
-  quint_akh: ["The Quint: Akhila electrocuted on waterlogged road", "https://www.thequint.com/news/india/bengaluru-woman-akhila-electrocuted-dead-after-two-wheeler-slips-on-waterlogged-road", "N", "Sep 2022"],
+  quint_akh: ["The Quint: woman electrocuted on a waterlogged road, Sep 2022", "https://www.thequint.com/news/india/bengaluru-woman-akhila-electrocuted-dead-after-two-wheeler-slips-on-waterlogged-road", "N", "Sep 2022"],
   orrca:     ["Udayavani: Aug 30 flood led to Rs 225 crore loss, IT companies to CM", "https://www.udayavani.com/english-news/aug-30-flood-in-bluru-led-to-a-loss-of-rs-225-crore-it-companies-to-cm-bommai", "N", "1 Sep 2022"],
   wx_2022: ["Weather.com: Bengaluru received record 1,958 mm in 2022 (archived copy)", "http://web.archive.org/web/20231001210550/https://weather.com/en-IN/india/news/news/2023-01-10-bengaluru-received-record-rainfall-of-1958-mm-in-2022", "N", "10 Jan 2023"],
   tnm_2017:  ["The News Minute: record rainfall within 24 hours, Aug 2017", "https://www.thenewsminute.com/article/184-cm-rain-bengaluru-breaks-its-record-highest-rainfall-received-within-24-hours-66812", "N", "Aug 2017"],
@@ -74,7 +74,7 @@ SRC: {
   dh_182:    ["Deccan Herald: BBMP identifies 182 flood-critical spots", "https://www.deccanherald.com/india/karnataka/bengaluru/bbmp-identifies-182-flood-critical-spots-753332.html", "N", "2019"],
   dh_209:    ["Deccan Herald: 209 areas in city flood prone, says BBMP", "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-209-areas-in-city-flood-prone-says-bbmp-870826.html", "N", "2020"],
   oi_198:    ["Oneindia: 198 places identified as flood prone", "https://www.oneindia.com/bengaluru/bengaluru-flood-areas-198-places-identified-as-flood-prone-spots-3826041.html", "N", "2023"],
-  oi_sep26:  ["Oneindia: roads flooded, who will answer", "https://www.oneindia.com/bengaluru/bengaluru-rains-roads-flooded-traffic-hit-but-who-will-answer-8206067.html", "N", "15 Sep 2026"],
+  oi_sep26:  ["Oneindia: roads flooded, 15 Sep 2026", "https://www.oneindia.com/bengaluru/bengaluru-rains-roads-flooded-traffic-hit-but-who-will-answer-8206067.html", "N", "15 Sep 2026"],
   dks_166:   ["Asianet Newsable: 70% of flood prone areas fixed, says DK Shivakumar", "https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-rain-70-of-flood-prone-areas-fixed-says-dk-shivakumar-as-city-braces-for-more-rain-kmv/articleshow-dg49t36", "N", "20 May 2025"],
   nk_apr26:  ["News Karnataka: finish flood works by May or face suspension", "https://newskarnataka.com/bengaluru/finish-flood-works-by-may-or-face-suspension-bengaluru-warns-engineers/13042026/", "N", "13 Apr 2026"],
   week_kbg:  ["The Week/PTI: complete most road projects by Feb 2027, Minister Gowda", "https://www.theweek.in/wire-updates/national/2026/11/25/complete-most-bengaluru-road-projects-by-feb-2027-minister-gowda-to-civic-bodies.html", "N", "25 Nov 2026"],
@@ -147,7 +147,7 @@ SRC: {
   an_hs26:   ["Asianet Newsable: ten suspected heatstroke cases in Bengaluru", "https://newsable.asianetnews.com/karnataka-news/bengaluru-heatwave-alert-ten-suspected-heatstroke-cases-reported-health-department-warns-articleshow-svh989h", "N", "18 Apr 2026"],
   print_hs:  ["ThePrint: Karnataka health dept mandates heatstroke units across hospitals", "https://theprint.in/india/karnataka-health-dept-mandates-heat-stroke-units-across-hospitals/2913606/", "N", "24 Apr 2026"],
   ndma_cool: ["NDMA Guidelines for Cooling Centres", "https://ghhin.org/wp-content/uploads/NDMA-Cooling-centre-guidelines.pdf", "P", "May 2025"],
-  cm_hap:    ["Citizen Matters: Bengaluru failed to beat the heat (no city HAP)", "https://citizenmatters.in/bengaluru-failed-to-beat-the-heat-how-localised-approach-could-help-in-the-future/", "N", "undated"],
+  cm_hap:    ["Citizen Matters: no city heat action plan", "https://citizenmatters.in/bengaluru-failed-to-beat-the-heat-how-localised-approach-could-help-in-the-future/", "N", "undated"],
   wri_bcap:  ["WRI India: Bengaluru Climate Action and Resilience Plan (BCAP)", "https://wri-india.org/initiatives/bengaluru-climate-action-and-resilience-plan-bcap", "P", "read 18 Dec 2026"],
   wri_rel:   ["WRI India release: Bengaluru's first climate action plan launched", "http://wri-india.org/media/release-bengalurus-first-ever-climate-action-plan-launched", "P", "30 Nov 2023"],
   cm_cac:    ["Citizen Matters: interview with Climate Action Cell chair", "https://citizenmatters.in/?p=81869", "N", "11 Mar 2025"],
@@ -180,7 +180,7 @@ SRC: {
   bs_krc:    ["Business Standard: techie dies after car gets stuck in flooded Bengaluru underpass", "https://www.business-standard.com/india-news/infosys-techie-dies-after-car-gets-stuck-in-flooded-bengaluru-underpass-123052100714_1.html", "N", "21 May 2023"],
   dh_slums:  ["Deccan Herald: slums that aren't called slums (KSDB count)", "https://deccanherald.com/india/slums-that-arent-called-slums-3114445", "N", "2024"],
   udaya_fire:["Udayavani: 52 more fire stations needed in Bengaluru", "https://udayavani.com/english-news/52-more-fire-stations-needed-in-bengaluru", "N", "2023"],
-  dh_fire79: ["Deccan Herald: fire forces' nightmare (SFAC norm, 79 stations)", "https://www.deccanherald.com/india/karnataka/bengaluru/fire-forces-nightmare-2240555", "N", "2023"],
+  dh_fire79: ["Deccan Herald: fire station norm and count (SFAC norm, 79 stations)", "https://www.deccanherald.com/india/karnataka/bengaluru/fire-forces-nightmare-2240555", "N", "2023"],
   sachet_ka: ["NDMA SACHET public alert feed, Karnataka", "https://sachet.ndma.gov.in/cap_public_website/rss/rss_karnataka.xml", "P", "live"],
   cpcb_pm:   ["CPCB National AQI: PM2.5 breakpoints (24-hour)", "https://cpcb.nic.in/National-Air-Quality-Index/", "P", "2014"],
   cpcb_cat:  ["CPCB National Air Quality Index: categories and health impacts", "https://cpcb.nic.in/National-Air-Quality-Index/", "P", "2014"],
@@ -211,7 +211,7 @@ goalLayers: [
 // critical = under half way, shown by an official or primary record; nf = not found in any public record (not proof of absence).
 statusRule: "At target: the record meets the written target. Behind: at least half way, or the target is advisory. Far from target: under half way, shown by an official or primary record. Not in public record: no verifiable public source either way; this may mean unpublished, not absent.",
 watch: [
-  {stage:1, L:"Answerability", holder:"State (Election Commission)", w:"Elected councils in the five corporations", now:"0 of 5", asof:"Dec 2026", tgt:"5 of 5", basis:"GBA Act; Supreme Court order of 17 Jul 2026 (polls in Dec 2026)", st:"critical", next:"Supreme Court hearings", s:["verd_sc3","dc_sc4","gba_act"]},
+  {stage:1, L:"Answerability", holder:"State and State Election Commission (matter before the Supreme Court)", w:"Elected councils in the five corporations", now:"0 of 5", asof:"Dec 2026", tgt:"5 of 5", basis:"GBA Act; Supreme Court order of 17 Jul 2026 (polls in Dec 2026)", st:"critical", next:"Supreme Court hearings", s:["verd_sc3","dc_sc4","gba_act"]},
   {stage:1, L:"Answerability", holder:"Corporations", w:"Corporation disaster plans gazetted this year", now:"None found", asof:"Dec 2026", tgt:"5 of 5, every year", basis:"GBA Act s.270(3)", st:"nf", next:"Karnataka Gazette", s:["gba_act"]},
   {stage:1, L:"Answerability", holder:"State", w:"Urban DM Authority for the GBA area with an Urban Plan", now:"The State set one up for BBMP in Jul 2025. The 2026 heat plan names a GBA-area authority. We found no gazette notice and no Urban Plan.", asof:"2026", tgt:"Notified, with an Urban Plan approved by KSDMA", basis:"DM Act s.41A", st:"nf", next:"Gazette notification", s:["dh_udma","hap26","pib_udma","dm_amend"]},
   {stage:1, L:"Warning", holder:"State (KSNDMC)", w:"Drain water-level sensors working", now:"51 of 100", asof:"Dec 2023 (CAG)", tgt:"100 of 100", basis:"KSNDMC project scope (SDRF funded)", st:"warning", next:"Next CAG or KSNDMC report", s:["cag25_5"]},
@@ -257,7 +257,7 @@ watch: [
 
 // ---------- Status strip ----------
 status: [
-  {k:"Elected council", v:"None", d:"DAYS_SINCE:2020-09-10", tone:"critical", s:["tnm_sc1","tnm_sc5"]},
+  {k:"Elected council", v:"None", d:"DAYS_SINCE:2020-09-10", tone:"neutral", s:["tnm_sc1","tnm_sc5"]},
   {k:"Civic polls", v:"Ordered for Dec 2026", d:"Supreme Court; 16 Dec outcome not found (checked 18 Dec)", tone:"warning", s:["verd_sc3","dc_sc4","tnm_sc5"]},
   {k:"Urban DM Authority", v:"No gazette notice", d:"Set up for BBMP, Jul 2025", tone:"warning", s:["dh_udma","pib_udma"]},
   {k:"Corporation DM plans", v:"0 of 5 found", d:"Required every year (s.270)", tone:"nf", s:["gba_act"]},
@@ -313,11 +313,11 @@ events: [
   {d:"2024-04-28", y:2024, h:"Heat", p:"City (IMD)", deaths:null, x:"38.5 C, second hottest day in 50 years; April record is 39.2 C (2016)", s:["heat24"]},
   {d:"2024-06-02", y:2024, h:"Rain", p:"City (IMD)", deaths:null, x:"111.1 mm, wettest June day in 133 years", s:["bs_jun24"]},
   {d:"2024-10-15", y:2024, h:"Flood", p:"Yelahanka (Kendriya Vihar), Kodigehalli, Manyata", deaths:null, x:"Kendriya Vihar flooded three times in a month; about 1,000 residents evacuated by boat", s:["tnm_kv"]},
-  {d:"2024-10-22", y:2024, h:"Collapse", p:"Babusapalya, Hennur", deaths:9, x:"Under-construction G+6 with unauthorised floors collapsed; IMD 186.2 mm in 24 h, an October record", s:["dh_babu","tnm_oct24"]},
+  {d:"2024-10-22", y:2024, h:"Collapse", p:"Babusapalya, Hennur", deaths:9, x:"An under-construction building collapsed. IMD recorded 186.2 mm in 24 h, an October record", s:["dh_babu","tnm_oct24"]},
   {d:"2024-10-23", y:2024, h:"Flood", p:"Kengeri lake", deaths:2, x:"Two children drowned; Rs 5 lakh each announced", s:["dh_kengeri"]},
   {d:"2025-05-19", y:2025, h:"Flood", p:"Sai Layout, BTM Layout, Mahadevapura", deaths:3, x:"IMD 105.5 mm; about 500 homes flooded; May 2025 the wettest May on record (307.9 mm)", s:["fed_may25","may25_rec"]},
   {d:"2025-06-04", y:2025, h:"Crowd", p:"M Chinnaswamy Stadium", deaths:11, x:"Crowd crush at victory celebration; 56 to 70 injured. Per news summaries of the public extract, the D'Cunha commission named policing failure as a main cause", s:["tnm_stamp","sf_cunha"]},
-  {d:"2025-08-15", y:2025, h:"Fire", p:"Nagarthpete", deaths:5, x:"Plastic unit fire; owners arrested for illegal construction and safety violations", s:["fire25"]},
+  {d:"2025-08-15", y:2025, h:"Fire", p:"Nagarthpete", deaths:5, x:"Fire in a plastic goods unit. Police said an electric spark may have caused it (news)", s:["fire25"]},
   {d:"2026-04-29", y:2026, h:"Storm", p:"Shivajinagar (Bowring Hospital wall), Chamarajpet, Bannerghatta Rd", deaths:10, x:"IMD 111.5 mm, highest April day ever; 7 died in one wall collapse; GBA counted 170 trees down", s:["tnm_apr26"]},
   {d:"2026-05-19", y:2026, h:"Storm", p:"Bengaluru", deaths:1, single:true, x:"Child electrocuted by snapped power line (single source, archived)", s:["kk_may26"]},
   {d:"2026-05-29", y:2026, h:"Collapse", p:"Vijayanagar", deaths:1, x:"Compound wall fell on a parked auto", s:["siasat_may26"]},
@@ -435,8 +435,8 @@ duties: [
 plans: [
   {p:"State DM Plan", st:"partial", d:"Prepared yearly but skipped 2017-18 and 2018-19; latest year named by CAG is 2021-22", s:["cag25_2"]},
   {p:"State DM Rules under DM Act", st:"missing", d:"None notified; HC criticised the gap in 2019", s:["udaya_rules"]},
-  {p:"State Flood Action Plan", st:"partial", d:"Issued 2021; promised floodplain zoning law never enacted", s:["cag25_5"]},
-  {p:"Karnataka Heat Action Plan 2026", st:"partial", d:"File titled draft; Greater Bengaluru section is 4 lines with no officer or city actions", s:["hap26"]},
+  {p:"State Flood Action Plan", st:"partial", d:"Issued 2021; floodplain zoning law not enacted as of the CAG report", s:["cag25_5"]},
+  {p:"Karnataka Heat Action Plan 2026", st:"partial", d:"The PDF file properties say draft. The Greater Bengaluru section is 4 lines (counted) and names no officer or city actions", s:["hap26"]},
   {p:"Karnataka Lightning Action Plan 2025-26", st:"exists", d:"Repeats NDMA duty: lightning conductors on ground plus two and above", s:["tlap"]},
   {p:"Bengaluru Climate Action and Resilience Plan", st:"partial", d:"Launched Nov 2023 with a Disaster Management sector; no adoption order; no progress report", s:["wri_rel","dh_bcap"]},
   {p:"Karnataka State Action Plan on Climate Change v2", st:"exists", d:"Approved by Centre 2024; no Bengaluru-specific action", s:["ksapcc","dte_ksapcc"]},
@@ -493,12 +493,12 @@ announce: [
 ],
 announceNote:"Do not add these up. Sources do not say whether the 2025-26 and 2026-27 Rs 2,000 crore lines are the state's share of the World Bank programme. Actual spending for any year: NF.",
 cagMoney: [
-  {k:"SDMF mitigation money left idle, 2020 to 2023", v:421.60, s:["cag25_3"]},
+  {k:"SDMF mitigation money not used or not released, 2020 to 2023 (CAG)", v:421.60, s:["cag25_3"]},
   {k:"Central (JNNURM) drain assistance lapsed, per CAG", v:83.59, s:["cag21"]},
-  {k:"\"Undue benefit\" to drain contractors (CAG)", v:35.31, s:["cag21"]},
+  {k:"\"Undue benefit\" to drain contractors: risk and cost clause not used (CAG 2021)", v:35.31, s:["cag21"]},
   {k:"Fire dept SDRF rescue funds unspent in bank", v:7.69, s:["cag25_es"]},
   {k:"Flood sensors project outlay (49 of 100 not working)", v:2.36, s:["cag25_5"]},
-  {k:"Urban flood model spent, no model", v:1.61, s:["cag25_5"]}
+  {k:"Urban flood model money spent; no model in place (CAG)", v:1.61, s:["cag25_5"]}
 ],
 prepShare:"Preparedness and capacity building got Rs 107.84 crore of Rs 18,699.88 crore in disaster releases, 2017 to 2023: under 1%.",
 comp: [
@@ -531,11 +531,11 @@ laws: [
   {n:"NDMA Urban Flooding Guidelines", y:"2010", ty:"Guideline", body:"NDMA", key:"Desilt drains before 31 Mar. Install 1 rain gauge per 4 sq km. Map all drains. Give early warning.", who:"States, ULBs", st:"in force", s:["ndma_uf"]},
   {n:"NDMA Heat Wave Guidelines", y:"2019", ty:"Guideline", body:"NDMA", key:"City and state heat action plans", who:"SDMA, ULBs", st:"in force", s:["ndma_heat"]},
   {n:"HC: Avenue Supermarts v BBMP", y:"2023", ty:"Court", body:"Karnataka HC", key:"Hydrological survey; drain data online; monitoring committee", who:"GBA, Chief Secretary", st:"compliance NF", s:["hc_2023"]},
-  {n:"HC: Citizens Action Group (WP 38401/2014)", y:"2014", ty:"Court", body:"Karnataka HC", key:"Remove drain encroachments; 2022: failure caused inundation", who:"GBA, Revenue", st:"pending", s:["clpr_cag","ll_hc2022"]},
+  {n:"HC: Citizens Action Group (WP 38401/2014)", y:"2014", ty:"Court", body:"Karnataka HC", key:"Remove drain encroachments. In 2022 the court said the situation 'has arisen as the BBMP has failed to perform its statutory duties of removal of encroachments'", who:"GBA, Revenue", st:"pending", s:["clpr_cag","ll_hc2022"]},
   {n:"HC: ESG v State (WP 817/2008)", y:"2012", ty:"Court", body:"Karnataka HC", key:"Lake protection committees", who:"State, KTCDA", st:"disposed", s:["esg_lakes"]},
   {n:"HC: Vijayan Menon (potholes)", y:"2015", ty:"Court", body:"Karnataka HC", key:"14 Aug 2026: report FIRs on pothole deaths", who:"GBA, State", st:"pending", s:["ll_pothole"]},
-  {n:"Lokayukta: KR Circle underpass", y:"2026", ty:"Lokayukta", body:"Karnataka Lokayukta", key:"GBA Chief Commissioner named respondent", who:"GBA, Central Corp, UDD", st:"pending", s:["dh_lokakr"]},
-  {n:"Lokayukta: Bowring wall collapse", y:"2026", ty:"Lokayukta", body:"Karnataka Lokayukta", key:"Lokayukta decided to register a suo motu case naming senior officials incl. the Chief Secretary and GBA Chief Commissioner (news, 30 Apr 2026); registration and outcome NF", who:"GBA, State", st:"pending", s:["dh_lokabow"]},
+  {n:"Lokayukta: KR Circle underpass", y:"2026", ty:"Lokayukta", body:"Karnataka Lokayukta", key:"The GBA Chief Commissioner's office is named as a respondent. A Lokayukta case is not a finding of fault. Outcome: NF", who:"GBA, Central Corp, UDD", st:"pending", s:["dh_lokakr"]},
+  {n:"Lokayukta: Bowring wall collapse", y:"2026", ty:"Lokayukta", body:"Karnataka Lokayukta", key:"The Lokayukta decided to register a suo motu case. It named senior offices, including the Chief Secretary and the GBA Chief Commissioner (news, 30 Apr 2026). A Lokayukta case is not a finding of fault. Registration and outcome: NF", who:"GBA, State", st:"pending", s:["dh_lokabow"]},
   {n:"RTI Act s.4(1)(b)", y:"2005", ty:"Act", body:"Parliament", key:"Proactive disclosure of functions, budgets, norms", who:"All public authorities", st:"in force", s:["rti"]}
 ],
 lakeBuffer: [
@@ -547,12 +547,12 @@ drainBuffer: [
 ],
 lawGaps: [
   {g:"No State DM Rules about 19 years after the DM Act", s:["udaya_rules"]},
-  {g:"KSDMA met 3 times in 6 years; no office or staff as of Sep 2024", s:["cag25_2"]},
+  {g:"KSDMA met 3 times in 2017 to 2023 (CAG); no office or staff as of Sep 2024", s:["cag25_2"]},
   {g:"Floodplain zoning law promised in 2021, not enacted", s:["cag25_5"]},
   {g:"No buffer boundary marks on any drain CAG checked", s:["cag21"]},
   {g:"Two conflicting official drain maps (BDA and BBMP)", s:["cag21"]},
   {g:"Over 40% of BWSSB properties without mandatory rainwater harvesting", s:["cag21"]},
-  {g:"Lake and drain buffers cut in 2025 while challenged in court", s:["hans_wp"]}
+  {g:"Lake and drain buffers were cut in 2025. A High Court petition challenges the cuts. The court issued notices on 14 Dec 2026", s:["hans_wp"]}
 ],
 
 // ---------- Accountability ----------
@@ -588,29 +588,29 @@ council: [
   {d:"20 May 2026", e:"SC extends to 31 Aug 2026", s:["tnm_sc2"]},
   {d:"17 Jul 2026", e:"SC extends to December 2026", s:["verd_sc3"]},
   {d:"13 Nov 2026", e:"SEC seeks 31 Jan 2027", s:["siasat_sec"]},
-  {d:"14 Dec 2026", e:"SC refuses two more months. It asks orally for polls by 31 Dec. It wants a schedule by 16 Dec. It asks if polls can end by 15 Feb 2027.", s:["dc_sc4","tnm_sc5"]},
+  {d:"14 Dec 2026", e:"In court, the SC declined a two-month extension (oral remarks, news). It asked orally for polls by 31 Dec. Written order: NF. It wants a schedule by 16 Dec. It asks if polls can end by 15 Feb 2027.", s:["dc_sc4","tnm_sc5"]},
   {d:"16 Dec 2026", e:"Hearing listed; outcome NF", s:["tnm_sc5"]}
 ],
 findings: [
   {b:"CAG Report 08 of 2025", d:"17 Dec 2025", f:"KSDMA met thrice in 2017 to 2023; no staff or office as of Sep 2024; local authorities had not prepared DM plans", w:"State, KSDMA", s:["cag25_2"]},
   {b:"CAG Report 08 of 2025", d:"17 Dec 2025", f:"49 of 100 drain sensors not working; flood model absent after Rs 1.61 crore; recommends fixing responsibility", w:"KSNDMC, Revenue (DM)", s:["cag25_5"]},
   {b:"CAG Report 2 of 2021", d:"15 Sep 2021", f:"Conflicting drain maps; no action on 714 encroachments; Rs 83.59 crore central aid lost; Rs 35.31 crore undue benefit; 780 MLD sewage in drains", w:"BBMP, BDA", s:["cag21"]},
-  {b:"Karnataka High Court", d:"12 Sep 2022", f:"Flooding due to BBMP failure to remove drain encroachments; 2019 order not complied", w:"BBMP, State", s:["ll_hc2022"]},
+  {b:"Karnataka High Court", d:"12 Sep 2022", f:"The situation 'has arisen as the BBMP has failed to perform its statutory duties of removal of encroachments'; 2019 directions 'have not been complied with'", w:"BBMP, State", s:["ll_hc2022"]},
   {b:"Karnataka High Court", d:"23 Nov 2023", f:"Drain blockage a perennial problem; ordered survey, online drain data, monitoring committee. Compliance NF", w:"BBMP, Chief Secretary", s:["hc_2023"]},
-  {b:"D'Cunha Commission", d:"11 Jul 2025", f:"Per news summaries of the public extract (full report not public): policing failure named as a main cause; stadium unsuitable for mass gatherings", w:"RCB, KSCA, DNA; five police officers", s:["tnm_stamp","sf_cunha"]},
+  {b:"D'Cunha Commission", d:"11 Jul 2025", f:"Per news summaries of the public extract (full report not public): policing failure named as a main cause; stadium unsuitable for mass gatherings", w:"RCB, KSCA, DNA; five police officers. The State said it will take legal action. A commission finding is not a court verdict. Court outcome: NF", s:["tnm_stamp","sf_cunha"]},
   {b:"Karnataka Lokayukta", d:"May 2025", f:"Rebuked BBMP and BWSSB over recurring floods; action-taken report sought. Status NF", w:"BBMP, BWSSB", s:["dh_loka25"]},
   {b:"Karnataka Lokayukta", d:"Nov 2025", f:"Raids over alleged Rs 250 crore civil works irregularities; nine officials named in an FIR (an FIR is not a finding of guilt)", w:"BBMP engineers", s:["nk_loka250"]},
   {b:"Legislature (Koliwad committee)", d:"2016 to 2017", f:"10,785 acres of lake area encroached across 1,547 lakes; 30% by government agencies", w:"Developers, BDA and other agencies", s:["tnm_koliwad"]}
 ],
 promises: [
-  {st:"Polls concluded before 30 Jun 2026 in all circumstances", by:"Supreme Court", d:"12 Jan 2026", ev:"Not met; extended twice", tone:"critical", s:["tnm_sc1","tnm_sc2","verd_sc3"]},
+  {st:"Polls concluded before 30 Jun 2026 in all circumstances", by:"Supreme Court", d:"12 Jan 2026", ev:"The Court extended the date twice in 2026", tone:"warning", s:["tnm_sc1","tnm_sc2","verd_sc3"]},
   {st:"Polls for all five corporations in December 2026", by:"Supreme Court", d:"17 Jul 2026", ev:"SEC sought Jan 2027; no poll schedule found as of 18 Dec", tone:"warning", s:["siasat_sec","tnm_sc5"]},
-  {st:"Flooding fixed in 166 of 210 localities (reported as 70%)", by:"D K Shivakumar (then Deputy CM)", d:"20 May 2025", ev:"166 of 210 computes to 79%. 210 spots still cited in Sep 2026", tone:"warning", s:["dks_166","oi_sep26"]},
+  {st:"Flooding fixed in 166 of 210 localities (reported as 70%)", by:"D K Shivakumar (then Deputy CM)", d:"20 May 2025", ev:"The report gives 166 of 210 as 70%. 166 of 210 is 79% (computed). News in Sep 2026 still cites 210 spots", tone:"warning", s:["dks_166","oi_sep26"]},
   {st:"Critical flood works done by end of May 2026 or suspension", by:"GBA review", d:"13 Apr 2026", ev:"Completion data NF; NDMA date is 31 Mar; known spots flooded 15 Sep 2026", tone:"warning", s:["nk_apr26","oi_sep26","ndma_uf"]},
   {st:"Most road projects done by Feb 2027", by:"Krishna Byre Gowda", d:"24 Nov 2026", ev:"Not yet due; no drain desilting date given", tone:"neutral", s:["week_kbg"]},
   {st:"Rs 5,000 crore five-year flood programme", by:"State Budget 2026-27", d:"6 Mar 2026", ev:"Release and spending NF", tone:"neutral", s:["tnm_bud26"]},
   {st:"Committee to monitor drains every monsoon", by:"Karnataka HC direction", d:"23 Nov 2023", ev:"Constitution or meetings NF", tone:"warning", s:["hc_2023"]},
-  {st:"Strengthen KSDMA with staff and regular meetings", by:"State reply to CAG", d:"Aug 2024", ev:"CAG: no infrastructure or staff even as of Sep 2024", tone:"critical", s:["cag25_2"]}
+  {st:"Strengthen KSDMA with staff and regular meetings", by:"State reply to CAG", d:"Aug 2024", ev:"CAG: no office or staff as of Sep 2024", tone:"critical", s:["cag25_2"]}
 ],
 
 // ---------- Priorities and alignment ----------
@@ -695,6 +695,7 @@ corrections: [
   {d:"20 Dec 2026", w:"Dengue row renamed 'Vector and water-borne disease'; rain and dengue sentence and ambulance ratio removed", y:"They suggested links that the record does not show"},
   {d:"20 Dec 2026", w:"Recovery figure shown as 22,496 of 1,10,407 'not started at audit', statewide", y:"Matches the CAG wording"},
   {d:"20 Dec 2026", w:"Density cites the ward delimitation, not the census; fire distance labelled straight line from an incomplete list", y:"Source and method stated"},
+  {d:"20 Dec 2026", w:"Legal and tone review: fire and collapse event text limited to what the cited sources say; Lokayukta, commission and court rows say a case or finding is not a verdict; court findings quoted in the court's words; loaded words and headline-style source labels replaced", y:"Keep each claim to its source and avoid any implied allegation"},
   {d:"20 Dec 2026", w:"Header says: independent public record, not a government site", y:"The name could read as an official control room"},
   {d:"18 Dec 2026", w:"Headline replaced with three countable facts (approved)", y:"The earlier draft overreached what the record shows"},
   {d:"18 Dec 2026", w:"Headline changed to the April 2026 rain record and the 2010 desilting rule", y:"Owner chose a new headline; both facts have sources (IMD via TNM; NDMA 2010)"},
@@ -739,7 +740,7 @@ worksAudit: [
   {k:"CAG 2021: 332 km built or remodelled to 2017-18; plans absent or deficient; works incomplete or abandoned", s:["cag21"]},
   {k:"BBMP local audit: objections on 91 drain works worth Rs 287 cr of Rs 490 cr (2019 to 2021)", s:["dh_swdaud"]},
   {k:"Lokayukta FIR on Rs 250 cr of civil works incl. drainage, RR Nagar (an FIR is not a finding of guilt)", s:["nk_loka250"]},
-  {k:"World Bank drain tenders cancelled over graft allegations; GBA took direct charge of drain works", s:["dh_tender","nk_gbawb"]}
+  {k:"About 16 drain tenders in the World Bank-funded programme were cancelled in Aug 2025 after complaints of irregularities (news). In Sep 2025, GBA took charge of the programme (news). The record does not link the two", s:["dh_tender","nk_gbawb"]}
 ],
 
 // ---------- People and capacity ----------
@@ -980,7 +981,7 @@ heatFacts: [
   {k:"Bengaluru city heat action plan", v:"None found, drafted or announced", s:["cm_hap"]}
 ],
 hapCompare: [
-  ["Issued by","KSDMA","KSDMA","Not printed; file metadata says DRAFT"],
+  ["Issued by","KSDMA","KSDMA","Issuing body not printed on the plan. The PDF file properties say draft"],
   ["Bengaluru chapter","No; calls for a megacity plan","No; same words","Yes: 4 lines; GBA-area DM Authority led by the Chief Commissioner"],
   ["Named heat nodal officer for Bengaluru","No","No","No (Chief Commissioner named as DM lead)"],
   ["Thresholds","IMD colour codes","IMD colour codes","IMD zone criteria plus KSNDMC station percentiles"],
@@ -1034,9 +1035,9 @@ mapLayers: {
   ac:{src:"bharatlas", lic:"LGD via bharatlas (CC0)"},
   lakes:{src:"osm", lic:"ODbL"},
   drains:{src:"osm", lic:"ODbL; proxy, not the official drain map"},
-  flood:{src:"jana", lic:"BBMP list via OpenCity and Janaagraha mirror; licence not stated. 70 of the 209 official spots; date not stated. Re-joined to wards by location"},
-  vuln:{src:"jana", lic:"OpenCity via Janaagraha mirror; licence not stated"},
-  fire:{src:"jana", lic:"OpenCity via Janaagraha mirror; licence not stated. 21 in source, 18 inside GBA; names missing"},
-  lakepts:{src:"jana", lic:"OpenCity via Janaagraha mirror; licence not stated. 207 in source; 183 inside GBA after removing 2 points at 0,0 and 22 outside"}
+  flood:{src:"jana", lic:"BBMP list via OpenCity and Janaagraha mirror; licence not confirmed. Shown for reference; we remove it on request. 70 of the 209 official spots; date not stated. Re-joined to wards by location"},
+  vuln:{src:"jana", lic:"OpenCity via Janaagraha mirror; licence not confirmed. Shown for reference; we remove it on request"},
+  fire:{src:"jana", lic:"OpenCity via Janaagraha mirror; licence not confirmed. Shown for reference; we remove it on request. 21 in source, 18 inside GBA; names missing"},
+  lakepts:{src:"jana", lic:"OpenCity via Janaagraha mirror; licence not confirmed. Shown for reference; we remove it on request. 207 in source; 183 inside GBA after removing 2 points at 0,0 and 22 outside"}
 }
 };

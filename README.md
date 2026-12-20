@@ -2,7 +2,7 @@
 
 Live site: https://ashwask.github.io/gba-war-room/
 
-This site is an independent public record of disaster risk. It is not a government site. It covers the Greater Bengaluru Authority (GBA) area. The area has 5 city corporations and 369 wards (2025 notice). The site shows what happened, who holds each duty, where the money goes, and what the law requires. Every figure has a source.
+This site is an independent public record of disaster risk. It is not a government site. GBA does not run or endorse it, and it does not issue warnings. It covers the Greater Bengaluru Authority (GBA) area. The area has 5 city corporations and 369 wards (2025 notice). The site shows what happened, who holds each duty, where the money goes, and what the law requires. Every figure has a source.
 
 The site is a record only. It makes no demands and has no calls to action.
 
@@ -132,11 +132,11 @@ The STE check tests four writing rules on each sentence of six or more words: 25
 | `gba_wards`, `gba_corporations`, `gba_boundary` | GBA ward delimitation 2025 via OpenCity, through bharatlas (Urban Morph) | CC0 label on bharatlas; the upstream body is the authority |
 | `assembly_ac` | Local Government Directory via bharatlas | CC0 |
 | `lakes`, `drains_osm` | OpenStreetMap contributors | ODbL. Drains are a stand-in, not the official raja kaluve map |
-| `flood_prone_points`, `flood_vulnerable_points`, `fire_stations`, `lakes_bbmp_points` | BBMP lists on OpenCity, via the Janaagraha ward-info-dashboard | The copy states no licence; upstream licence not checked |
+| `flood_prone_points`, `flood_vulnerable_points`, `fire_stations`, `lakes_bbmp_points` | BBMP lists on OpenCity, via the Janaagraha ward-info-dashboard | Licence not confirmed. Shown for reference; we remove a layer on request |
 
 Points outside GBA are removed. The source had 21 fire stations (18 inside GBA) and 207 lake points (183 inside GBA).
 
-Code: MIT (see `LICENSE`).
+Code: MIT (see `LICENSE`). The PM2.5 middle value computed from OAQ data is shared under CC BY-NC-SA 4.0, like its source.
 
 ## Open items
 

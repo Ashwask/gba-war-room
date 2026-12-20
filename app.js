@@ -385,7 +385,7 @@ function wardPanel(p) {
   const m = D.mlas[p.ac_no] || [];
   const corp = D.corps.find((c) => c.c === p.corporation) || {};
   $("#wardInfo").innerHTML = `<p class="eyebrow">${esc(p.corporation)} corporation · ${esc(p.zone_name || "")}</p><h4>Ward ${esc(p.ward_no)}: ${esc(p.ward_name)}</h4><p class="muted" lang="kn">${esc(p.ward_name_kn || "")}</p>
-  <dl><dt>Flood-prone spots</dt><dd>${p.fp}</dd><dt>Flood-vulnerable points</dt><dd>${p.fv}</dd><dt>Lakes (BBMP points)</dt><dd>${p.lk}</dd><dt>Fire stations in list</dt><dd>${p.fs}</dd><dt>Population (2011, as given to this ward)</dt><dd>${p.population_2011 ? esc(fmt(p.population_2011, 0)) : "NF"}</dd><dt>People per sq km (2011)</dt><dd>${p.density_2011 ? esc(fmt(p.density_2011, 0)) : "NF"}</dd><dt>Nearest listed fire station</dt><dd>${p.fire_km != null ? esc(p.fire_km) + " km (computed)" : "NF"}</dd><dt>Corporation DM plan (s.270)</dt><dd>None found</dd><dt>Elected councillor</dt><dd>None since Sep 2020</dd></dl>
+  <dl><dt>Flood-prone spots</dt><dd>${p.fp}</dd><dt>Flood-vulnerable points</dt><dd>${p.fv}</dd><dt>Lakes (BBMP points)</dt><dd>${p.lk}</dd><dt>Fire stations in list</dt><dd>${p.fs}</dd><dt>Population (2011, as given to this ward)</dt><dd>${p.population_2011 ? esc(fmt(p.population_2011, 0)) : "NF"}</dd><dt>People per sq km (2011)</dt><dd>${p.density_2011 ? esc(fmt(p.density_2011, 0)) : "NF"}</dd><dt>Nearest listed fire station</dt><dd>${p.fire_km != null ? esc(p.fire_km) + " km (computed)" : "NF"}</dd><dt>Corporation DM plan (s.270), a duty of the ${esc(p.corporation)} corporation</dt><dd>None found</dd><dt>Elected councillor</dt><dd>None since Sep 2020</dd></dl>
   <p class="eyebrow">Office holders, for the record</p><dl><dt>Corporation Commissioner</dt><dd>${esc(corp.comm || "NF")} (since ${esc(corp.since || "NF")})</dd></dl>
   <p class="eyebrow">Elected representative</p><dl><dt>Assembly seat (2025 ward notification)</dt><dd>${esc(p.ac_no)} ${esc(p.ac_name || "")}</dd><dt>MLA</dt><dd>${esc(m[1] || "NF")}</dd></dl>
   <p class="muted">Names show who holds an office now; they are not a finding of fault. Points are pre-GBA BBMP lists; zero does not mean no flooding.</p>`;
@@ -517,7 +517,7 @@ function rLive() {
     const failed = (k) => errs.includes(k);
     const blr = (L.alerts || []).filter((a) => a.bengaluru).slice(0, 3);
     const aqi = L.aqi || [];
-    box.innerHTML = `<div class="livecol"><p class="eyebrow">Official alerts for Bengaluru (NDMA SACHET)</p><p class="livehead" id="alertHead"></p><ul class="alerts" id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality (latest available)</p><div id="liveAqi"></div></div><p class="cap livefoot"></p>`;
+    box.innerHTML = `<div class="livecol"><p class="eyebrow">Alerts from NDMA SACHET that name Bengaluru (copied at build time)</p><p class="livehead" id="alertHead"></p><ul class="alerts" id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality (latest available)</p><div id="liveAqi"></div></div><p class="cap livefoot"></p>`;
     const ul = $("#liveAlerts"), head = $("#alertHead");
     const alertsOld = failed("alerts") ? `The alert feed was not read at the last build. This is the last good copy${L.alerts_at ? " (" + ist(new Date(L.alerts_at)) + ")" : ""}. ` : "";
     if (!blr.length) head.textContent = alertsOld + (failed("alerts") ? "It names no Bengaluru alert." : "No recent alert names Bengaluru.");
@@ -555,7 +555,8 @@ function rLive() {
     }
     const oq = document.createElement("div"); oq.className = "oaq";
     const lk = document.createElement("a"); lk.href = "https://oaq.notf.in/"; lk.target = "_blank"; lk.rel = "noopener"; lk.textContent = "Street-level map on oaq.notf.in";
-    const lic = document.createElement("p"); lic.className = "cap"; lic.textContent = "OAQ: open hyperlocal air quality data (NOTF, Rainmatter Foundation), CC BY-NC-SA 4.0. Networks: CPCB, CSTEP Airnet, Aurassure and others.";
+    const lic = document.createElement("p"); lic.className = "cap"; lic.textContent = "OAQ: open hyperlocal air quality data (NOTF, Rainmatter Foundation). Networks: CPCB, CSTEP Airnet, Aurassure and others. The middle value above is computed from OAQ data and shared under ";
+    const cc = document.createElement("a"); cc.href = "https://creativecommons.org/licenses/by-nc-sa/4.0/"; cc.target = "_blank"; cc.rel = "noopener"; cc.textContent = "CC BY-NC-SA 4.0"; lic.append(cc, ".");
     oq.append(lk, lic); wrap.appendChild(oq);
     const notes = (L.errors || []).map((e) => e.split(":")[0]).filter((k, i, a) => FEED[k] && a.indexOf(k) === i).map((k) => k === "oaq" && /no API key/.test((L.errors || []).join(" ")) ? "" : `The ${FEED[k]} was not read at the last build, so its data is older.`).filter(Boolean);
     const stale = hoursOld(L.fetched_iso) > 12 ? ` This build is over 12 hours old.` : "";
