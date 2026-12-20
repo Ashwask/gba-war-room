@@ -484,7 +484,7 @@ function rLive() {
     const box = $("#live");
     const blr = (L.alerts || []).filter((a) => a.bengaluru).slice(0, 3);
     const aqi = L.aqi || [];
-    box.innerHTML = `<div class="livecol"><p class="eyebrow">Official alerts for Bengaluru (NDMA SACHET)</p><p class="livehead" id="alertHead"></p><ul class="alerts" id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality (CPCB, ${aqi.length} city stations)</p><div id="liveAqi"></div></div><p class="cap livefoot"></p>`;
+    box.innerHTML = `<div class="livecol"><p class="eyebrow">Official alerts for Bengaluru (NDMA SACHET)</p><p class="livehead" id="alertHead"></p><ul class="alerts" id="liveAlerts"></ul></div><div class="livecol"><p class="eyebrow">Air quality now (OAQ and CPCB)</p><div id="liveAqi"></div></div><p class="cap livefoot"></p>`;
     const ul = $("#liveAlerts"), head = $("#alertHead");
     if (!blr.length) head.textContent = "No recent alert names Bengaluru.";
     else { const d = new Date(blr[0].time); const all = (L.alerts || []).filter((x) => x.bengaluru).length; head.textContent = `Latest: ${ago(d)}. Showing ${blr.length} of ${all} alerts in the feed that name Bengaluru.`; }
@@ -497,25 +497,32 @@ function rLive() {
       li.append(t, m, det); ul.appendChild(li);
     });
     const wrap = $("#liveAqi");
+    const PM = [[30, "Good", C.good], [60, "Satisfactory", "#9ccc65"], [90, "Moderate", C.warn], [120, "Poor", "#ec835a"], [250, "Very poor", C.crit], [1e9, "Severe", "#9b1c1c"]];
+    const oaqRows = (L.oaq || []).filter((r) => r.pm25 != null);
+    const cpcbStale = (L.errors || []).some((e) => /^aqi:/.test(e));
+    if (oaqRows.length) {
+      const v = oaqRows.map((r) => r.pm25).sort((x, y) => x - y), med = v[Math.floor(v.length / 2)], band = PM.find((b) => med <= b[0]);
+      wrap.innerHTML = `<div class="aqirow"><span class="aqiv">${esc(med)}</span><span class="cap">\u00b5g/m\u00b3 PM2.5</span><span class="aqic" style="border-color:${band[2]};color:${band[2]}">${esc(band[1])}</span></div><p class="livehead"></p><p class="cap prov"></p>`;
+      wrap.querySelector(".livehead").textContent = `Median of ${oaqRows.length} sensor networks in Bengaluru (OAQ). Band from CPCB 24-hour PM2.5 limits.`;
+      wrap.querySelector(".prov").textContent = oaqRows.map((r) => `${r.provider} ${r.pm25}`).join(" \u00b7 ") + " \u00b5g/m\u00b3. Rolling averages from each network.";
+    }
     if (aqi.length) {
       const vals = aqi.map((a) => a.aqi).sort((x, y) => x - y), med = vals[Math.floor(vals.length / 2)], top = aqi[0], c = aqiCat(med);
-      wrap.innerHTML = `<div class="aqirow"><span class="aqiv">${med}</span><span class="aqic" style="border-color:${c[3]};color:${c[3]}">${esc(c[1])}</span></div><p class="livehead"></p><p class="cap"></p>`;
-      wrap.querySelector(".livehead").textContent = `City median. ${c[2]}.`;
-      wrap.querySelector(".cap").textContent = `Highest: ${top.station.replace(/, Bengaluru.*$/, "")}, AQI ${top.aqi} (${aqiCat(top.aqi)[1]}, mainly ${top.param}). Reading of ${top.time.replace(/:00$/, "")} IST.`;
+      if (!oaqRows.length) wrap.innerHTML = `<div class="aqirow"><span class="aqiv">${esc(med)}</span><span class="aqic" style="border-color:${c[3]};color:${c[3]}">${esc(c[1])}</span></div>`;
+      const p = document.createElement("p"); p.className = "cap";
+      p.textContent = (cpcbStale ? "Last direct CPCB reading" : "CPCB stations now") + `: city median AQI ${med} (${c[1]}). Highest ${top.station.replace(/, Bengaluru.*$/, "")}, AQI ${top.aqi}, ${top.time.replace(/:00$/, "")} IST.`;
+      wrap.appendChild(p);
     }
     const oq = document.createElement("div"); oq.className = "oaq";
-    const rows = (L.oaq || []).filter((r) => r.pm25 != null);
-    const h = document.createElement("p"); h.className = "livehead";
-    if (rows.length) { h.textContent = "Hyperlocal sensors (OAQ): " + rows.map((r) => `${r.provider} PM2.5 ${r.pm25} \u00b5g/m\u00b3${r.nodes ? " from " + r.nodes + " sensors" : ""}`).join("; ") + "."; }
-    else { h.textContent = "Hyperlocal sensors: see the OAQ map for street-level readings across Bengaluru."; }
-    const lk = document.createElement("a"); lk.href = "https://oaq.notf.in/"; lk.target = "_blank"; lk.rel = "noopener"; lk.textContent = "Open oaq.notf.in";
-    const lic = document.createElement("p"); lic.className = "cap"; lic.textContent = "OAQ is an open platform for hyperlocal air quality data (NOTF, Rainmatter Foundation). Data licence: CC BY-NC-SA 4.0.";
-    oq.append(h, lk, lic); wrap.appendChild(oq);
-    box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} at build time. The site rebuilds every 6 hours. Alert summaries come from keywords, not a full translation; open "Original text" to read the alert.` + ((L.errors || []).length ? " One feed failed at the last build; older data is shown." : "");
-    if ((L.errors || []).every((e) => /^oaq: no API key/.test(e))) box.querySelector(".livefoot").textContent = box.querySelector(".livefoot").textContent.replace(" One feed failed at the last build; older data is shown.", "");
+    const lk = document.createElement("a"); lk.href = "https://oaq.notf.in/"; lk.target = "_blank"; lk.rel = "noopener"; lk.textContent = "Street-level map on oaq.notf.in";
+    const lic = document.createElement("p"); lic.className = "cap"; lic.textContent = "OAQ: open hyperlocal air quality data (NOTF, Rainmatter Foundation), CC BY-NC-SA 4.0. Networks: CPCB, CSTEP Airnet, Aurassure and others.";
+    oq.append(lk, lic); wrap.appendChild(oq);
+    box.querySelector(".livefoot").textContent = `Fetched ${L.fetched} at build time. The site rebuilds every 6 hours. Alert summaries come from keywords, not a full translation; open "Original text" to read the alert.` + ((L.errors || []).length ? " The direct CPCB feed does not reach the build server, so its station reading is older." : "");
+    if ((L.errors || []).every((e) => /^oaq: no API key/.test(e))) box.querySelector(".livefoot").textContent = box.querySelector(".livefoot").textContent.replace(" The direct CPCB feed does not reach the build server, so its station reading is older.", "");
   }).catch(() => {});
 }
 cite("Live strip", "AQI categories and health statements", "CPCB National AQI", ["cpcb_cat"]);
+cite("Live strip", "PM2.5 bands (24-hour): 0 to 30 good, 31 to 60 satisfactory, 61 to 90 moderate, 91 to 120 poor, 121 to 250 very poor, over 250 severe", "CPCB breakpoints", ["cpcb_pm"]);
 cite("Live strip", "Hyperlocal air quality sensors, Bengaluru", "link, and data at build time with an API key", ["oaq"]);
 cite("Live strip", "Public alerts for Karnataka", "fetched at build time", ["sachet_ka"]);
 cite("Live strip", "Hourly air quality, Bengaluru stations", "fetched at build time", ["cpcb_aqi"]);
