@@ -239,6 +239,7 @@ function rOverview() {
     return `<div class="cyc"><div class="rule"></div><p class="sn">${esc(g.n)}</p><h3>${esc(g.k)}</h3><p class="sd">${esc(g.d)}</p><p class="st">${esc(g.tools)}</p><div class="sv"><span class="v">${esc(g.stat)}</span><span class="k">${esc(g.statk)}</span></div><div class="sbar" role="img" aria-label="${ws.length} duties: ${["critical", "warning", "nf", "good"].map((st) => ws.filter((w) => w.st === st).length + " " + ST[st].toLowerCase()).join(", ")}">${seg}</div><p class="sc">${ws.length} ${ws.length === 1 ? "duty" : "duties"}: ${ws.filter((w) => w.st === "good").length} at target</p></div>`;
   }).join("");
   const sc = D.stages.map((g, i) => D.watch.filter((w) => w.stage === i + 1).length);
+  table($("#cycleMap"), ["NDMP 2019 phase or chapter", "On this site", "What the record shows"], D.cycleMap.map((r) => [r[0], r[1], r[2]]));
   $("#stageNote").textContent = `Of the ${D.watch.length} duties this site tracks, ${sc[0]} are about averting and warning, ${sc[1]} about recording losses, ${sc[2]} about relief and ${sc[3]} about recovery. This count shows what we found in the written record. It is not a count of every legal duty. We found fewer public records for the period after a disaster.`;
   $("#healthTiles").innerHTML = D.healthTiles.map((t) => `<div class="tile"><div class="v">${esc(t.v)}</div><div class="k">${esc(t.k)}</div></div>`).join("");
   table($("#health"), ["Hazard", "Health pathway", "Record"], D.health.map((h) => [h.h, h.p, h.v]));
@@ -455,12 +456,24 @@ cite("Bengaluru record: lakes", "Land cover change 1973 to 2016", "built-up 8% t
 function rWater() {
   tiles("water"); tiles("other");
   hbar($("#gw"), [{ k: "Bengaluru Urban", v: 177.28, valLabel: "177%", color: C.crit }, { k: "Safe limit", v: 70, valLabel: "70%", color: C.mute }], { labelW: 120 });
-  hbar($("#dengue"), D.dengue.map((r) => ({ k: r.y, v: r.v, color: C.s2 })), { labelW: 60 });
+  hbar($("#dengue"), D.dengue.map((r) => ({ k: r.y, v: r.v, tip: `${r.y}: ${fmt(r.v)} cases, ${r.d} deaths`, color: C.s2 })), { labelW: 60 });
+  $("#dengueNote").textContent = D.dengueNote;
   table($("#water"), ["Item", "Record"], D.water.map((f) => [f.k, f.v]));
+  const ob = {}; D.outbreaks.forEach((o) => { ob[o[2]] = (ob[o[2]] || 0) + 1; });
+  hbar($("#outbreakChart"), Object.entries(ob).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ k, v, color: C.s1 })), { labelW: 130 });
+  $("#outbreakNote").textContent = D.outbreakNote;
+  table($("#outbreaks"), ["Start", "Area", "Disease", "Cases", "Deaths", "Water test"], D.outbreaks.map((o) => [o[0], o[1], o[2], num(o[3]), num(o[4]), o[5]]));
 }
-cite("Hazards: water and disease", "Dengue cases, BBMP limits 2022 to 2024", "2,335; 11,136; 15,282", ["dh_dengue"]);
+cite("Hazards: water and disease", "Dengue cases and deaths, Karnataka 2021 to 2025", "7,325 to 32,886 cases", ["ncvbdc"]);
+cite("Hazards: water and disease", "Dengue, Bengaluru, 1 Jan to 20 Nov 2024", "15,565", ["ls_dengue24"]);
+cite("Hazards: water and disease", "Outbreaks reported to IDSP, Bengaluru Urban, 2022 to 2026", D.outbreaks.length + " outbreaks", ["idsp_wk"]);
 function rHazards() {
   tiles("heat"); tiles("storms"); subnav();
+  hbar($("#rainDays"), D.rainDays.map((r) => ({ k: r.k, v: r.v, valLabel: r.v + " days", color: r.past ? C.mute : C.s1 })), { labelW: 130 });
+  $("#rainDaysNote").textContent = D.rainDaysNote;
+  table($("#climateFacts"), ["Item", "Record"], D.climateFacts.map((f) => [f.k, f.v]));
+  table($("#ncrbCity"), ["Item", "Record"], D.ncrbCity.map((f) => [f.k, f.v]));
+  table($("#services"), ["Date", "Service", "What the record shows"], D.services.map((r) => [r[0], r[1], r[2]]));
   hbar($("#heatMax"), D.heatMax.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: r.v >= 40 ? C.crit : C.s2 })), { labelW: 60, max: 42 });
   $("#heatMaxNote").textContent = D.heatMaxNote;
   hbar($("#lst"), D.lst.map((r) => ({ k: r.y, v: r.v, valLabel: r.v + " C", color: C.s2 })), { labelW: 60, max: 40 });
@@ -488,12 +501,17 @@ D.stormFacts.forEach((f) => cite("Storms", f.k, f.v, f.s));
 /* ---------- PLACES AND PEOPLE ---------- */
 function rPlaces() {
   tiles("people");
+  hbar($("#shelters"), D.shelters.map((r) => ({ k: r.k, v: r.v, color: /Needed/.test(r.k) ? C.mute : C.s3 })), { labelW: 120 });
+  table($("#atRisk"), ["Group", "Record"], D.atRisk.map((f) => [f.k, f.v]));
   table($("#exposure"), ["Item", "Record"], D.exposure.map((f) => [f.k, f.v]));
   rCorps(); rAC();
 }
 /* ---------- RESPONSE SYSTEM ---------- */
 function rSystem() {
   tiles("system");
+  progress($("#hospCheck"), D.hospCheck.map((r) => ({ ...r, lbl: r.v + " of " + r.t, st: r.v / r.t >= 1 ? "good" : r.v / r.t >= 0.5 ? "warning" : "critical" })));
+  table($("#hospFacts"), ["Item", "Record"], D.hospFacts.map((f) => [f.k, f.v]));
+  table($("#channels"), ["Number or channel", "Record"], D.channels.map((f) => [f.k, f.v]));
   rStructure(); rPrior();
   table($("#capacity"), ["Item", "Record"], D.capacity.map((f) => [f.k, f.v]));
   counts($("#planChart"), D.plans, "st", ["exists", "partial", "missing", "unknown"], { exists: "Exists", partial: "Partial", missing: "Missing", unknown: "Not in public record" });
@@ -502,6 +520,16 @@ function rSystem() {
 D.exposure.forEach((f) => cite("People: exposure", f.k, f.v, f.s));
 D.capacity.forEach((f) => cite("People: capacity", f.k, f.v, f.s));
 D.water.forEach((f) => cite("People: water and disease", f.k, f.v, f.s));
+D.shelters.forEach((f) => cite("People: most at risk", "Night shelters: " + f.k, String(f.v), f.s));
+D.atRisk.forEach((f) => cite("People: most at risk", f.k, f.v, f.s));
+cite("Response: hospitals", "CAG test check of 29 health institutions", "23 disaster plans, 20 committees, 1 evacuation plan", ["cag24_health"]);
+D.hospFacts.forEach((f) => cite("Response: hospitals", f.k, f.v, f.s));
+D.channels.forEach((f) => cite("Response: helplines and coordination", f.k, f.v, f.s));
+D.climateFacts.forEach((f) => cite("Hazards: climate", f.k, f.v, f.s));
+cite("Hazards: climate", "Projected heavy rain days, Bengaluru Urban, 2021 to 2050", "over 100 mm: 2 to 31 or 47", ["ksapcc"]);
+D.ncrbCity.forEach((f) => cite("Hazards: NCRB", f.k, f.v, f.s));
+D.services.forEach((r) => cite("Hazards: services lost", r[0] + ", " + r[1], r[2], r[3]));
+D.cycleMap.forEach((r) => cite("Overview: national plan phases", r[0], r[2], r[3]));
 
 /* ---------- LIVE: official feeds, fetched at build time into data/live.json ---------- */
 const AQI = [[50, "Good", "Minimal impact", C.good], [100, "Satisfactory", "Minor breathing discomfort for sensitive people", "#9ccc65"], [200, "Moderate", "Breathing discomfort for people with lung, asthma or heart disease", C.warn], [300, "Poor", "Breathing discomfort for most people on long exposure", "#ec835a"], [400, "Very poor", "Respiratory illness on long exposure", C.crit], [1e9, "Severe", "Affects healthy people; serious for people with disease", "#9b1c1c"]];

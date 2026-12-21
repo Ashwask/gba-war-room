@@ -34,10 +34,10 @@ The page opens with the headline, six key numbers across all hazards, and the wa
 
 | Tab | Content |
 |---|---|
-| Overview | End goal; disaster cycle in four stages (avert and warn, record and assess, pay and relieve, recover and relocate) with each stage's duties and status; risk frame (hazard, exposure, vulnerability, capacity); deaths and events by hazard; whole-system gap to target; 42 duties by holder and status; hazard coverage grid for 10 hazards; the 42 duties by stage (dropdown) |
-| Hazards | All hazards first (deaths by hazard; plan, warning and death-count coverage), then flood and rain, heat, storms, water and disease, other emergencies. Each has tiles, charts and fact dropdowns |
-| Places and people | Who is exposed; five corporations; assembly constituency map and chart |
-| Response system | Operations centre, response tiles; plans that must exist; NDMA checklist; plan links; the chain, duties, capacity, climate governance and priorities (dropdowns) |
+| Overview | End goal; disaster cycle in four stages (avert and warn, record and assess, pay and relieve, recover and relocate) with each stage's duties and status; how the stages map to the four phases of the National Disaster Management Plan 2019, with response, insurance and social inclusion; risk frame (hazard, exposure, vulnerability, capacity); deaths and events by hazard; whole-system gap to target; 42 duties by holder and status; hazard coverage grid for 10 hazards; the 42 duties by stage (dropdown) |
+| Hazards | All hazards first (deaths by hazard; plan, warning and death-count coverage; projected heavy rain days; climate record; what NCRB shows for the city; services lost in events), then flood and rain, heat (with heat and health), storms, water and disease (official dengue totals, outbreaks reported to IDSP and their water tests), other emergencies. Each has tiles, charts and fact dropdowns |
+| Places and people | Who is exposed; night shelters and the people most at risk (homeless people, street vendors, construction and gig workers, migrants, children); five corporations; assembly constituency map and chart |
+| Response system | Operations centre, response tiles; plans that must exist; NDMA checklist; plan links; hospital disaster plans (CAG test check) and hospital safety rules; helplines, the Sahaaya complaint system and monsoon coordination; the chain, duties, capacity, climate governance and priorities (dropdowns) |
 | Money and works | Disaster fund; where the public record of money ends; concrete, nature-based and institution split; works list; announcements; audit findings; relief norms |
 | Law and accountability | Buffer changes; laws by status; deadlines by status; council timeline; laws, gaps, office holders, findings, MLAs and MPs (dropdowns) |
 | Sources | Method, corrections, not-found list, each figure and its source, all sources, map layers |
@@ -143,8 +143,9 @@ Code: MIT (see `LICENSE`). The PM2.5 middle value computed from OAQ data is shar
 - OAQ data uses the repository secret `OAQ_API_KEY`. Without it the air card only links to OAQ.
 - The CPCB air quality feed does not answer GitHub's servers. The live strip keeps the last good reading for 48 hours and says so.
 - GitHub stops scheduled workflows on a public repository after 60 days with no commits. The page says when a build is over 12 hours old.
-- NCRB publishes yearly city death totals by cause (ADSI). The Bengaluru rows are not yet on the site.
+- NCRB city tables (ADSI) give two groups only: forces of nature and other causes. The site shows 2018 and 2019 from the NCRB report. The 2020 to 2024 city rows did not load from NCRB or the open data portal.
+- Some figures rest on official documents that are now offline at the source. The site links an archived copy and says so.
 - Licence of the BBMP point layers (OpenCity) is not checked.
 - Some news figures come from search snippets, because Deccan Herald and other sites blocked automated reading. Check them in a browser. The research notes mark each one.
 - The election commission results site was down, so the MP list comes from news.
-- Not yet researched: earthquake preparedness. Not found: industrial hazard units and the district off-site plan, lists of hospitals and schools in flood zones, any damage and needs assessment, GBA control room numbers.
+- Not yet researched: earthquake preparedness. Not found: industrial hazard units and the district off-site plan, lists of hospitals and schools in flood zones, any damage and needs assessment, corporation control room numbers, official full-year dengue counts for the city, city heatstroke counts, slums near drains, disaster data by sex, an official log of service loss, Sahaaya counts by type.
