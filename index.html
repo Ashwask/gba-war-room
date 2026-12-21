@@ -58,6 +58,7 @@
   <div class="goalbar"><span class="eyebrow">End goal</span> <b id="goal"></b></div>
   <div class="stages" id="stages"></div>
   <p class="cap" id="stageNote"></p>
+  <details class="fold"><summary>The four stages and the national plan (NDMP 2019)</summary><p class="cap">The national plan has four phases: mitigation, preparedness, response and recovery. It also has chapters on insurance and social inclusion. This table shows where each sits on this site, and what the record shows.</p><div id="cycleMap" class="tablewrap"></div></details>
   <div class="riskframe" id="riskFrame"></div>
   <div class="card"><h3>Disasters and health</h3><div class="tiles" id="healthTiles"></div><details class="fold inner"><summary>How each hazard reaches health</summary><div id="health" class="tablewrap"></div></details><p class="cap" id="healthNote"></p></div>
   <div class="card"><h3>Deaths and events by hazard, 2022 to 2026</h3><p class="cap">News reports of each event. Heat, disease and chemical deaths are not in any public series.</p><div id="riskDeaths" class="chart"></div></div>
@@ -78,6 +79,10 @@
     <div class="card"><h4>Deaths by hazard type (news)</h4><div id="hazDeaths" class="chart"></div></div>
     <div class="card"><h4>Coverage by hazard: plan, warning, death count</h4><div id="hazCover" class="chart"></div></div>
   </div>
+  <div class="card"><h4>Projected days of heavy rain, Bengaluru Urban (state climate plan)</h4><div id="rainDays" class="chart"></div><p class="cap" id="rainDaysNote"></p></div>
+  <details class="fold"><summary>Climate: projections and the record</summary><div id="climateFacts" class="tablewrap"></div></details>
+  <details class="fold"><summary>Deaths by cause: what NCRB shows for the city</summary><div id="ncrbCity" class="tablewrap"></div></details>
+  <details class="fold"><summary>Services lost in events: power, water, metro</summary><div id="services" class="tablewrap"></div></details>
   <h3 id="h-flood">Flood and rain</h3>
   <div class="tiles" id="tiles-flood"></div>
   <div class="card"><h4>Flood works against target</h4><div id="floodProgress" class="chart"></div></div>
@@ -119,8 +124,10 @@
   <div class="tiles" id="tiles-water"></div>
   <div class="grid2">
     <div class="card"><h4>Groundwater extraction against recharge, Bengaluru Urban (CGWB 2025)</h4><div id="gw" class="chart"></div></div>
-    <div class="card"><h4>Dengue cases, BBMP limits</h4><div id="dengue" class="chart"></div></div>
+    <div class="card"><h4>Dengue cases, Karnataka (NCVBDC)</h4><div id="dengue" class="chart"></div><p class="cap" id="dengueNote"></p></div>
   </div>
+  <div class="card"><h4>Outbreaks reported to IDSP, Bengaluru Urban, 2022 to 2026</h4><div id="outbreakChart" class="chart"></div><p class="cap" id="outbreakNote"></p></div>
+  <details class="fold"><summary>Each outbreak and its water test</summary><div id="outbreaks" class="tablewrap"></div></details>
   <details class="fold"><summary>Water and disease facts</summary><div id="water" class="tablewrap"></div></details>
 
   <h3 id="h-other">Other emergencies</h3>
@@ -132,6 +139,8 @@
   <h3>People</h3>
   <div class="tiles" id="tiles-people"></div>
   <details class="fold"><summary>Exposure facts</summary><div id="exposure" class="tablewrap"></div></details>
+  <div class="card"><h4>Night shelters for homeless people, BBMP area</h4><div id="shelters" class="chart"></div><p class="cap">The 2021 figures are from a High Court order. The 2025 figure is from news. A shelter that exists may not be working. The count of working shelters in 2025: NF.</p></div>
+  <details class="fold"><summary>People most at risk</summary><div id="atRisk" class="tablewrap"></div></details>
   <h3>Five corporations</h3>
   <div class="grid2">
     <div class="card"><h4>Mapped flood points per 100 sq km (indicative)</h4><div id="corpDensity" class="chart"></div></div>
@@ -153,6 +162,9 @@
     <div class="card"><h4>NDMA urban flood checklist</h4><div id="ndmaChart" class="chart"></div></div>
     <div class="card"><h4>Do the plans refer to each other?</h4><div id="links" class="tablewrap"></div></div>
   </div>
+  <div class="card"><h4>Health institutions with a disaster plan, CAG test check of 29 in 5 districts incl. Bengaluru Urban (audit period 2016-17 to 2021-22)</h4><div id="hospCheck" class="chart"></div><p class="cap">Target is all 29: NDMA 2016 says every hospital must have a disaster plan. Colour shows the share of the 29, not a CAG rating.</p></div>
+  <details class="fold"><summary>Hospitals and hospital safety</summary><div id="hospFacts" class="tablewrap"></div></details>
+  <details class="fold"><summary>Helplines, complaints and coordination</summary><div id="channels" class="tablewrap"></div></details>
   <details class="fold"><summary>The chain, national to ward</summary><p class="cap">Red: a primary record shows it is missing. Grey dashed: not in public record.</p><div id="tiers" class="tiers"></div></details>
   <details class="fold"><summary>Who does what in a flood</summary><div id="duties" class="tablewrap"></div></details>
   <details class="fold"><summary>Response capacity and warnings</summary><div id="capacity" class="tablewrap"></div></details>

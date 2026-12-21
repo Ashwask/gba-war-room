@@ -194,7 +194,47 @@ SRC: {
   dh_dengue: ["Deccan Herald: take preventive measures for dengue, BBMP chief", "https://www.deccanherald.com/india/karnataka/bengaluru/take-preventive-measures-for-dengue-bbmp-chief-instructs-officials-3477243", "N", "Apr 2025"],
   nk_lepto:  ["News Karnataka: leptospirosis cases rise to 2,042 in Karnataka", "https://newskarnataka.com/karnataka/bengaluru/leptospirosis-cases-rise-to-2042-in-karnataka-by-mid-november-say-health-officials/16112025/", "N", "16 Nov 2025"],
   udaya_alp: ["Udayavani: Bengaluru second city with 90 m aerial ladder platform", "https://english.udayavani.com/article/bengaluru-becomes-second-city-in-india-to-have-90-metre-aerial-ladder-platform-for-fire-services/1368831", "N", "Oct 2022"],
-  ncrb_adsi: ["NCRB: Accidental Deaths and Suicides in India (yearly; city tables for 53 mega cities, by cause)", "https://www.ncrb.gov.in/accidental-deaths-suicides-in-india-adsi.html", "P", "yearly"],
+  ncrb_adsi: ["NCRB: Accidental Deaths and Suicides in India (yearly; city tables for 53 mega cities)", "https://www.ncrb.gov.in/accidental-deaths-suicides-in-india-adsi.html", "P", "yearly"],
+  ncrb19:    ["NCRB ADSI 2019, Tables 1.2 and 1.3, city-wise accidental deaths (NCRB report; copy hosted by Citizen consumer and civic Action Group)", "https://www.cag.org.in/sites/default/files/database/Accidental%20Deaths%20%26%20Suicides%20in%20India%202019.pdf", "P", "2020"],
+  hans_ncrb23:["The Hans India: Bengaluru accidental and suicide deaths, NCRB 2023", "https://assets.thehansindia.com/karnataka/capital-ranks-third-in-accidental-and-suicide-deaths-ncrb-1011811", "N", "4 Oct 2025"],
+  ncvbdc:    ["NCVBDC (MoHFW): dengue cases and deaths by state, 2021 to 2026 (2026 provisional to 30 Apr)", "https://ncvbdc.mohfw.gov.in/Doc/Dengue-Cases-deaths-2021-2026-till-April.pdf", "P", "Jun 2026"],
+  ls_dengue24:["Lok Sabha Unstarred Question 831, MoHFW reply: dengue in Bengaluru and the rest of Karnataka", "https://eparlib.sansad.in/bitstream/123456789/2983510/1/AU831_Prehwr.pdf", "P", "29 Nov 2024"],
+  idsp_wk:   ["IDSP weekly outbreak reports (MoHFW), 2022 to week 41 of 2026", "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=406&lid=3689", "P", "Oct 2026"],
+  ngt_kspcb: ["KSPCB counter affidavit to the National Green Tribunal, OA 1219 of 2024 (Kodichikkanahalli drain)", "https://www.greentribunal.gov.in/sites/default/files/news_updates/COUNTER%20AFFIDAVIT%20BY%20KARNATAKA%20SPCB%20IN%20OA%20NO.%201219%20of%202024%20News%20Item%20titled%20KPSCB%20directs%20BBMP%20to%20redirect%20sewage%20flow%20in%20Kodichikkanahalli%20appearing%20in%20The%20Hindu%20dated%2018.09.2024.pdf", "P", "29 Aug 2025"],
+  dte_chol24:["Down To Earth: how Karnataka is trying to prevent a cholera outbreak", "https://www.downtoearth.org.in/amp/story/health/24x7-makeshift-clinics-testing-food-water-at-gatherings-how-karnataka-is-trying-prevent-cholera-outbreak-amid-rising-heat-95815", "N", "26 Apr 2024"],
+  imd_ka:    ["IMD: Climate of Karnataka (Bengaluru Urban district chapter)", "https://imdpune.gov.in/library/public/Climate%20of%20Karnataka.pdf", "P", "2025"],
+  adb_metro: ["ADB: Bengaluru Metro Rail Project climate change assessment (quotes the 2011 state climate plan)", "https://www.adb.org/sites/default/files/linked-documents/ind-53326-001-ld-11.pdf", "P", "Nov 2020"],
+  ndmp19:    ["NDMA: National Disaster Management Plan 2019", "https://ndma.gov.in/sites/default/files/PDF/ndmp-2019.pdf", "P", "Nov 2019"],
+  fc15_ch8:  ["XV Finance Commission report 2021-26, Ch 8 Disaster Risk Management (UP SDMA copy)", "https://sdma.up.gov.in/front/assets/img/upsdma/fc_recommendation3.pdf", "P", "2020"],
+  air_oct24: ["All India Radio News: civic agencies, NDRF and SDRF teams working in Bengaluru", "https://www.newsonair.gov.in/bengaluru-civic-agencies-ndrf-and-sdrf-teams-working-to-ease-the-situation", "N", "22 Oct 2024"],
+  ll_shelter:["LiveLaw: High Court on night shelters for homeless people in Bengaluru", "https://www.livelaw.in/news-updates/ensure-night-shelters-for-homeless-are-operational-in-bengaluru-within-3-months-karnataka-high-court-177974", "N", "22 Jul 2021"],
+  cm_shelter:["Citizen Matters: Bengaluru homeless shelters after DAY-NULM", "https://citizenmatters.in/bengaluru-homeless-shelters-condition-post-day-nulm/", "N", "7 Jul 2025"],
+  tnm_homeless:["The News Minute: Bengaluru's homeless citizens", "https://www.thenewsminute.com/karnataka/invisible-in-plain-sight-how-bengaluru-erases-its-homeless-citizens", "N", "1 Sep 2025"],
+  tnm_vend:  ["The News Minute: Bengaluru street vendors and the 2024 survey", "https://www.thenewsminute.com/karnataka/bengaluru-street-vendors-are-being-cleared-out-but-is-bbmp-bending-laws-for-it-2", "N", "14 Jun 2025"],
+  cag_bocw:  ["CAG: Welfare of building and other construction workers, Karnataka, Executive Summary", "https://cag.gov.in/uploads/download_audit_report/2025/Preface-and-Executive-summary-068a5aa5cc0eb63.76959782.pdf", "P", "2025"],
+  gig_act:   ["Karnataka Platform Based Gig Workers (Social Security and Welfare) Act 2025, Act 72 of 2025 (PRS copy)", "https://prsindia.org/files/bills_acts/acts_states/karnataka/2025/Act72of2025KA.pdf", "P", "2025"],
+  tnm_migr:  ["The News Minute: Census 2011 migration data for south India", "https://www.thenewsminute.com/news/andhra-has-highest-no-migrants-south-india-reveals-census-migration-data-106449", "N", "31 Jul 2019"],
+  tnm_school:["The News Minute: holiday for schools as IMD issues orange alert", "https://www.thenewsminute.com/karnataka/bengaluru-rainfall-govt-declares-holiday-as-imd-issues-orange-alert", "N", "21 Oct 2024"],
+  cp_bescom: ["Country and Politics: BESCOM storm damage, 29 Apr 2026", "https://www.countryandpolitics.in/?p=129958", "N", "1 May 2026"],
+  tnm_tkh:   ["The News Minute: water supply hit as pumping station floods", "https://www.thenewsminute.com/karnataka/bengaluru-water-supply-be-affected-pumping-station-flooded-list-areas-167547", "N", "5 Sep 2022"],
+  an_tkh:    ["Asianet Newsable: drinking water supply hit by flooded pumping station", "https://newsable.asianetnews.com/india/bengalurus-drinking-water-supply-to-be-affected-due-to-flooded-pumping-station-adt-rhqge3", "N", "5 Sep 2022"],
+  tnm_metro24:["The News Minute: 206 trees uprooted, metro disrupted", "https://thenewsminute.com/karnataka/heavy-rains-in-bengaluru-206-trees-uprooted-metro-disrupted", "N", "3 Jun 2024"],
+  nk_metro24:["News Karnataka: metro services disrupted by fallen tree", "https://newskarnataka.com/bengaluru/bengaluru-metro-services-disrupted-by-fallen-tree-operations-restored/16102024/", "N", "16 Oct 2024"],
+  oi_metro26:["Oneindia: Purple Line disruption in heavy rain", "https://www.oneindia.com/bengaluru/namma-metro-purple-line-towards-challaghatta-faces-disruption-amid-heavy-bengaluru-rain-8099831.html", "N", "26 May 2026"],
+  gba_web:   ["Greater Bengaluru Authority website (helpline 1533; Sahaaya 2.0)", "https://gba.karnataka.gov.in", "P", "20 Dec 2026"],
+  bwssb_web: ["BWSSB website (call centre 1916)", "https://bwssb.karnataka.gov.in/english", "P", "20 Dec 2026"],
+  tnm_112:   ["The News Minute: Karnataka launches emergency number 112", "https://www.thenewsminute.com/karnataka/karnataka-govt-launches-new-emergency-helpline-number-112-111544", "N", "1 Nov 2019"],
+  bl_rain26: ["The Bengaluru Live: civic body on rain complaints after 77 mm", "https://thebengalurulive.com/bengaluru-rains-civic-body-promises-resolution-of-complaints-within-3-hours-77-mm-downpour-triggers-flooding-tree-falls/", "N", "29 Apr 2026"],
+  nk_sahaaya:["News Karnataka: single platform for civic complaints", "https://newskarnataka.com/karnataka/bengaluru/bengaluru-to-launch-single-platform-for-all-civic-complaints/16072026/", "N", "16 Jul 2026"],
+  nk_premon: ["News Karnataka: GBA pre-monsoon directions to engineers", "https://newskarnataka.com/bengaluru/finish-flood-works-by-may-or-face-suspension-bengaluru-warns-engineers/13042026/", "N", "13 Apr 2026"],
+  pw_east:   ["Property World: East City Corporation sub-division flood teams", "https://propertyworldglobal.com/formation-of-sub-division-level-urban-flood-management-teams-for-monsoon-preparedness-d-s-ramesh/", "N", "1 May 2026"],
+  ncdc_heat26:["NCDC: heat advisory for State Health Departments, Summer 2026", "https://ncdc.mohfw.gov.in/uploads/pdf/4.%20Heat%20wave%20advisory%20for%20State%20Health%20department_2026.pdf", "P", "2026"],
+  sapcchh:   ["Karnataka State Action Plan on Climate Change and Human Health 2022-27 (NCDC; archived copy)", "https://web.archive.org/web/20250318231001/https://ncdc.mohfw.gov.in/wp-content/uploads/2025/01/13_SAPCCHH_Karnataka_21-10-24.pdf", "P", "Oct 2024"],
+  npcchh24:  ["NCDC: Report of heat-related activities 2024, NPCCHH (archived copy)", "https://web.archive.org/web/20260204011453/https://ncdc.mohfw.gov.in/wp-content/uploads/2024/12/Report-of-Heat-Related-Activities-2024_NPCCHH.pdf", "P", "Dec 2024"],
+  tnm_hs26:  ["The News Minute: heatstroke cases by state, Lok Sabha reply", "https://thenewsminute.com/telangana/telangana-tops-indias-heatstroke-cases-heatwaves-explained", "N", "5 Aug 2026"],
+  ndma_hosp: ["NDMA Guidelines: Hospital Safety (NHSRC copy)", "https://nhsrcindia.org/sites/default/files/2021-05/Guidelines-Hospital-Safety.pdf", "P", "Feb 2016"],
+  cag24_health:["CAG Report 8 of 2024, Public health infrastructure and health services, Karnataka", "https://cag.gov.in/uploads/download_audit_report/2024/Report-No.-8,-2024,-Karnataka-06a2bce5ec213d0.88550062.pdf", "P", "2024"],
+  md_fire25: ["Medical Dialogues: Karnataka hospitals with fire safety approval (Health Minister in the Council)", "https://medicaldialogues.in/news/health/hospital-diagnostics/shocking-only-329-of-8728-hospitals-meet-have-fire-safety-approval-in-karnataka-153290", "N", "12 Aug 2025"],
   undrr:     ["UNDRR: Sendai Framework for Disaster Risk Reduction 2015 to 2030", "https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030", "P", "2015"],
   dh_bcapt:  ["Deccan Herald: action plan to help Bengaluru become carbon neutral by 2050", "https://www.deccanherald.com/india/karnataka/bengaluru/govt-action-plan-to-help-bengaluru-become-carbon-neutral-by-2050-2772580", "N", "Dec 2023"]
 },
@@ -375,6 +415,8 @@ conflicts: [
   ["29 Apr 2026 deaths","10 (TNM)","9 (Free Press Journal)"],
   ["Flood-prone spots","209 with 166 mitigated (May 2025)","210, 211, 198, 182 in other years"],
   ["Lake count","183 live lakes (BBMP)","187 (Minister); others up to about 300"],
+  ["Karnataka heatstroke deaths, 2024","0 (state report in the NCDC 2024 report)","5 in MoHFW data (Down To Earth table, search result only)"],
+  ["Dengue, Bengaluru, 2024","15,282 in BBMP limits (news; also reported as a Karnataka total)","15,565 from 1 Jan to 20 Nov (Lok Sabha reply)"],
   ["Drain length","842 km (CAG 2021)","about 860 km (2025)"],
   ["Lake encroachment","10,785 acres (Koliwad)","10,472 acres (earlier figure)"],
   ["2024 water shortfall","500 MLD (CM)","1,680 MLD (BWSSB, per news)"],
@@ -642,6 +684,128 @@ alignment: [
 ],
 
 // ---------- Gaps ----------
+// ---------- Expert gaps (added 20 Dec 2026) ----------
+// Outbreaks the State reported to IDSP, Bengaluru Urban. Place is the area, not the building.
+outbreaks: [
+  ["31 May 2022","Ward 150, Bellandur (Mahadevapura zone)","Cholera",169,1,"No water result given; all 5 stool samples had cholera"],
+  ["26 Nov 2022","Kannuru (East taluk)","Diarrhoea",104,0,"All water samples not fit to drink"],
+  ["19 Jan 2023","Varthur (Mahadevapura zone)","Diarrhoea",44,0,"Water result awaited at report"],
+  ["8 Feb 2023","Bengaluru Urban","Chickenpox",29,0,"Not applicable"],
+  ["19 Apr 2023","Bidarahalli (East taluk)","Diarrhoea",297,0,"Four water samples not fit to drink"],
+  ["7 Jun 2023","Ward 191, Singasandra (Bommanahalli)","Diarrhoea",99,0,"5 of 10 water samples not fit to drink"],
+  ["24 Aug 2023","Ward 11, Byatarayanapura","Chikungunya",8,0,"Not applicable"],
+  ["30 Aug 2023","Palace Guttahalli","Diarrhoea",16,0,"1 water sample had E. coli"],
+  ["28 Mar 2024","Kadugondanahalli","Diarrhoea",5,0,"1 water sample not fit to drink"],
+  ["6 Apr 2024","A medical college hostel","Cholera",47,0,"Water sample fit to drink"],
+  ["27 Nov 2025","GBA South area","Diarrhoea",26,0,"5 of 34 water samples not fit to drink"],
+  ["16 Mar 2026","Agrahara (Yelahanka)","Diarrhoea",83,0,"1 tap sample had faecal contamination"],
+  ["22 Jun 2026","Bengaluru South taluk","Diarrhoea",36,0,"2 water samples not fit to drink"],
+  ["25 Jun 2026","Shantala Nagar","Diarrhoea",14,0,"4 of 6 water samples not fit to drink"],
+  ["30 Jul 2026","Kengeri (Bengaluru South)","Dengue",10,0,"Not applicable"],
+  ["3 Sep 2026","Hunasamaranahalli (Yelahanka)","Gastroenteritis",41,0,"1 of 3 water samples not fit to drink"]
+],
+outbreakNote:"Outbreaks in Bengaluru Urban district that the State reported to IDSP. We read the weekly reports for 2022 to week 41 of 2026, except 2022 week 31, 2023 weeks 26 to 32, 39 to 41, 43 and 47 to 52, and 2025 weeks 1 to 13. So 16 is the count we found, not a full count. The district is larger than the GBA area. IDSP lists outbreaks that states report, not all cases. In 10 of the 13 diarrhoea, gastroenteritis and cholera outbreaks, at least one water sample was not fit to drink. The reports for 2022 weeks 36 to 40 (Sep 2022 floods) and 2025 weeks 20 to 22 (May 2025 rain) have no Bengaluru Urban entry. This does not show whether outbreaks happened in those weeks.",
+
+// NCRB city table: two groups only
+ncrbCity: [
+  {k:"Accidental deaths, Bengaluru city (NCRB)", v:"3,643 (2018); 4,016 (2019; 47.2 for each 1 lakh people); 4,414 (2023, news)", s:["ncrb19","hans_ncrb23"]},
+  {k:"Of these, deaths from forces of nature (flood, lightning, heat and others)", v:"0 (2018); 0 (2019). NCRB counts drowning, electrocution, falls and collapse as other causes, not as forces of nature", s:["ncrb19"]},
+  {k:"City deaths by cause (drowning, electrocution, collapse, fire)", v:"NF: the printed city table (Table 1.2) gives two groups only. NCRB says more city tables are on its website (Additional Tables for ADSI); we could not open them", s:["ncrb19"]},
+  {k:"City rows for 2020 to 2024", v:"NF: the NCRB and data.gov.in tables could not be opened (Dec 2026)", s:["ncrb_adsi"]}
+],
+
+// Climate: projections and the observed record
+rainDays: [
+  {k:"100+ mm, past", v:2, past:1},
+  {k:"100+ mm, RCP4.5", v:31},
+  {k:"100+ mm, RCP8.5", v:47},
+  {k:"51-100 mm, past", v:33, past:1},
+  {k:"51-100, RCP4.5", v:87},
+  {k:"51-100, RCP8.5", v:89}
+],
+rainDaysNote:"Days of 51 to 100 mm and of over 100 mm rain, from the state climate plan (Version 2, Figure 3.13), Bengaluru Urban district. Past is 1987 to 2016 (grey); projections are 2021 to 2050 (blue). In the plan, the day counts for each period add to 3,660 days. This matches 30 seasons of June to September, so October and November rain may not be in these counts (computed). These are model counts for the district, not station records. A projection is a model result, not a forecast. RCP 4.5 and RCP 8.5 are two emission paths.",
+climateFacts: [
+  {k:"Projected rain, Jun to Sep, 2021 to 2050 (RCP 4.5)", v:"10% to 15% more than 1987 to 2016", s:["ksapcc"]},
+  {k:"Projected days over 100 mm in each season, 2021 to 2050 (state climate plan)", v:"1 more (RCP 4.5); 2 more (RCP 8.5)", s:["ksapcc"]},
+  {k:"Projected drought years, 2021 to 2050", v:"3 fewer (RCP 4.5); 4 fewer (RCP 8.5)", s:["ksapcc"]},
+  {k:"Projected rise in mean maximum temperature, 2021 to 2050 (2011 plan, older scenario A1B)", v:"2.06 C over 1961 to 1990. Do not compare with the RCP rows", s:["adb_metro"]},
+  {k:"Heatwave days, projected, Bengaluru Urban", v:"NF", s:[]},
+  {k:"City climate plan (BCAP) projections", v:"NF: the plan text was not reachable online for us", s:[]},
+  {k:"Average yearly rain, Bengaluru Urban (IMD, 1971 to 2020)", v:"816.2 mm on 48 rainy days; 55% falls Jun to Sep", s:["imd_ka"]},
+  {k:"Heaviest rain in 24 hours on record, district (IMD)", v:"256.0 mm at Yelahanka, 30 Oct 1991", s:["imd_ka"]},
+  {k:"Excess rain years, district (IMD, 1971 to 2020)", v:"13", s:["imd_ka"]}
+],
+
+// People most at risk
+shelters: [
+  {k:"Needed, 2021", v:84, s:["ll_shelter"]},
+  {k:"Working, 2021", v:10, s:["ll_shelter"]},
+  {k:"Exist, 2025", v:48, s:["cm_shelter"]}
+],
+atRisk: [
+  {k:"Homeless people", v:"6,864 in Bengaluru Urban (Census 2011, news). Current GBA count: NF", s:["tnm_homeless"]},
+  {k:"Night shelters", v:"High Court, Jul 2021: 84 needed in the BBMP area and 10 working; it set 3 and 6 month deadlines. 48 in place in 2025; national DAY-NULM funding for 40 of them has ended (news)", s:["ll_shelter","cm_shelter"]},
+  {k:"Street vendors", v:"27,665 to be recognised after the Sep to Dec 2024 survey (Deputy Chief Minister, May 2025); ID cards not issued at Jun 2025 (news)", s:["tnm_vend"]},
+  {k:"Construction workers", v:"42,50,122 registered in Karnataka; CAG found the register not well checked. Bengaluru figure: NF", s:["cag_bocw"]},
+  {k:"Gig workers", v:"The 2025 Act (s.16) requires rest periods and rest and sanitary facilities. It has no clause on heat or rain", s:["gig_act"]},
+  {k:"Migrants", v:"44,29,433 in BBMP limits (Census 2011 migration table, news). About 52% of the 84,95,492 people in the ward table (computed; the two tables may not use the same area)", s:["tnm_migr","census_pca"]},
+  {k:"Children", v:"Schools and anganwadis closed for rain on 21 Oct 2024 (Deputy Commissioner, news). List of schools in flood zones: NF", s:["tnm_school"]},
+  {k:"Slums near drains or flood spots", v:"NF: no official count", s:[]},
+  {k:"Women", v:"NF: no disaster deaths or relief data by sex", s:[]},
+  {k:"Homes removed in drain and lake drives", v:"NF: no official total, 2022 to 2026", s:[]}
+],
+
+// Services lost in events
+services: [
+  ["5 to 6 Sep 2022","Water","T.K. Halli pumping station (Mandya district) flooded. BWSSB said there would be no supply on 5 and 6 Sep in many areas (about 50 in one report; the TNM list names more)",["tnm_tkh","an_tkh"]],
+  ["2 Jun 2024","Metro","Tree on the Purple Line track, MG Road to Indiranagar, from 7:26 pm; normal service the next morning",["tnm_metro24"]],
+  ["16 Oct 2024","Metro","Tree near SV Road station; limited service from 6:15 am to 8:05 am",["nk_metro24"]],
+  ["29 Apr 2026","Power","Inside GBA: 186 poles and 38 transformers down (Rs 50.52 lakh). The BESCOM helpline logged 12,311 complaints (area not stated)",["cp_bescom"]],
+  ["26 May 2026","Metro","Branch on the Purple Line track, ITPL to Sathya Sai Hospital; service stopped from 6 pm",["oi_metro26"]],
+  ["Any year","Telecom","NF: no outage count found",[]],
+  ["Any year","All","NF: no official log of service loss from BESCOM, BWSSB, BMRCL or the airport; no critical services list for the city",[]]
+],
+
+// The site's four stages against the national plan
+cycleMap: [
+  ["Mitigation (prevention and risk reduction)","01 Avert and warn","Drain and lake works, buffers, plans",["ndmp19"]],
+  ["Preparedness","01 Avert and warn","Warnings, drills and control rooms. CAG: no mock drills for natural hazards in the districts it checked",["ndmp19","cag25_2"]],
+  ["Response","Response system tab (not a stage)","NDRF and SDRF teams worked the Oct 2024 floods (news). GBA control room count: NF",["ndmp19","air_oct24"]],
+  ["Recovery (restoration to building back better)","02 Record, 03 Pay, 04 Recover","NDMP puts damage assessment inside recovery. No damage and needs assessment found for any Bengaluru event",["ndmp19"]],
+  ["Risk transfer and insurance (NDMP 11.8)","Not a stage","NDMP: the Government of India \"is acting as a self-insurer\" for relief funds. The 15th Finance Commission proposed four insurance measures for NDMA to study. Karnataka scheme and home insurance uptake: NF",["ndmp19","fc15_ch8"]],
+  ["Social inclusion (NDMP Ch 4)","People tab (not a stage)","Households paid after the 2024 to 2026 events: NF. Relief for lost work (vendors, daily workers): NF",["ndmp19"]]
+],
+
+// Hospitals: safety rules and audit
+hospCheck: [
+  {k:"Disaster plan", v:23, t:29},
+  {k:"Disaster committee", v:20, t:29},
+  {k:"Evacuation plan", v:1, t:29}
+],
+hospFacts: [
+  {k:"Hospital disaster plan (NDMA 2016)", v:"Every hospital must have a written disaster plan with a hazard check. Table-top drill each quarter; ward and ICU evacuation drill once a year", s:["ndma_hosp"]},
+  {k:"Hospitals in flood-prone areas (NDMA 2016)", v:"New hospitals are not allowed there; existing ones may not expand. \"Local municipal bodies shall undertake to assess these vulnerable areas\"", s:["ndma_hosp"]},
+  {k:"List of Bengaluru hospitals in flood-prone areas", v:"NF", s:[]},
+  {k:"CAG test check, 29 health institutions up to CHC level in 5 districts incl. Bengaluru Urban, 2016-17 to 2021-22", v:"23 had a disaster plan; 20 had a disaster committee; \"Except Victoria Hospital, none ... had evacuation plans\"", s:["cag24_health"]},
+  {k:"Fire safety, same audit", v:"\"Except for five HIs, none of the other HIs had obtained NOC from the fire department\". Two institutions \"had no firefighting mechanism\" (CAG). Audit period 2016-17 to 2021-22", s:["cag24_health"]},
+  {k:"Karnataka hospitals with fire safety approval", v:"329 of 8,728; government hospitals 14 of 2,878 (Health Minister in the Council, news)", s:["md_fire25"]},
+  {k:"Corporation health centres", v:"BBMP is one of two city bodies in Karnataka with urban health centres, mainly maternity homes (CAG). Current GBA count: NF", s:["cag24_health"]}
+],
+
+// Helplines, complaints and coordination
+channels: [
+  {k:"1533", v:"GBA toll-free helpline (GBA website)", s:["gba_web"]},
+  {k:"1916", v:"BWSSB call centre (BWSSB website)", s:["bwssb_web"]},
+  {k:"1912", v:"NF: we did not find the BESCOM helpline number on a BESCOM page", s:[]},
+  {k:"112", v:"One emergency number for police, fire and ambulance, since Nov 2019 (news)", s:["tnm_112"]},
+  {k:"Sahaaya 2.0", v:"GBA's official complaint system (GBA website). Counts by type and a public dashboard: NF", s:["gba_web"]},
+  {k:"One rain day, 29 Apr 2026", v:"170 tree falls, 408 branch falls and 68 waterlogging complaints; GBA said it would close them in 3 hours (news)", s:["bl_rain26"]},
+  {k:"Single complaint platform", v:"Planned in Jul 2026 to bring in BWSSB, BDA and BMRCL (news)", s:["nk_sahaaya"]},
+  {k:"Pre-monsoon direction, 13 Apr 2026", v:"GBA told civic bodies to open control rooms, name nodal officers and work with BWSSB, BESCOM, Metro, Railways and fire services (news)", s:["nk_premon"]},
+  {k:"Sub-division flood teams, 1 May 2026", v:"East City Corporation: each team has BWSSB, BESCOM, traffic police and railway members, and keeps a flood register (news)", s:["pw_east"]},
+  {k:"September 2026", v:"News repeats the April directions. Order number and text: NF", s:["oi_sep26"]}
+],
+
 nf: [
   "Official 2026 rain-related death toll for the GBA area",
   "Current GBA count of flood-prone spots, fixed and pending, by corporation",
@@ -653,7 +817,7 @@ nf: [
   "Actual drain spending (accounts) for any year, 2022-23 to 2025-26",
   "Totals paid to Bengaluru households after the 2024, 2025 and 2026 events",
   "Compliance with the Nov 2023 High Court order on drain data and monitoring",
-  "Current GBA control room numbers; whether 1533 is still the helpline",
+  "Corporation control room numbers and the count of GBA control rooms, 2025 and 2026",
   "Names of KSDMA Member Secretary, KSNDMC Director, Fire DG",
   "Outcome of the 16 Dec 2026 Supreme Court hearing on polls",
   "Whether the 2025 ward count (369) or the poll basis (336) is current",
@@ -672,7 +836,18 @@ nf: [
   "Major accident hazard units, district crisis group and off-site emergency plan for Bengaluru Urban",
   "Official list of hospitals, schools, substations and pumps in flood zones",
   "Work-level list and completion of the 47 urban flood programme works and the 359 works of 2022",
-  "World Bank drain works award after the 2025 tender cancellations"
+  "World Bank drain works award after the 2025 tender cancellations",
+  "Official full-year dengue counts and deaths for Bengaluru, 2024 to 2026",
+  "BWSSB drinking water test results; any health advisory after a flood",
+  "NCRB city rows for 2020 to 2024, and any city split by cause",
+  "Heatwave-day projections for Bengaluru Urban; projection figures in the city climate plan",
+  "Count of slums near drains or flood spots; homes removed in drain and lake drives",
+  "Disaster deaths or relief by sex; current count of homeless people",
+  "Official log of power, water, metro, telecom and airport loss in events",
+  "Insurance scheme for Karnataka homes or public assets",
+  "Sahaaya complaint counts by type",
+  "City heatstroke counts from IHIP; any GBA heat order",
+  "Hospitals in Bengaluru flood zones; current count of GBA health facilities"
 ],
 // ---------- Method and corrections ----------
 method: [
@@ -681,11 +856,15 @@ method: [
   {k:"How status is set", v:"At target: the record meets the written target. Behind: at least half way, or the target is advisory. Far from target: under half way, shown by an official or primary record. Not in public record: no verifiable public source either way."},
   {k:"Not found (NF)", v:"Searched for and not found in a verifiable public source. It is a gap in the public record, not proof that something does not exist."},
   {k:"Sources", v:"P means a primary record (statute, gazette, court, CAG, government or multilateral document). N means a news report. Every figure is listed with its source on this tab. Where official figures disagree, both are shown."},
+  {k:"Lok Sabha reply on dengue", v:"The Lok Sabha reply (Unstarred Question 831, 29 Nov 2024) was read in a search result. The PDF did not open for us. We list it as a primary record because it is a parliament answer."},
   {k:"Names", v:"Officials are named as current office holders, for the record. Naming is not a finding of personal fault. Check posting dates from news reports against the government order."},
   {k:"Dates", v:"Each Watch row shows the date of its latest public record. The page as a whole was last checked on the date in the header."},
   {k:"Corrections", v:"Any office or reader can send a correction with a document by opening an issue at github.com/Ashwask/gba-war-room/issues. We publish each correction in the log below."}
 ],
 corrections: [
+  {d:"20 Dec 2026", w:"Dengue chart now uses official Karnataka totals (NCVBDC) and the Lok Sabha figure for Bengaluru, 15,565 to 20 Nov 2024. The news series stays as a fact with a note", y:"Some reports give 15,282, shown as BBMP 2024, as a Karnataka total"},
+  {d:"20 Dec 2026", w:"'NCRB gives yearly city totals by cause' changed: the printed NCRB city table gives two groups only, forces of nature and other causes. NCRB says more city tables are on its website", y:"Checked against the NCRB 2019 city table"},
+  {d:"20 Dec 2026", w:"1533 shown as the GBA helpline", y:"Confirmed on the GBA website"},
   {d:"20 Dec 2026", w:"Headline now gives both rates: about 120 a year removed and about 630 a year added since 2022. The working shows 16 to 18 years only if no new cases come", y:"The known total rose from 2,626 to about 4,300, so a fixed count of years was too low (second review)"},
   {d:"20 Dec 2026", w:"Removed 'Small drains are not even mapped'", y:"It rested on a CAG audit of 2013 to 2018; a 2022 tertiary drain map exists on OpenCity, and a 2023 court survey order is on record"},
   {d:"20 Dec 2026", w:"'No official city series of deaths' changed: NCRB gives yearly city totals by cause; no official count for each event", y:"NCRB ADSI has city tables"},
@@ -768,19 +947,25 @@ capacity: [
   {k:"Megha Sandesha flood app", v:"About 10,000 downloads in 5 years", s:["cm_megha"]},
   {k:"Public alerts (SACHET)", v:"Karnataka feed carries Bengaluru Urban alerts in Kannada and English", s:["sachet_ka"]},
   {k:"Aapda Mitra volunteers", v:"3,400 trained in 11 districts (2022); kits not given", s:["cag25_2"]},
-  {k:"GBA and corporation control room numbers", v:"NF: no official 2025 or 2026 list found; 1533 cited in BBMP-era guides", s:[]}
+  {k:"GBA helpline and control rooms", v:"1533 is the GBA toll-free helpline (GBA website, Dec 2026). Corporation control room numbers: NF", s:["gba_web"]}
 ],
 water: [
   {k:"Groundwater extraction, Bengaluru Urban (CGWB 2025)", v:"177% of recharge; 6 of 6 units over-exploited", s:["cgwb25"]},
   {k:"Cauvery Stage V", v:"775 MLD; opened 16 Oct 2024", s:["cm_cauvery"]},
-  {k:"Dengue in BBMP limits", v:"2,335 (2022); 11,136 (2023); 15,282 (2024)", s:["dh_dengue"]},
+  {k:"Dengue, Bengaluru, 1 Jan to 20 Nov 2024 (Lok Sabha reply)", v:"15,565 cases; rest of Karnataka 16,156", s:["ls_dengue24"]},
+  {k:"Dengue, Karnataka (NCVBDC)", v:"Cases and deaths: 9,889 and 9 (2022); 19,300 and 11 (2023); 32,886 and 27 (2024); 7,325 and 0 (2025)", s:["ncvbdc"]},
+  {k:"Dengue in BBMP limits (news)", v:"2,335 (2022); 11,136 (2023); 15,282 (2024). Some reports give 15,282 as a Karnataka total. Not reconciled", s:["dh_dengue"]},
+  {k:"Cholera, 2024 (news)", v:"17 confirmed cases in BBMP limits to 23 Apr 2024, of 33 in Karnataka", s:["dte_chol24"]},
+  {k:"Sewage in a storm water drain, Kodichikkanahalli (KSPCB to the NGT)", v:"Faecal coliform 11,00,000 MPN per 100 ml (sample of 22 Oct 2024). KSPCB: \"the BWSSB has not complied with the directions\" (inspection 25 Jul 2025). The case was pending at the date of the affidavit, 29 Aug 2025. Present status: NF", s:["ngt_kspcb"]},
+  {k:"BWSSB drinking water test results", v:"NF: no published totals of samples tested and failed", s:[]},
+  {k:"Health advisory after a flood", v:"NF: no official text found for 2022, 2024, 2025 or 2026", s:[]},
   {k:"Leptospirosis, Bengaluru Urban", v:"198 cases by mid-Nov 2025", s:["nk_lepto"]}
 ],
 
 // ---------- Disaster cycle: four stages ----------
 stages: [
   {n:"01", k:"Avert and warn", d:"Forecasts, alerts, plans and works that reduce harm before it lands.", tools:"Rain gauges, drain sensors, public alerts, desilting, drain and lake works, fire stations, plans", stat:"51 of 100", statk:"drain sensors working (Dec 2023)", s:["cag25_5"]},
-  {n:"02", k:"Record and assess", d:"Counting what was lost: lives, health, homes, money.", tools:"News tallies, CAG audits, NCRB, disease surveillance, state lightning data", stat:"0", statk:"official counts of deaths for each event. NCRB gives yearly city totals by cause", s:["ncrb_adsi"]},
+  {n:"02", k:"Record and assess", d:"Counting what was lost: lives, health, homes, money.", tools:"News tallies, CAG audits, NCRB, disease surveillance, state lightning data", stat:"0", statk:"official counts of deaths for each event. The printed NCRB city table gives yearly totals in two groups only", s:["ncrb19"]},
   {n:"03", k:"Pay and relieve", d:"Fixed payments after an event, for a fixed list of losses.", tools:"SDRF ex gratia (Rs 5 lakh a death), house damage relief, household payouts", stat:"1", statk:"event with a published city payment record (2022 floods). Amounts were announced after later events", s:["dh_comp22","dh_kengeri"]},
   {n:"04", k:"Recover and relocate", d:"Rebuilding, and moving people who cannot stay where they were.", tools:"House rebuilding after relief; alternative housing for people moved off drains", stat:"22,496 of 1,10,407", statk:"approved and paid house-damage cases not started at audit (Karnataka, 2019 to 2023; no Bengaluru figure found)", s:["cag25_es"]}
 ],
@@ -865,22 +1050,23 @@ tiles: {
     {v:"DAYS:2020-09-10", k:"days without an elected council (since 10 Sep 2020, computed)", s:["tnm_sc1"]}
   ]
 },
-dengue: [{y:"2022", v:2335},{y:"2023", v:11136},{y:"2024", v:15282}],
+dengue: [{y:"2021", v:7393, d:7},{y:"2022", v:9889, d:9},{y:"2023", v:19300, d:11},{y:"2024", v:32886, d:27},{y:"2025", v:7325, d:0}],
+dengueNote:"Karnataka totals from the national programme (NCVBDC). Bengaluru had 15,565 cases from 1 Jan to 20 Nov 2024; the rest of Karnataka had 16,156 (Lok Sabha reply). 2026 to 30 Apr, provisional: 978 cases, 0 deaths. No official full-year city series was found.",
 
 // ---------- Disasters and health ----------
 health: [
   {h:"Flood, rain and storms", p:"Deaths and injuries", v:"27 deaths in 7 rain, storm or collapse events, 2022 to 2026; 7 injured at the Bowring wall (news)", s:["tnm_apr26","fed_may25","dh_babu","dh_kengeri","quint_akh","kk_may26","siasat_may26"]},
   {h:"Flood, rain and storms", p:"Electrocution", v:"5 deaths in rain events in this record, plus 1 from a single source; 118 electrical accident deaths in the BESCOM area, Apr to Oct 2024 (all causes)", s:["quint_akh","fed_may25","tnm_apr26","kk_may26","dh_bescom"]},
-  {h:"Vector and water-borne disease", p:"Mosquito and water-borne disease", v:"Dengue in BBMP limits, all causes: 2,335 (2022), 11,136 (2023), 15,282 (2024). Leptospirosis: 198 cases to Nov 2025. No public series links these cases to floods", s:["dh_dengue","nk_lepto"]},
-  {h:"Heat", p:"Heat illness", v:"10 suspected heatstroke cases, Mar to Apr 2026; no city heat death count found", s:["an_hs26"]},
+  {h:"Vector and water-borne disease", p:"Mosquito and water-borne disease", v:"Dengue in Bengaluru: 15,565 cases, 1 Jan to 20 Nov 2024 (Lok Sabha reply). IDSP reports we read list 16 outbreaks in Bengaluru Urban district, 2022 to 2026; 13 were diarrhoea, gastroenteritis or cholera. Leptospirosis: 198 cases to Nov 2025. No public series links these cases to floods", s:["ls_dengue24","idsp_wk","nk_lepto"]},
+  {h:"Heat", p:"Heat illness", v:"10 suspected heatstroke cases, Mar to Apr 2026 (news). States report heatstroke daily on IHIP; city counts are not published", s:["an_hs26","ncdc_heat26"]},
   {h:"Water scarcity", p:"Unsafe water, sanitation", v:"Groundwater use at 177% of recharge; 6,900 of 14,000 public borewells dry in 2024 (CM)", s:["cgwb25","water24"]},
   {h:"Air", p:"Respiratory health", v:"Hourly AQI from 7 city stations in the live strip (CPCB)", s:["cpcb_aqi"]},
   {h:"Crowd crush", p:"Trauma", v:"11 dead and 56 to 70 injured, Jun 2025", s:["tnm_stamp"]},
   {h:"All hazards", p:"Emergency care", v:"About 65 to 70 108-ambulances in the city (2026); heatstroke beds required in public hospitals, Mar to Jul (circular, news)", s:["print_108","print_hs"]},
-  {h:"All hazards", p:"Hospitals as assets at risk", v:"A Bowring and Lady Curzon Hospital wall killed 7 (Apr 2026). No list of hospitals in flood zones found", s:["tnm_apr26"]}
+  {h:"All hazards", p:"Hospitals as assets at risk", v:"A Bowring and Lady Curzon Hospital wall killed 7 (Apr 2026). NDMA bars new hospitals in flood-prone areas; no list of Bengaluru hospitals in flood zones found. CAG: 1 of 29 health institutions checked had an evacuation plan", s:["tnm_apr26","ndma_hosp","cag24_health"]}
 ],
 healthTiles: [
-  {v:"15,282", k:"dengue cases, BBMP limits, 2024 (all causes; no public series links them to floods)", s:["dh_dengue"]},
+  {v:"15,565", k:"dengue cases in Bengaluru, 1 Jan to 20 Nov 2024 (Lok Sabha reply; no public series links them to floods)", s:["ls_dengue24"]},
   {v:"5 + 1", k:"electrocution deaths in rain events in this record (1 from a single source)", s:["quint_akh","fed_may25","tnm_apr26","kk_may26"]},
   {v:"65 to 70", k:"108 ambulances in the city (news, 2026); other fleets not counted", s:["print_108"]},
   {v:"0", k:"public city series that link health outcomes to each hazard", s:[]}
@@ -897,14 +1083,14 @@ hazards: [
     ["warning","State flood plan 2021; no city SOP or corporation plan",["cag25_5","gba_act"]],
     ["warning","Rs 238.72 cr sanctioned (NDMF); spending NF; World Bank loan not committed",["dh_ndmf","wb_api"]],
     ["good","Corporations own drains (GBA Act s.15)",["gba_act"]],
-    ["warning","No official toll for each event; NCRB gives yearly city totals by cause",["ncrb_adsi"]]]},
+    ["warning","No official toll for each event. NCRB city table: 0 deaths from forces of nature in 2018 and 2019. NCRB counts drowning, electrocution and collapse as other causes, so rain deaths of these kinds are not in this 0",["ncrb19"]]]},
   {h:"Heat", c:[
     ["warning","Peaks reported; no heatwave-day count",["ksndmc_24","hap2526"]],
     ["warning","Station thresholds in HAP 2026; city alert count NF",["hap26"]],
     ["warning","State plan only; GBA section is 4 lines; no city plan",["hap26"]],
     ["warning","SDRF eligible since Feb 2026; GBA spend NF",["hap26","dte_hl"]],
     ["warning","GBA Chief Commissioner named DM lead; no heat nodal officer",["hap26"]],
-    ["nf","Bengaluru heat deaths not found",["an_hs26"]]]},
+    ["warning","City heat deaths not published. Karnataka reported 0 heatstroke deaths to NCDC for 2024, and 0 for Mar to Jul 2026 (news). Other counts differ",["npcchh24","tnm_hs26"]]]},
   {h:"Storms (lightning, wind, hail, tree fall)", c:[
     ["warning","Tree falls by year (Assembly); lightning strikes by district",["nk_asm","tlap"]],
     ["warning","Lightning app and SMS; CAG: not location specific",["tlap","cag25_7"]],
@@ -918,14 +1104,14 @@ hazards: [
     ["nf","Yearly fire hazard plan required (s.270); none found",["gba_act"]],
     ["warning","Rs 7.69 cr rescue funds unspent (CAG)",["cag25_es"]],
     ["good","Fire and Emergency Services; NOC for 21 m and above",["prs_fire23"]],
-    ["warning","NCRB gives yearly city totals by cause; no count for each event",["ncrb_adsi"]]]},
+    ["warning","Printed NCRB city table puts fire under other causes (4,016 deaths of all kinds in 2019); no count for each event",["ncrb19"]]]},
   {h:"Building and wall collapse", c:[
     ["warning","Events only (Babusapalya 9, Bowring wall 7)",["dh_babu","tnm_apr26"]],
     ["neutral","Not applicable",[]],
     ["nf","No building safety audit report found",[]],
     ["nf","Not found",[]],
     ["good","Corporations sanction buildings (bye-laws)",["gba_act"]],
-    ["warning","NCRB gives yearly city totals by cause; no count for each event",["ncrb_adsi"]]]},
+    ["warning","Printed NCRB city table puts collapses under other causes; no count for each event",["ncrb19"]]]},
   {h:"Crowd crush", c:[
     ["good","Stampede: 11 dead, commission report",["tnm_stamp"]],
     ["neutral","Not applicable",[]],
@@ -941,12 +1127,12 @@ hazards: [
     ["good","BWSSB (GBA member)",["gba_act"]],
     ["neutral","Not applicable",[]]]},
   {h:"Vector and water-borne disease", c:[
-    ["warning","Dengue in BBMP limits, all causes: 2,335 (2022), 11,136 (2023), 15,282 (2024)",["dh_dengue"]],
-    ["nf","Outbreak surveillance exists (IDSP); city alerts not found",[]],
+    ["warning","Dengue in Bengaluru: 15,565 cases to 20 Nov 2024. IDSP reports we read list 16 outbreaks of all kinds in Bengaluru Urban district, 2022 to 2026",["ls_dengue24","idsp_wk"]],
+    ["warning","IDSP weekly outbreak reports are public; city alerts not found",["idsp_wk"]],
     ["nf","No flood SOP with a health annex found",[]],
     ["nf","Not found",[]],
     ["warning","State Health Dept; corporation health wings",[]],
-    ["nf","Deaths not found",[]]]},
+    ["warning","Dengue deaths, Karnataka: 27 (2024), 0 (2025); city deaths not found",["ncvbdc"]]]},
   {h:"Industrial and chemical", c:[
     ["nf","Major accident hazard units in Bengaluru Urban: count not found",[]],
     ["neutral","Not applicable",[]],
@@ -978,7 +1164,14 @@ heatFacts: [
   {k:"Heatwave in SDRF/NDRF notified list", v:"From MHA letter 12 Feb 2026 (2026 to 2031)", s:["hap26","dte_hl"]},
   {k:"Heatstroke beds required (state circular, 1 Mar to 31 Jul)", v:"CHC 2, taluk hospital 5, district hospital 10 (news)", s:["print_hs"]},
   {k:"Cooling centre standard (NDMA 2025)", v:"Within 0.5 km of hotspots; 20 L water per person per day", s:["ndma_cool"]},
-  {k:"Bengaluru city heat action plan", v:"None found, drafted or announced", s:["cm_hap"]}
+  {k:"Bengaluru city heat action plan", v:"None found, drafted or announced", s:["cm_hap"]},
+  {k:"Heat illness surveillance", v:"States report heatstroke cases and deaths daily on the national IHIP portal from 1 Mar 2026. City counts are not published", s:["ncdc_heat26"]},
+  {k:"City heat-health plans (NCDC, 2026)", v:"NCDC asks states to \"Support implementation of District-specific and City-level heat-health action plans\"", s:["ncdc_heat26"]},
+  {k:"State health and climate plan (2022-27)", v:"Has a heat chapter. Its 7 heat-vulnerable districts do not include Bengaluru. It names no BBMP heat actions", s:["sapcchh"]},
+  {k:"Heat death check (state health and climate plan)", v:"A district committee must confirm each suspected heat death within 3 days. Reporting runs 1 Mar to 31 Jul", s:["sapcchh"]},
+  {k:"Heatstroke, Karnataka, 2024 (NCDC)", v:"1 confirmed case; \"no Heatstroke deaths reported in the State\"", s:["npcchh24"]},
+  {k:"Heatstroke, Karnataka, 1 Mar to 26 Jul 2026", v:"59 cases, 0 deaths (Lok Sabha reply, news)", s:["tnm_hs26"]},
+  {k:"GBA heat order (cooling places, outdoor work hours)", v:"NF", s:[]}
 ],
 hapCompare: [
   ["Issued by","KSDMA","KSDMA","Issuing body not printed on the plan. The PDF file properties say draft"],

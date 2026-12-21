@@ -29,6 +29,7 @@ const walk = (o, key) => {
     if (key === "s") o.forEach((x) => typeof x === "string" && used.add(x));
     else o.forEach((x, i) => {
       if (Array.isArray(x) && x.length === 3 && Array.isArray(x[2]) && typeof x[0] === "string") x[2].forEach((y) => used.add(y));
+      if (Array.isArray(x) && x.length === 4 && Array.isArray(x[3]) && typeof x[0] === "string") x[3].forEach((y) => used.add(y));
       walk(x, null);
     });
   } else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k === "SRC") continue; if (k === "src" && typeof v === "string") used.add(v); walk(v, k); }
