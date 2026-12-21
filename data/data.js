@@ -284,7 +284,7 @@ watch: [
   {stage:1, L:"Response", holder:"State (Revenue)", w:"State Emergency Operations Centre equipped and linked to 112 and public alerts", now:"Sep 2023 check: 4 desktops, 2 landlines, no call logs; move to KSNDMC promised", asof:"Sep 2023 (CAG)", tgt:"Integrated with emergency calls (ERSS) and public alerts (CAP)", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"Next CAG report", s:["cag25_2"]},
   {stage:1, L:"Response", holder:"State (Revenue)", w:"Disaster plans available in Kannada", now:"Only the 2019-20 state plan and 2020 policy", asof:"CAG, tabled Dec 2025", tgt:"All plans in Kannada", basis:"Government's own reply to CAG, Aug 2024", st:"critical", next:"KSDMA", s:["cag25_2"]},
   {stage:1, L:"Response", holder:"State (Revenue)", w:"Trained community volunteers (Aapda Mitra) given kits", now:"0 of 3,400 trained in 2022 (11 districts)", asof:"CAG, tabled Dec 2025", tgt:"All trained volunteers", basis:"NDMA Aapda Mitra scheme", st:"critical", next:"KSDMA", s:["cag25_2"]},
-  {stage:1, L:"Response", holder:"State (Fire and Emergency)", w:"Fire stations in Bengaluru against the planning norm", now:"20 stations (Fire department annual report 2022-23, as reported)", asof:"2023", tgt:"About 71 to 79 (1 per 10 sq km)", basis:"KSFES planning norm; Standing Fire Advisory Council norm (advisory)", st:"warning", next:"KSFES annual report", s:["udaya_fire","dh_fire79"]},
+  {stage:1, L:"Response", holder:"State (Fire and Emergency)", w:"Fire stations in Bengaluru against the planning norm", now:"20 stations (Fire department annual report 2022-23, as reported)", asof:"2023", tgt:"About 79 (advisory norm, news)", basis:"Standing Fire Advisory Council norm (advisory)", st:"warning", next:"KSFES annual report", s:["udaya_fire","dh_fire79"]},
   {stage:1, L:"Exposure", holder:"State (Revenue)", w:"Flood safety audit of houses and infrastructure in vulnerable areas", now:"Not done; government accepted the idea in Jan 2024", asof:"CAG, tabled Dec 2025", tgt:"Audit carried out", basis:"Government's own acceptance at the CAG exit conference, Jan 2024", st:"critical", next:"Next CAG report", s:["cag25_5"]},
   {stage:1, L:"Exposure", holder:"Corporations", w:"Lakes with sluice gates", now:"13 lakes (2025); a 2022 plan named 100", asof:"May 2025", tgt:"100 lakes (2022 plan); all tanks (2023 budget)", basis:"BBMP 2022 plan; State Budget 2023-24", st:"critical", next:"Corporation lake reports", s:["dh_sluice13","dh_sluice"]},
   {stage:1, L:"Exposure", holder:"State, BWSSB", w:"Groundwater extraction, Bengaluru Urban district", now:"177% of the annual recharge; all 6 units over-exploited", asof:"CGWB 2025", tgt:"70% or less (CGWB \"Safe\" category)", basis:"CGWB groundwater categories", st:"critical", next:"CGWB 2026 assessment", s:["cgwb25"]},
@@ -308,7 +308,7 @@ kpis: [
   {v:"43", k:"deaths in 9 disaster events, 2022 to 2026", n:"DEATHS_BY_HAZARD", s:["tnm_apr26","dh_babu","tnm_stamp","fire25","fed_may25","dh_kengeri","kk_may26","siasat_may26","quint_akh"], t:"N"},
   {v:"0 of 5", k:"corporation disaster plans found (GBA Act s.270)", n:"Each corporation must prepare a plan every year. We found none in the public record. This is not proof that none exists. State plans cover flood, heat and lightning.", s:["gba_act"], t:"P"},
   {v:"Yet to activate", k:"Incident Response System (CAG audit to 2023)", n:"CAG report tabled Dec 2025. We found no later notification.", s:["cag25_2"], t:"P"},
-  {v:"20", k:"fire stations (2022-23, news); advisory norm about 71", n:"Fire department annual report 2022-23, as reported in news. The norm of 1 station per 10 sq km is advisory.", s:["udaya_fire","dh_fire79"], t:"N"},
+  {v:"20", k:"fire stations (2022-23, news); advisory norm about 79", n:"Fire department annual report 2022-23, as reported in news. The Standing Fire Advisory Council norm is advisory.", s:["udaya_fire","dh_fire79"], t:"N"},
   {v:"177%", k:"groundwater use against recharge", n:"CGWB 2025. Safe is 70% or less. All 6 units over-exploited.", s:["cgwb25"], t:"P"},
   {v:"51 of 100", k:"drain flood sensors working", n:"CAG check, Dec 2023.", s:["cag25_5"], t:"P"}
 ],
@@ -862,6 +862,7 @@ method: [
   {k:"Corrections", v:"Any office or reader can send a correction with a document by opening an issue at github.com/Ashwask/gba-war-room/issues. We publish each correction in the log below."}
 ],
 corrections: [
+  {d:"21 Dec 2026", w:"Fire stations: the count of 20 stays. The need of about 71 (52 more stations) came from the removed news article and is no longer shown. The advisory norm of about 79 stays (Deccan Herald)", y:"The source page for the need figure is removed"},
   {d:"21 Dec 2026", w:"Three news and IMD links now point to archived copies. The fire station article is marked as removed by the publisher", y:"The original pages return 404 or 410"},
   {d:"20 Dec 2026", w:"Dengue chart now uses official Karnataka totals (NCVBDC) and the Lok Sabha figure for Bengaluru, 15,565 to 20 Nov 2024. The news series stays as a fact with a note", y:"Some reports give 15,282, shown as BBMP 2024, as a Karnataka total"},
   {d:"20 Dec 2026", w:"'NCRB gives yearly city totals by cause' changed: the printed NCRB city table gives two groups only, forces of nature and other causes. NCRB says more city tables are on its website", y:"Checked against the NCRB 2019 city table"},
@@ -942,7 +943,7 @@ capacity: [
   {k:"Incident Response System", v:"Not activated (CAG)", s:["cag25_2"]},
   {k:"Crisis Management Plan", v:"Not prepared; required by a 2017 order", s:["cag25_2"]},
   {k:"Mock drills for natural hazards", v:"None in the districts CAG checked", s:["cag25_2"]},
-  {k:"Fire stations", v:"20 in Bengaluru (2022-23); norm about 71 to 79; one 90 m aerial ladder since Oct 2022", s:["udaya_fire","dh_fire79","udaya_alp"]},
+  {k:"Fire stations", v:"20 in Bengaluru (2022-23); advisory norm about 79; one 90 m aerial ladder since Oct 2022", s:["udaya_fire","dh_fire79","udaya_alp"]},
   {k:"108 ambulances in the city", v:"About 65 to 70 (CM, 2026)", s:["print_108"]},
   {k:"Namma 112 emergency calls", v:"5,22,742 in 2025", s:["dh_112"]},
   {k:"Megha Sandesha flood app", v:"About 10,000 downloads in 5 years", s:["cm_megha"]},
@@ -979,7 +980,7 @@ progress: [
   {k:"HAZARD_WARN"},
   {k:"HAZARD_DEATH"},
   {k:"Duties at target", v:5, t:42, lbl:"5 of 42", st:"neutral", s:[]},
-  {k:"Fire stations vs norm", v:20, t:71, lbl:"20 of about 71", st:"warning", s:["udaya_fire","dh_fire79"]},
+  {k:"Fire stations vs norm", v:20, t:79, lbl:"20 of about 79", st:"warning", s:["udaya_fire","dh_fire79"]},
   {k:"Response force posts filled", v:33, t:100, lbl:"33% at most filled (CAG)", st:"critical", s:["cag25_2"]},
   {k:"Volunteers given kits", v:0, t:3400, lbl:"0 of 3,400", st:"critical", s:["cag25_2"]},
   {k:"Drain sensors working", v:51, t:100, lbl:"51 of 100 (Dec 2023)", st:"warning", s:["cag25_5"]}
