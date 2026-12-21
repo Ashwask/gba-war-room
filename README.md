@@ -101,7 +101,7 @@ The site is static. There is no build step for the page.
 |---|---|---|
 | `check` | Each push and pull request | Runs `check.py` |
 | `pages` | Push to `main`, every 6 hours, manual | Fetches feeds, runs `check.py`, deploys only the site files (`index.html`, `app.js`, `style.css`, `data`, `geo`) to GitHub Pages |
-| `links` | Mondays 09:00 IST | Runs `tools/check_links.py`; fails on 404, 410 or DNS errors |
+| `links` | Mondays 09:00 IST | Runs `tools/check_links.py`; fails on 404, 410 or DNS errors. A dead page with an archived copy is replaced by that copy. A source marked `removed` (taken down, no archived copy) is listed, not failed |
 
 ### Checks
 
